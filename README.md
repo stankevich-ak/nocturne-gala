@@ -12,4 +12,4 @@ Preview from the repository root with `python3 -m http.server 8765`.
 
 ## Local generated files
 
-Keep only website source and website assets in this repository. Save photo edits, video exports, previews, reports, and other generated work outside the repository, under `~/Documents/Nocturne Gala Local Files/` or the relevant event folder in `~/Documents/Ball/`. The `outputs/` and `output/` folders are ignored by Git.
+Keep only website source and website assets in this repository. Save generated deliverables under `~/Documents/ChatGPT outputs/Nocturne Gala/`, organized by task. Keep the final selected versions and their editing materials; use temporary storage for drafts and test previews. Existing event photo/video collections stay in their event folders under `~/Documents/Ball/`. Do not recreate `outputs/` or `output/` inside this repository; both names remain ignored by Git as a precaution.

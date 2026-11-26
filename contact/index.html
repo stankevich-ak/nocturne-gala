@@ -107,7 +107,7 @@ main{min-height:calc(100vh - 246px);background:var(--navy-dark)}
 .application-name{font-family:var(--font-serif);font-size:1.3rem;font-weight:400;line-height:1.3;color:var(--candlelight);margin-bottom:9px}
 .application-copy{font:400 14px/1.65 var(--font-sans);color:var(--parchment);opacity:.78;margin-bottom:20px;flex:1}
 .application-card .btn{background:var(--beeswax);color:var(--pitch);font-size:11px;padding:12px 22px;letter-spacing:.12em}
-.application-card .btn:hover{background:var(--candlelight);color:var(--pitch);transform:translateY(-2px);box-shadow:0 10px 30px rgba(184,144,42,.22)}
+.application-card .btn:disabled{background:var(--navy-rich);color:var(--parchment);border:1px solid var(--hair-hi);cursor:not-allowed;letter-spacing:.06em;line-height:1.4;text-align:left}
 
 /* ── GENERAL INQUIRIES ── */
 .inquiries-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:72px;align-items:start}
@@ -180,7 +180,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1 class="contact-title">Contact Us</h1>
       <div class="inquiries-grid">
         <div>
-          <p class="inquiries-copy">Do you have questions about tickets, rehearsals, or our next events? Please send your inquiry through this form or connect with us via email at <a class="email-link" href="mailto:enchanted.gala.connect@gmail.com">enchanted.gala.connect@gmail.com</a>. If you want to apply as a performer, volunteer, or Dance Ambassador, please see the forms below.</p>
+          <p class="inquiries-copy">Do you have questions about tickets, rehearsals, or our next events? Please send your inquiry through this form or connect with us via email at <a class="email-link" href="mailto:enchanted.gala.connect@gmail.com">enchanted.gala.connect@gmail.com</a>. Applications for performers, volunteers, and Dance Ambassadors are currently closed.</p>
         </div>
 
         <div class="form-card">
@@ -194,7 +194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="applications-head">
         <h2 class="applications-title" id="applications-title">Ways to Get Involved</h2>
-        <p class="applications-intro">Choose the role that suits you and tell us a little about yourself.</p>
+        <p class="applications-intro">Applications for all roles are currently closed. Thank you for your interest in getting involved.</p>
       </div>
 
       <div class="application-grid">
@@ -203,7 +203,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="application-body">
             <h3 class="application-name">Performers</h3>
             <p class="application-copy">We&rsquo;d be happy to connect with creative professionals and explore how your talent and vision could complement our event.</p>
-            <a class="btn" href="https://tally.so/r/q4Qlq2" target="_blank" rel="noopener">Apply</a>
+            <button class="btn" type="button" disabled>Application closed</button>
           </div>
         </article>
 
@@ -212,7 +212,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="application-body">
             <h3 class="application-name">Volunteers</h3>
             <p class="application-copy">Help bring the event to life. Roles include registration and setup support, volunteer photography and videography, and more. Reach out to see how you can help.</p>
-            <a class="btn" href="https://tally.so/r/0Q0Wly" target="_blank" rel="noopener">Apply</a>
+            <button class="btn" type="button" disabled>Application closed</button>
           </div>
         </article>
 
@@ -221,7 +221,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="application-body">
             <h3 class="application-name">Dance Ambassadors</h3>
             <p class="application-copy">Join us as a Dance Ambassador to help participants learn the dances and build confidence during rehearsals.</p>
-            <a class="btn" href="https://tally.so/r/440bYO" target="_blank" rel="noopener">Apply</a>
+            <button class="btn" type="button" disabled>Application closed</button>
           </div>
         </article>
       </div>
