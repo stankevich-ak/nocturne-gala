@@ -92,24 +92,24 @@ src="https://www.facebook.com/tr?id=914146107853520&ev=PageView&noscript=1"
       "name": "Follower Ticket",
       "price": "130.00",
       "priceCurrency": "CAD",
-      "availability": "https://schema.org/OutOfStock",
-      "url": "https://tally.so/r/ZjQZQe"
+      "availability": "https://schema.org/SoldOut",
+      "url": "https://nocturne-gala.vercel.app/celestial-winter-masquerade/#tickets"
     },
     {
       "@type": "Offer",
       "name": "Couples Ticket",
       "price": "240.00",
       "priceCurrency": "CAD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://enchanted-gala.myhelcim.com/hosted/?token=7530590d572c44a3f0af74&productId=1747066&productQuantity=1&amountHash=b33adfc73660828b6e5eb61ccceb96cddc1ea46c5fdb24f53706461e1cbc5818"
+      "availability": "https://schema.org/SoldOut",
+      "url": "https://nocturne-gala.vercel.app/celestial-winter-masquerade/#tickets"
     },
     {
       "@type": "Offer",
       "name": "Leader Ticket",
       "price": "130.00",
       "priceCurrency": "CAD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://enchanted-gala.myhelcim.com/hosted/?token=c793540264f37ff40606f5&productId=1747062&productQuantity=1&amountHash=6c1f52718710433296a8f0815bad8c4ec73d15ffdd8ef7bb0de9dfdd83280948"
+      "availability": "https://schema.org/SoldOut",
+      "url": "https://nocturne-gala.vercel.app/celestial-winter-masquerade/#tickets"
     }
   ],
   "url": "https://nocturne-gala.vercel.app/celestial-winter-masquerade/",
@@ -467,6 +467,10 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 .tix-waitlist-note{font:400 14px/1.6 var(--font-sans);color:var(--parchment);margin:0 0 14px}
 .tix-waitlist-note strong{color:var(--pale-gold)}
 .tix-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:9px 16px;font:600 10px/1.25 var(--font-sans);letter-spacing:.13em;text-align:center}
+.tix-sold-out{background:rgba(212,184,106,.1);color:var(--pale-gold);border:1px solid var(--hair)}
+#final-cta .final-c{width:100%;min-width:0}
+.nl-embed{max-width:520px;margin:0 auto;text-align:left}
+.nl-embed iframe{width:100%;display:block;border:0}
 .tix-btn:focus-visible{outline:2px solid var(--candlelight);outline-offset:3px}
 .btn-gold-sm{background:var(--beeswax);color:var(--pitch);border:1px solid var(--beeswax)}
 .btn-velvet{background:transparent;color:#D4BAEB;border:1px solid #B58ACB}.btn-velvet:hover{background:rgba(115,61,123,.16);color:#EBDDF7;border-color:#D4BAEB}
@@ -697,7 +701,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="hero-bullets">Beginner-friendly<br>Pre-ball rehearsals included</p>
     </div>
     <div class="hero-ctas">
-      <a href="#tickets" class="btn btn-gold">Get tickets</a>
+      <a href="#tickets" class="btn btn-gold">Sold Out</a>
     </div>
     <a href="#ticket-includes" class="hero-more">What&rsquo;s Included <span aria-hidden="true">&rarr;</span></a>
   </div>
@@ -717,7 +721,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><span><a href="#rehearsals" class="experience-inline-link">Rehearsals</a> included with your ticket</span></li>
           <li>Costumes and masks required</li>
         </ul>
-        <a href="#tickets" class="hero-more experience-ticket-link">Get your tickets <span aria-hidden="true">&rarr;</span></a>
+        <a href="#tickets" class="hero-more experience-ticket-link">All Tickets Sold Out</a>
       </div>
       <div class="vid-col video-frame reveal d2" id="expVid">
         <iframe src="https://www.youtube-nocookie.com/embed/sdBhvGbSJNI" title="Celestial Winter Masquerade experience video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -777,7 +781,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="tix-bg" id="tixBg"></div>
   <div class="wrap">
     <span class="eyebrow reveal">Tickets</span>
-    <h2 class="stitle reveal">One Ball. Four Rehearsals. One Ticket.</h2>
+    <h2 class="stitle reveal">All Tickets Sold Out</h2>
     <div class="tix-layout">
       <!-- LEFT: ticket rows -->
       <div class="reveal d1">
@@ -789,7 +793,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="tix-left">
                 <div class="tix-role">Couples Ticket</div>
                 <div class="tix-desc">Access for two guests attending as a dance pair. Roles open to all genders.</div>
-                <a class="tix-btn btn-gold-sm" data-ticket-type="Couples" href="https://enchanted-gala.myhelcim.com/hosted/?token=7530590d572c44a3f0af74&amp;productId=1747066&amp;productQuantity=1&amp;amountHash=b33adfc73660828b6e5eb61ccceb96cddc1ea46c5fdb24f53706461e1cbc5818" target="_blank" rel="noopener">Get Couples Ticket</a>
+                <span class="tix-btn tix-sold-out">Sold Out</span>
               </div>
               <div class="tix-right"><div class="tix-price">$240</div><div class="tix-note">for two guests<br>(save $20)</div></div>
             </div>
@@ -801,8 +805,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="tix-left">
                 <div class="tix-role">Follower</div>
                 <div class="tix-desc">The dancer who responds to cues from the Leader. Open to all genders; no partner required.</div>
-                <p class="tix-waitlist-note" id="follower-waitlist-note"><strong>Follower ticket sales are temporarily paused.</strong> More tickets may become available later. Join the waitlist and we&rsquo;ll notify you if more tickets are released.</p>
-                <a class="tix-btn btn-velvet" href="https://tally.so/r/ZjQZQe" aria-describedby="follower-waitlist-note" target="_blank" rel="noopener">Join the waitlist</a>
+                <span class="tix-btn tix-sold-out">Sold Out</span>
               </div>
               <div class="tix-right"><div class="tix-price">$130</div><div class="tix-note">per person</div></div>
             </div>
@@ -814,7 +817,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="tix-left">
                 <div class="tix-role">Leader</div>
                 <div class="tix-desc">The dancer who guides the couple&rsquo;s movement. Open to all genders; no partner required.</div>
-                <a class="tix-btn btn-teal" data-ticket-type="Leader" href="https://enchanted-gala.myhelcim.com/hosted/?token=c793540264f37ff40606f5&amp;productId=1747062&amp;productQuantity=1&amp;amountHash=6c1f52718710433296a8f0815bad8c4ec73d15ffdd8ef7bb0de9dfdd83280948" target="_blank" rel="noopener">Get Leader Ticket</a>
+                <span class="tix-btn tix-sold-out">Sold Out</span>
               </div>
               <div class="tix-right"><div class="tix-price">$130</div><div class="tix-note">per person</div></div>
             </div>
@@ -909,6 +912,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>A masquerade mask and shoes you can comfortably dance in</li>
       </ul>
       <a class="pinterest-link" href="https://pin.it/4q8zSmSXJ" target="_blank" rel="noopener">Open Pinterest inspiration <span aria-hidden="true">&#8599;</span></a>
+      <a class="pinterest-link" href="/blog/mens-celestial-masquerade-style-guide/">Gentlemen&rsquo;s Guide to Masquerade</a>
     </div>
     <div class="outfit-grid reveal d1" aria-label="Celestial masquerade outfit inspiration">
       <div class="outfit-card"><img src="/celestial-winter-masquerade/public/images/celestial-hair.webp" alt="Silver moon and star hair accessories with celestial eveningwear" loading="lazy"/></div>
@@ -965,10 +969,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="final-cta">
   <div class="final-bg" id="finalBg"></div>
   <div class="final-c reveal">
-    <h2 class="final-t">You Can Keep Scrolling.<br>Or You Can Actually Do This.</h2>
-    <p class="final-m">Scottish Cultural Centre &middot; Vancouver &middot; December 18, 2026</p>
-    <p class="final-s">No experience required. Just a room full of people who decided to step into something beautiful &mdash; and are glad they did.</p>
-    <a href="#tickets" class="btn btn-gold" style="font-size:12px;padding:16px 48px">Get your ticket</a>
+    <h2 class="final-t">Join the Mailing List</h2>
+    <p class="final-m">Celestial Winter Masquerade is sold out.</p>
+    <p class="final-s">Get notified about ticket drops, our other events and workshops, and discounts.</p>
+      <div class="nl-embed">
+        <iframe data-tally-src="https://tally.so/embed/44p0VO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="214" frameborder="0" marginheight="0" marginwidth="0" title="Join the Mailing List"></iframe>
+      </div>
   </div>
 </section>
 
@@ -1002,9 +1008,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- STICKY BAR -->
 <div id="sticky">
   <div class="sticky-info">
-    <span class="sticky-name">From $130 &middot; Dec 18</span>
+    <span class="sticky-name">Sold Out &middot; Dec 18</span>
   </div>
-  <a href="#tickets" class="sticky-btn">Get Your Ticket</a>
+  <a href="#final-cta" class="sticky-btn">Join the Mailing List</a>
 </div>
 
 <script>
@@ -1146,5 +1152,7 @@ loadResources().then(R => {
   initTicketCards();
 });
 </script>
+<!-- Tally embed loader -->
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
 </body>
 </html>

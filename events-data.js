@@ -16,9 +16,9 @@ window.nocturneEvents = [
     "location": "Vancouver, BC",
     "image": "/images/4.%20celestial%20-%20card.webp",
     "description": "A candlelit winter masquerade at the Scottish Cultural Centre, with guided rehearsals, live music, celestial winter decor, and an elegant evening of historic social dancing.",
-    "status": "Tickets Available",
-    "cta": "Buy Tickets",
-    "anchor": "tickets"
+    "status": "Sold Out",
+    "cta": "Join the Mailing List",
+    "anchor": "final-cta"
   },
   {
     "id": "end-of-summer-picnic",
