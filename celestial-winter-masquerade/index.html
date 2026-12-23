@@ -291,14 +291,13 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
 .hero-title{font-family:'Kingred',var(--font-serif);font-size:clamp(2.6rem,5.6vw,4.9rem);color:var(--candlelight);text-shadow:0 10px 38px rgba(0,0,0,.6)}
 .hero-location{line-height:1.7}
 .hero-bullets{opacity:.95;max-width:480px}
-/* One continuous night sky behind every section, with a tiled starfield. */
 #gallery,#rehearsals,#ball-highlights,#people,#events{position:relative;overflow:hidden;border:0;color:var(--parchment)}
-#gallery,#rehearsals,#ball-highlights,#people,#events{background:#0d1530}
+#gallery,#rehearsals,#ball-highlights,#people,#events{background:none}
+/* One night-sky image runs behind every section. The file is mirrored top to bottom, so it repeats without a seam. */
+.night-sky{background:linear-gradient(90deg,rgba(8,14,32,.1) 5%,rgba(8,14,32,.7) 22%,rgba(8,14,32,.7) 78%,rgba(8,14,32,.1) 95%),url('/celestial-winter-masquerade/public/images/recap/constellations.webp') 50% 0/100% auto repeat-y #070d1f}
+@media(max-width:860px){.night-sky{background-image:linear-gradient(rgba(8,14,32,.62),rgba(8,14,32,.62)),url('/celestial-winter-masquerade/public/images/recap/constellations.webp');background-size:auto,900px auto}}
+.night-sky .memory-text p{opacity:1}
 #gallery .wrap,#gallery .gallery-shell,#rehearsals .wrap,#ball-highlights .wrap,#people .wrap,#events .wrap{position:relative;z-index:1}
-/* Stars stay bright at the edges and fade behind the text column. */
-#gallery::before,#rehearsals::before,#ball-highlights::before,#people::before,#events::before,#gallery::after,#rehearsals::after,#ball-highlights::after,#people::after,#events::after{content:'';position:absolute;inset:0;pointer-events:none;background:url('/celestial-winter-masquerade/public/images/recap/starfield.webp') 50% 0/700px 700px}
-#gallery::before,#rehearsals::before,#ball-highlights::before,#people::before,#events::before{-webkit-mask-image:linear-gradient(90deg,#000 11%,rgba(0,0,0,.25) 19%,rgba(0,0,0,.25) 81%,#000 89%);mask-image:linear-gradient(90deg,#000 11%,rgba(0,0,0,.25) 19%,rgba(0,0,0,.25) 81%,#000 89%)}
-#gallery::after,#rehearsals::after,#ball-highlights::after,#people::after{background-image:url('/celestial-winter-masquerade/public/images/recap/sparkles.webp');background-repeat:repeat-x;-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 15%,transparent 85%,#000 90%);mask-image:linear-gradient(90deg,#000 10%,transparent 15%,transparent 85%,#000 90%)}
 .stitle,.memory-text h2{font-family:'Kingred',var(--font-serif);letter-spacing:.01em}
 .hero-stars{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .hero-stars span{position:absolute;background:var(--pale-gold);clip-path:polygon(50% 0%,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0% 50%,46% 46%);opacity:0;animation:twinkle var(--dur,4s) ease-in-out var(--del,0s) infinite}
@@ -325,7 +324,6 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
 .playlist-inline a{color:var(--ivory);border-color:var(--hair-hi)}
 .playlist-inline a:hover{color:var(--pale-gold)}
 #events{padding:44px 0 72px}
-#events::after{display:none}
 #final-cta{position:relative;overflow:hidden;padding:84px 0 72px;text-align:center;background:linear-gradient(rgba(13,21,48,.66),rgba(13,21,48,.66)),url('/celestial-winter-masquerade/public/images/recap/mailing-list.webp') 50% 45%/cover no-repeat}
 .nl-line{font:400 16px/1.7 var(--font-sans);color:var(--ivory);max-width:500px;margin:0 auto 28px}
 .nl-embed{max-width:520px;margin:0 auto;text-align:left}
@@ -352,8 +350,6 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
   .hero-title{font-size:clamp(2.1rem,11vw,3.4rem);margin-bottom:18px}
   .hero-details{margin-bottom:26px}
   .gallery-shell{padding:0 26px}
-  #gallery::after,#rehearsals::after,#people::after,#ball-highlights::after,#events::after{display:none}
-  #gallery::before,#rehearsals::before,#people::before,#ball-highlights::before,#events::before{opacity:.4;-webkit-mask-image:none;mask-image:none}
   .rehearsal-video{align-self:center}
   .person-link{font-size:10px;letter-spacing:0}
 }
@@ -403,6 +399,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<div class="night-sky">
 <section id="gallery" class="light-section">
   <div class="wrap">
     <div class="gallery-head">
@@ -501,6 +498,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+
+</div>
 
 <section id="final-cta">
   <div class="wrap reveal">
