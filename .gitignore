@@ -6,3 +6,6 @@ output/
 node_modules/
 .DS_Store
 ._*
+
+# AI-generated image drafts: keep on this computer only.
+generated_images/
