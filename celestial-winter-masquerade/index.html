@@ -292,34 +292,20 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
 .hero-location{line-height:1.7}
 .hero-bullets{opacity:.95;max-width:480px}
 /* One continuous night sky behind every section, with a tiled starfield. */
-#gallery,#rehearsals,#ball-highlights,#events{position:relative;overflow:hidden;border:0;color:var(--parchment)}
-#gallery{background:radial-gradient(70% 46% at 80% 50%,rgba(62,84,170,.38),transparent 70%),linear-gradient(180deg,#0a0f1c,#101a3c)}
-#rehearsals{background:radial-gradient(60% 46% at 12% 50%,rgba(96,70,160,.32),transparent 70%),linear-gradient(180deg,#101a3c,#131b45)}
-#ball-highlights{background:radial-gradient(60% 46% at 88% 50%,rgba(44,110,170,.34),transparent 70%),linear-gradient(180deg,#131b45,#0d1533)}
-#gallery .wrap,#gallery .gallery-shell,#rehearsals .wrap,#ball-highlights .wrap,#events .wrap{position:relative;z-index:1}
+#gallery,#rehearsals,#ball-highlights,#people,#events{position:relative;overflow:hidden;border:0;color:var(--parchment)}
+#gallery,#rehearsals,#ball-highlights,#people,#events{background:#0d1530}
+#gallery .wrap,#gallery .gallery-shell,#rehearsals .wrap,#ball-highlights .wrap,#people .wrap,#events .wrap{position:relative;z-index:1}
 /* Stars stay bright at the edges and fade behind the text column. */
-#gallery::before,#rehearsals::before,#ball-highlights::before,#events::before,#gallery::after,#rehearsals::after,#ball-highlights::after,#events::after{content:'';position:absolute;inset:0;pointer-events:none;background:url('/celestial-winter-masquerade/public/images/recap/starfield.webp') 50% 0/700px 700px}
-#gallery::before,#rehearsals::before,#ball-highlights::before,#events::before{-webkit-mask-image:linear-gradient(90deg,#000 11%,rgba(0,0,0,.25) 19%,rgba(0,0,0,.25) 81%,#000 89%);mask-image:linear-gradient(90deg,#000 11%,rgba(0,0,0,.25) 19%,rgba(0,0,0,.25) 81%,#000 89%)}
-#gallery::after,#rehearsals::after,#ball-highlights::after,#events::after{background-image:url('/celestial-winter-masquerade/public/images/recap/sparkles.webp');-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 15%,transparent 85%,#000 90%);mask-image:linear-gradient(90deg,#000 10%,transparent 15%,transparent 85%,#000 90%)}
+#gallery::before,#rehearsals::before,#ball-highlights::before,#people::before,#events::before,#gallery::after,#rehearsals::after,#ball-highlights::after,#people::after,#events::after{content:'';position:absolute;inset:0;pointer-events:none;background:url('/celestial-winter-masquerade/public/images/recap/starfield.webp') 50% 0/700px 700px}
+#gallery::before,#rehearsals::before,#ball-highlights::before,#people::before,#events::before{-webkit-mask-image:linear-gradient(90deg,#000 11%,rgba(0,0,0,.25) 19%,rgba(0,0,0,.25) 81%,#000 89%);mask-image:linear-gradient(90deg,#000 11%,rgba(0,0,0,.25) 19%,rgba(0,0,0,.25) 81%,#000 89%)}
+#gallery::after,#rehearsals::after,#ball-highlights::after,#people::after{background-image:url('/celestial-winter-masquerade/public/images/recap/sparkles.webp');background-repeat:repeat-x;-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 15%,transparent 85%,#000 90%);mask-image:linear-gradient(90deg,#000 10%,transparent 15%,transparent 85%,#000 90%)}
 .stitle,.memory-text h2{font-family:'Kingred',var(--font-serif);letter-spacing:.01em}
-.moon-phases{color:var(--candlelight);display:flex;align-items:center;gap:26px;margin-bottom:58px}
-.moon-phases::before,.moon-phases::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--hair-hi))}
-.moon-phases::after{transform:scaleX(-1)}
-.moon-phases svg{width:min(364px,62vw);height:auto;flex:none;filter:drop-shadow(0 0 10px rgba(232,212,154,.45))}
-.constellation{position:absolute;width:230px;fill:var(--pale-gold);opacity:.6;pointer-events:none}
-.constellation path{stroke:var(--candlelight);stroke-width:.8;stroke-dasharray:3 5;opacity:.7}
-.constellation circle{filter:drop-shadow(0 0 5px var(--pale-gold))}
-.c-left{left:12px;top:60px}
-.c-right{right:10px;bottom:50px}
-@media(max-width:1380px){.constellation{display:none}}
-.crescent{position:absolute;right:5%;top:46px;width:104px;height:104px;border-radius:50%;box-shadow:inset -20px -9px 0 0 var(--pale-gold);transform:rotate(-18deg);filter:drop-shadow(0 0 26px rgba(232,212,154,.5))}
 .hero-stars{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .hero-stars span{position:absolute;background:var(--pale-gold);clip-path:polygon(50% 0%,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0% 50%,46% 46%);opacity:0;animation:twinkle var(--dur,4s) ease-in-out var(--del,0s) infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--op,.6);transform:scale(1)}}
-.memory-section .video-frame{border:1px solid var(--candlelight)!important;border-radius:14px;box-shadow:0 0 0 6px rgba(10,15,28,.5),0 0 0 7px var(--hair-hi),0 0 60px rgba(90,120,220,.35);background:#05070e}
+.memory-section .video-frame{border:0;background:none}
 .rehearsal-video{margin:0;justify-self:center}
 .rehearsal-video figcaption{font:400 12px/1.6 var(--font-sans);color:var(--parchment);opacity:.8;margin-top:16px;text-align:center}
-.memory-list li::before{width:12px;height:12px;top:.38em;left:-1px;transform:none;background:var(--pale-gold);clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%)}
 .light-section p,.light-section .ssub,.memory-text p{color:var(--parchment)}
 .light-section .stitle,.light-section h2,.memory-text h2{color:var(--candlelight)}
 .gallery-shell{margin-left:0;margin-right:0;padding:0 44px}
@@ -338,18 +324,19 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
 .playlist-inline strong{color:var(--candlelight)}
 .playlist-inline a{color:var(--ivory);border-color:var(--hair-hi)}
 .playlist-inline a:hover{color:var(--pale-gold)}
-#events{background:linear-gradient(180deg,#0a0f1c,#0a0f1c);padding-bottom:64px}
+#events{padding:44px 0 72px}
+#events::after{display:none}
 #events .events-head .eyebrow{color:var(--candlelight)}
 #events .events-head .stitle{color:var(--ivory)}
 .events-empty{grid-column:1/-1;font:400 16px/1.8 var(--font-sans)}
 .events-empty a{border-bottom:1px solid var(--beeswax)}
-#people{background:linear-gradient(180deg,#0d1533 0%,rgba(13,21,51,.5) 22%,rgba(10,15,28,.55) 75%,#0a0f1c 100%),url('/celestial-winter-masquerade/public/images/recap/night-sky.webp') center/cover no-repeat}
-#people .people-head{text-align:center}
+#people{padding:52px 0 44px}
+.people-head{margin-bottom:24px}
 .people-head{grid-template-columns:1fr}
-.people-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 20px}
-.person-card{background:none;border:0;min-height:0;align-items:center;text-align:center;backdrop-filter:none}
-.person-image{width:156px;max-width:100%;aspect-ratio:4/5;border:1px solid var(--candlelight);border-radius:78px 78px 4px 4px;outline:1px solid var(--hair);outline-offset:5px;background:#0a0f1c}
-.person-body{padding:18px 4px 0;align-items:center;gap:6px}
+.people-grid{grid-template-columns:repeat(4,156px);justify-content:space-between;gap:30px 20px}
+.person-card{background:none;border:0;min-height:0;backdrop-filter:none}
+.person-image{aspect-ratio:4/5;border:1px solid var(--hair-hi);background:#0a0f1c}
+.person-body{padding:12px 0 0;gap:4px}
 .person-role{font-size:10px;color:var(--candlelight);opacity:1}
 .person-name{color:var(--ivory);font-size:1.05rem}
 .person-link{margin-top:0;color:var(--pale-gold);opacity:1;font-size:11px;letter-spacing:.02em;overflow-wrap:anywhere}
@@ -360,17 +347,12 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
   .hero-title{font-size:clamp(2.1rem,11vw,3.4rem);margin-bottom:18px}
   .hero-details{margin-bottom:26px}
   .gallery-shell{padding:0 26px}
-  .moon-phases{gap:14px;margin-bottom:40px}
-  .crescent{width:64px;height:64px;right:26px;top:40px;box-shadow:inset -12px -6px 0 0 var(--pale-gold)}
-  #gallery::after,#rehearsals::after,#ball-highlights::after,#events::after{display:none}
-  #gallery::before,#rehearsals::before,#ball-highlights::before,#events::before{opacity:.4;-webkit-mask-image:none;mask-image:none}
+  #gallery::after,#rehearsals::after,#people::after,#ball-highlights::after,#events::after{display:none}
+  #gallery::before,#rehearsals::before,#people::before,#ball-highlights::before,#events::before{opacity:.4;-webkit-mask-image:none;mask-image:none}
   .rehearsal-video{align-self:center}
-  .people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
-  .person-image{width:128px}
-  .person-body{padding:16px 0 0}
+  .people-grid{grid-template-columns:repeat(2,minmax(0,156px));justify-content:start;gap:26px 22px}
   .person-link{font-size:10px;letter-spacing:0}
 }
-@media(min-width:861px) and (max-width:1040px){.people-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 @media(prefers-reduced-motion:reduce){.hero-stars span{opacity:var(--op,.6)}.hero-eyebrow,.hero-title,.hero-details,.hero-ctas,.reveal{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="/shared-components.css"/>
@@ -417,7 +399,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="gallery" class="light-section">
   <div class="wrap">
-    <div class="moon-phases" aria-hidden="true"><svg viewBox="0 0 364 40" fill="none" stroke="currentColor" stroke-width="1"><circle cx="26" cy="20" r="9"/><circle cx="78" cy="20" r="9"/><path d="M78 11A9 9 0 0 1 78 29A4.0 9 0 0 0 78 11Z" fill="currentColor" stroke="none"/><circle cx="130" cy="20" r="9"/><path d="M130 11A9 9 0 0 1 130 29A4.0 9 0 0 1 130 11Z" fill="currentColor" stroke="none"/><circle cx="182" cy="20" r="13" fill="currentColor"/><circle cx="234" cy="20" r="9"/><path d="M234 11A9 9 0 0 0 234 29A4.0 9 0 0 0 234 11Z" fill="currentColor" stroke="none"/><circle cx="286" cy="20" r="9"/><path d="M286 11A9 9 0 0 0 286 29A4.0 9 0 0 1 286 11Z" fill="currentColor" stroke="none"/><circle cx="338" cy="20" r="9"/></svg></div>
     <div class="gallery-head">
       <div class="reveal">
         <span class="eyebrow">Photos From the Evening</span>
@@ -435,7 +416,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/sunflower-mask.webp" width="935" height="1400" alt="A guest in an ornate mask decorated with a sunflower and fern at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/blue-satin-dance.webp" width="933" height="1400" alt="A pair dancing under navy drapery and string lights at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/moon-portrait.webp" width="935" height="1400" alt="Two masked guests posing beside the crescent moon backdrop at the Celestial Winter Masquerade" loading="lazy"/></div>
-      <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/croissant-table.webp" width="935" height="1400" alt="Croissant sandwiches, cheese, and fresh fruit on the refreshment table at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/laughing-dancers.webp" width="933" height="1400" alt="A masked couple laughing on the dance floor at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/candlelit-table.webp" width="935" height="1400" alt="Lilac candles and gold leaves on a table beneath star lanterns at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/floral-gown-waltz.webp" width="933" height="1400" alt="A couple waltzing in a navy floral gown and tuxedo at the Celestial Winter Masquerade" loading="lazy"/></div>
@@ -445,6 +425,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/black-lace-mask.webp" width="933" height="1400" alt="A guest smiling in a black lace mask while dancing at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/ruffled-collar-dance.webp" width="933" height="1400" alt="A guest in a red velvet costume dancing with a partner in pink at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/clarinetist.webp" width="935" height="1400" alt="A masked clarinetist performing against a starry backdrop at the Celestial Winter Masquerade" loading="lazy"/></div>
+      <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/croissant-table.webp" width="935" height="1400" alt="Croissant sandwiches, cheese, and fresh fruit on the refreshment table at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/friends-in-gold-masks.webp" width="935" height="1400" alt="Two friends in gold masks and blue gowns sharing a hug at the Celestial Winter Masquerade" loading="lazy"/></div>
       <div class="portrait-card"><img src="/celestial-winter-masquerade/public/images/recap/red-gown-dance.webp" width="933" height="1400" alt="A masked couple dancing in black and deep red at the Celestial Winter Masquerade" loading="lazy"/></div>
     </div>
@@ -456,7 +437,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section id="rehearsals" class="memory-section soft-section">
-  <svg class="constellation c-left" viewBox="0 0 400 400" aria-hidden="true"><path d="M40 70L120 110"/><path d="M120 110L185 175"/><path d="M185 175L270 190"/><path d="M270 190L262 285"/><path d="M262 285L360 300"/><path d="M360 300L372 205"/><path d="M372 205L270 190"/><circle cx="40" cy="70" r="4"/><circle cx="120" cy="110" r="3"/><circle cx="185" cy="175" r="5"/><circle cx="270" cy="190" r="3"/><circle cx="262" cy="285" r="4"/><circle cx="360" cy="300" r="3"/><circle cx="372" cy="205" r="4"/></svg>
   <div class="wrap memory-block">
     <div class="memory-text reveal">
       <span class="eyebrow">Rehearsals</span>
@@ -478,8 +458,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 <section id="ball-highlights" class="memory-section light-section">
-  <div class="crescent" aria-hidden="true"></div>
-  <svg class="constellation c-right" viewBox="0 0 400 400" aria-hidden="true"><path d="M50 300L110 205"/><path d="M110 205L200 240"/><path d="M200 240L290 150"/><path d="M290 150L350 60"/><path d="M290 150L330 250"/><circle cx="50" cy="300" r="4"/><circle cx="110" cy="205" r="5"/><circle cx="200" cy="240" r="3"/><circle cx="290" cy="150" r="5"/><circle cx="350" cy="60" r="3"/><circle cx="330" cy="250" r="3"/></svg>
   <div class="wrap memory-block flip">
     <div class="video-frame reveal"><iframe src="https://www.youtube-nocookie.com/embed/6q_PYpDD_KI" title="Celestial Winter Masquerade evening highlights" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div class="memory-text reveal d1">
@@ -495,14 +473,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="people-head reveal"><div><span class="eyebrow">People Who Made the Evening</span><h2 class="stitle">Performers &amp; Photography</h2></div></div>
     <div class="people-grid">
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-gmweek.webp" alt="GMWEEK playing the piano at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Piano</p><h3 class="person-name">GMWEEK</h3><a class="person-link" href="https://www.instagram.com/gmweek/" target="_blank" rel="noopener">@gmweek <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-patricia-celan.webp" alt="Patricia Celan singing at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Vocals</p><h3 class="person-name">Patricia Celan</h3><a class="person-link" href="https://www.instagram.com/patriciacelan/" target="_blank" rel="noopener">@patriciacelan <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-hermes-kali.webp" alt="Hermes Kali playing guitar at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Musician</p><h3 class="person-name">Hermes Kali</h3><a class="person-link" href="https://www.instagram.com/hermes.kali.music/" target="_blank" rel="noopener">@hermes.kali.music <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-boris-reitman.webp" alt="Boris Reitman playing clarinet at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Musician</p><h3 class="person-name">Boris Reitman</h3></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-alea-bellydance.webp" alt="Alea Bellydance performing with light wings at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Belly Dance</p><h3 class="person-name">Alea Bellydance</h3><a class="person-link" href="https://www.instagram.com/officially_alea/" target="_blank" rel="noopener">@officially_alea <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-amal-varghese.webp" alt="Amal Varghese at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Amal Varghese</h3><a class="person-link" href="https://www.instagram.com/amalvarghese.exe/" target="_blank" rel="noopener">@amalvarghese.exe <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-zak-mohamud.webp" alt="Zak Mohamud at the Celestial Winter Masquerade" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Zak Mohamud</h3><a class="person-link" href="https://www.instagram.com/zakarymaxamed/" target="_blank" rel="noopener">@zakarymaxamed <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-rui-liang.webp" alt="" width="800" height="1000" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Rui Liang</h3></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-gmweek.webp" alt="GMWEEK playing the piano at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Piano</p><h3 class="person-name">GMWEEK</h3><a class="person-link" href="https://www.instagram.com/gmweek/" target="_blank" rel="noopener">@gmweek <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-patricia-celan.webp" alt="Patricia Celan singing at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Vocals</p><h3 class="person-name">Patricia Celan</h3><a class="person-link" href="https://www.instagram.com/patriciacelan/" target="_blank" rel="noopener">@patriciacelan <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-hermes-kali.webp" alt="Hermes Kali playing guitar at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Musician</p><h3 class="person-name">Hermes Kali</h3><a class="person-link" href="https://www.instagram.com/hermes.kali.music/" target="_blank" rel="noopener">@hermes.kali.music <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-boris-reitman.webp" alt="Boris Reitman playing clarinet at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Musician</p><h3 class="person-name">Boris Reitman</h3></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-alea-bellydance.webp" alt="Alea Bellydance performing with light wings at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Belly Dance</p><h3 class="person-name">Alea Bellydance</h3><a class="person-link" href="https://www.instagram.com/officially_alea/" target="_blank" rel="noopener">@officially_alea <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-amal-varghese.webp" alt="Amal Varghese at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Amal Varghese</h3><a class="person-link" href="https://www.instagram.com/amalvarghese.exe/" target="_blank" rel="noopener">@amalvarghese.exe <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-zak-mohamud.webp" alt="Zak Mohamud at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Zak Mohamud</h3><a class="person-link" href="https://www.instagram.com/zakarymaxamed/" target="_blank" rel="noopener">@zakarymaxamed <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-rui-liang.webp" alt="" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Rui Liang</h3></div></article>
     </div>
   </div>
 </section>
