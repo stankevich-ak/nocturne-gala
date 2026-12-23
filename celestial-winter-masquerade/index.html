@@ -326,6 +326,10 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
 .playlist-inline a:hover{color:var(--pale-gold)}
 #events{padding:44px 0 72px}
 #events::after{display:none}
+#final-cta{position:relative;overflow:hidden;padding:84px 0 72px;text-align:center;background:linear-gradient(rgba(13,21,48,.66),rgba(13,21,48,.66)),url('/celestial-winter-masquerade/public/images/recap/mailing-list.webp') 50% 45%/cover no-repeat}
+.nl-line{font:400 16px/1.7 var(--font-sans);color:var(--ivory);max-width:500px;margin:0 auto 28px}
+.nl-embed{max-width:520px;margin:0 auto;text-align:left}
+.nl-embed iframe{width:100%;display:block;border:0}
 #events .events-head .eyebrow{color:var(--candlelight)}
 #events .events-head .stitle{color:var(--ivory)}
 .events-empty{grid-column:1/-1;font:400 16px/1.8 var(--font-sans)}
@@ -333,9 +337,10 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
 #people{padding:52px 0 44px}
 .people-head{margin-bottom:24px}
 .people-head{grid-template-columns:1fr}
-.people-grid{grid-template-columns:repeat(4,156px);justify-content:space-between;gap:30px 20px}
+.people-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
 .person-card{background:none;border:0;min-height:0;backdrop-filter:none}
-.person-image{aspect-ratio:4/5;border:1px solid var(--hair-hi);background:#0a0f1c}
+.person-image{aspect-ratio:1/1;border:1px solid var(--hair-hi);background:#0a0f1c}
+.person-image img{object-position:50% 22%}
 .person-body{padding:12px 0 0;gap:4px}
 .person-role{font-size:10px;color:var(--candlelight);opacity:1}
 .person-name{color:var(--ivory);font-size:1.05rem}
@@ -350,9 +355,10 @@ body{padding-bottom:0;background:var(--navy-dark);color:var(--parchment)}
   #gallery::after,#rehearsals::after,#people::after,#ball-highlights::after,#events::after{display:none}
   #gallery::before,#rehearsals::before,#people::before,#ball-highlights::before,#events::before{opacity:.4;-webkit-mask-image:none;mask-image:none}
   .rehearsal-video{align-self:center}
-  .people-grid{grid-template-columns:repeat(2,minmax(0,156px));justify-content:start;gap:26px 22px}
   .person-link{font-size:10px;letter-spacing:0}
 }
+@media(max-width:860px){.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 @media(prefers-reduced-motion:reduce){.hero-stars span{opacity:var(--op,.6)}.hero-eyebrow,.hero-title,.hero-details,.hero-ctas,.reveal{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="/shared-components.css"/>
@@ -479,12 +485,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-boris-reitman.webp" alt="Boris Reitman playing clarinet at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Musician</p><h3 class="person-name">Boris Reitman</h3></div></article>
       <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-alea-bellydance.webp" alt="Alea Bellydance performing with light wings at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Belly Dance</p><h3 class="person-name">Alea Bellydance</h3><a class="person-link" href="https://www.instagram.com/officially_alea/" target="_blank" rel="noopener">@officially_alea <span aria-hidden="true">&#8599;</span></a></div></article>
       <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-amal-varghese.webp" alt="Amal Varghese at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Amal Varghese</h3><a class="person-link" href="https://www.instagram.com/amalvarghese.exe/" target="_blank" rel="noopener">@amalvarghese.exe <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-zak-mohamud.webp" alt="Zak Mohamud at the Celestial Winter Masquerade" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Zak Mohamud</h3><a class="person-link" href="https://www.instagram.com/zakarymaxamed/" target="_blank" rel="noopener">@zakarymaxamed <span aria-hidden="true">&#8599;</span></a></div></article>
-      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-rui-liang.webp" alt="" width="640" height="800" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Rui Liang</h3></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-zak-mohamud.webp" alt="Zak Mohamud at the Celestial Winter Masquerade" width="640" height="640" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Zak Mohamud</h3><a class="person-link" href="https://www.instagram.com/zakarymaxamed/" target="_blank" rel="noopener">@zakarymaxamed <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="person-card reveal"><div class="person-image"><img src="/celestial-winter-masquerade/public/images/recap/people-rui-liang.webp" alt="" width="640" height="640" loading="lazy"/></div><div class="person-body"><p class="person-role">Photography</p><h3 class="person-name">Rui Liang</h3></div></article>
     </div>
   </div>
 </section>
-<section id="events"><span id="final-cta"></span>
+<section id="events">
   <div class="wrap">
     <div class="events-head reveal">
       <span class="eyebrow">Next Nocturne Gala Events</span>
@@ -492,6 +498,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="event-grid" data-event-list="next">
       <p class="events-empty">Our next event will be announced soon. <a href="/events/">Explore all events</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="final-cta">
+  <div class="wrap reveal">
+    <h2 class="stitle">Join Our Mailing List</h2>
+    <p class="nl-line">Be the first to learn about our other events.</p>
+    <div class="nl-embed">
+      <iframe data-tally-src="https://tally.so/embed/44p0VO?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="214" frameborder="0" marginheight="0" marginwidth="0" title="Join Our Mailing List"></iframe>
     </div>
   </div>
 </section>
@@ -542,5 +558,7 @@ for(let i=0;i<46;i++){
   heroStars.appendChild(star);
 }
 </script>
+<!-- Tally embed loader -->
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
 </body>
 </html>
