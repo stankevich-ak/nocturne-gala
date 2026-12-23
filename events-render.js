@@ -32,7 +32,7 @@
     frame.append(image, element('span', `ev-status${past ? ' past' : ''}`, past ? 'Past Event' : event.status));
     cover.append(frame);
     const body = element('div', 'ev-body');
-    const meta = element('p', 'ev-meta', `${event.location} · `);
+    const meta = element('p', 'ev-meta', `${event.location} \u00b7 `);
     const date = element('time', '', dateLabel(event.date));
     date.dateTime = event.date;
     meta.append(date);
@@ -60,6 +60,21 @@
         const button = link(`/${event.id}/`, 'sticky-btn', event.location.split(',')[0]);
         button.title = `${event.name}, ${event.location}`;
         return button;
+      }));
+    });
+    document.querySelectorAll('[data-past-links]').forEach(container => {
+      container.replaceChildren(...past.map(event => {
+        const row = link(`/${event.id}/`, 'past-card');
+        const thumb = element('span', 'past-thumb');
+        const image = element('img');
+        image.src = event.image;
+        image.alt = '';
+        image.loading = 'lazy';
+        thumb.append(image);
+        const copy = element('span', 'past-copy');
+        copy.append(element('span', 'past-event-title', event.name), element('span', 'past-event-location', `${event.location} \u00b7 ${dateLabel(event.date)}`));
+        row.append(thumb, copy, element('span', 'past-cta', 'View Recap \u2192'));
+        return row;
       }));
     });
     document.querySelectorAll('[data-event-list]').forEach(container => {

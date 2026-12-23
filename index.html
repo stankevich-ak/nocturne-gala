@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8"/>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQRVTR8V8G"></script>
 <script>
@@ -34,7 +35,6 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=914146107853520&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Nocturne Gala — Historic Dance Balls & Immersive Social Events in BC</title>
 <meta name="description" content="Nocturne Gala creates beginner-friendly historic dance balls and immersive social events in British Columbia, with guided rehearsals, elegant dress, live music, and atmospheric evenings."/>
@@ -340,6 +340,7 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 .hl-tile.video{flex-basis:211px;aspect-ratio:9/16;padding:0}
 .hl-tile.video iframe{display:block;width:100%;height:100%;border:0;background:var(--ebony)}
 .hl-tile.video{cursor:pointer}
+.past-list{display:grid;gap:14px}
 [data-when][hidden],#sticky[data-when][hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/shared-components.css"/>
@@ -424,11 +425,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="past-head reveal">
       <span class="eyebrow">Past Events</span>
     </div>
-    <a class="past-card reveal d1" href="https://nocturne-gala.vercel.app/spring-gala/" aria-label="View the Spring Gala recap">
-      <span class="past-thumb"><img src="/events/images/spring%20-%20card.webp" alt="Spring Gala"/></span>
-      <span class="past-copy"><span class="past-event-title">Spring Gala</span><span class="past-event-location">Vancouver, May 8th, 2026</span></span>
-      <span class="past-cta">View Recap &rarr;</span>
-    </a>
+    <!-- Filled from /events-data.js, newest first. -->
+    <div class="past-list" data-past-links></div>
   </div>
 </section>
 
