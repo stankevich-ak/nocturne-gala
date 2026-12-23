@@ -104,75 +104,6 @@ src="https://www.facebook.com/tr?id=914146107853520&ev=PageView&noscript=1"
         "height": 630
       },
       "inLanguage": "en-CA"
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://nocturne-gala.vercel.app/#upcoming-events",
-      "name": "Upcoming Nocturne Gala events",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@id": "https://nocturne-gala.vercel.app/blood-moon-ball#event"
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@id": "https://nocturne-gala.vercel.app/celestial-winter-masquerade#event"
-          }
-        }
-      ]
-    },
-    {
-      "@type": "Event",
-      "@id": "https://nocturne-gala.vercel.app/blood-moon-ball#event",
-      "name": "Blood Moon Ball",
-      "description": "A gothic historic dance ball on Halloween night in Victoria, BC, with vampire court atmosphere, candlelight, and social dancing.",
-      "startDate": "2026-10-31",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "image": "https://nocturne-gala.vercel.app/images/3.%20vampire%20-%20card.webp",
-      "url": "https://nocturne-gala.vercel.app/blood-moon-ball",
-      "location": {
-        "@type": "Place",
-        "name": "Victoria, BC",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Victoria",
-          "addressRegion": "BC",
-          "addressCountry": "CA"
-        }
-      },
-      "organizer": {
-        "@id": "https://nocturne-gala.vercel.app/#organization"
-      }
-    },
-    {
-      "@type": "Event",
-      "@id": "https://nocturne-gala.vercel.app/celestial-winter-masquerade#event",
-      "name": "Celestial Winter Masquerade",
-      "description": "A candlelit winter masquerade in Vancouver, BC, with guided rehearsals, live music, and celestial winter atmosphere.",
-      "startDate": "2026-12-18",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "image": "https://nocturne-gala.vercel.app/images/4.%20celestial%20-%20card.webp",
-      "url": "https://nocturne-gala.vercel.app/celestial-winter-masquerade",
-      "location": {
-        "@type": "Place",
-        "name": "Scottish Cultural Centre",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Vancouver",
-          "addressRegion": "BC",
-          "addressCountry": "CA"
-        }
-      },
-      "organizer": {
-        "@id": "https://nocturne-gala.vercel.app/#organization"
-      }
     }
   ]
 }
@@ -409,6 +340,7 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 .hl-tile.video{flex-basis:211px;aspect-ratio:9/16;padding:0}
 .hl-tile.video iframe{display:block;width:100%;height:100%;border:0;background:var(--ebony)}
 .hl-tile.video{cursor:pointer}
+[data-when][hidden],#sticky[data-when][hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/shared-components.css"/>
 <script defer src="/site-shell.js"></script>
@@ -450,7 +382,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1 class="hero-title">Historic Dance Balls &amp;<br><em>Immersive Social Events</em></h1>
     <p class="hero-sub">Cinematic, social, and dance-filled evenings in BC, Canada — beginner-friendly historic events with guided rehearsals, elegant dress, and live music.</p>
     <div class="hero-ctas">
-      <a href="#events" class="btn btn-gold">Upcoming Events</a>
+      <a href="#events" class="btn btn-gold" data-when="upcoming" hidden>Upcoming Events</a>
+      <a href="#newsletter" class="btn btn-gold" data-when="no-upcoming" hidden>Join the Mailing List</a>
       <a href="#about" class="btn btn-outline">About Us</a>
     </div>
   </div>
@@ -475,44 +408,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ 3. UPCOMING EVENTS ============ -->
-<section id="events">
+<!-- Cards come from /events-data.js. The whole section is hidden when there are no upcoming events. -->
+<section id="events" data-when="upcoming" hidden>
   <div class="wrap">
     <div class="events-head reveal">
       <h2 class="stitle">Upcoming Events</h2>
     </div>
-    <div class="event-grid" data-event-list="upcoming">
-
-      <!-- Blood Moon Ball -->
-      <div class="ev-card reveal">
-        <!-- EVENT IMAGE — replace gradient with a real event/poster image → 1200×675 px (16:9), JPG/WebP, ~200–400 KB -->
-        <a class="ev-img-link" href="https://nocturne-gala.vercel.app/blood-moon-ball" aria-label="Learn more about Blood Moon Ball"><div class="ev-img blood"><img class="ev-photo" src="/images/3. vampire - card.webp" alt="Blood Moon Ball"/><span class="ev-status">Sold Out</span></div></a>
-        <div class="ev-body">
-          <h3 class="ev-name">Blood Moon Ball</h3>
-          <p class="ev-meta">Victoria, BC &middot; Oct 30, 2026</p>
-          <p class="ev-desc">A gothic historic dance ball on Halloween night — vampire court, candlelight, and an immersive evening of social dancing.</p>
-          <div class="ev-ctas">
-            <a href="https://nocturne-gala.vercel.app/blood-moon-ball#tickets" class="btn btn-gold">Buy Tickets</a>
-            <a href="https://nocturne-gala.vercel.app/blood-moon-ball" class="btn btn-outline">Learn More</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Celestial Winter Masquerade -->
-      <div class="ev-card reveal d1">
-        <!-- EVENT IMAGE — replace gradient with a real event/poster image → 1200×675 px (16:9), JPG/WebP, ~200–400 KB -->
-        <a class="ev-img-link" href="https://nocturne-gala.vercel.app/celestial-winter-masquerade" aria-label="Learn more about Celestial Winter Masquerade"><div class="ev-img celestial"><img class="ev-photo" src="/images/4. celestial - card.webp" alt="Celestial Winter Masquerade"/><span class="ev-status">Sold Out</span></div></a>
-        <div class="ev-body">
-          <h3 class="ev-name">Celestial Winter Masquerade</h3>
-          <p class="ev-meta">Vancouver, BC &middot; Dec 18, 2026</p>
-          <p class="ev-desc">A candlelit winter masquerade at the Scottish Cultural Centre, with guided rehearsals, live music, and celestial winter decor.</p>
-          <div class="ev-ctas">
-            <a href="https://nocturne-gala.vercel.app/celestial-winter-masquerade#final-cta" class="btn btn-gold">Join the Mailing List</a>
-            <a href="https://nocturne-gala.vercel.app/celestial-winter-masquerade" class="btn btn-outline">Learn More</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <div class="event-grid" data-event-list="upcoming"></div>
   </div>
 </section>
 
@@ -657,14 +559,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <!-- STICKY -->
-<div id="sticky">
+<div id="sticky" data-when="upcoming" hidden>
   <div class="sticky-info">
     <span class="sticky-name">Upcoming events</span>
   </div>
-  <div class="sticky-ctas">
-    <a href="https://nocturne-gala.vercel.app/blood-moon-ball" class="sticky-btn blood" title="Blood Moon Ball — Victoria">Victoria</a>
-    <a href="https://nocturne-gala.vercel.app/celestial-winter-masquerade" class="sticky-btn" title="Celestial Winter Masquerade — Vancouver">Vancouver</a>
-  </div>
+  <div class="sticky-ctas" data-event-links></div>
 </div>
 
 <script>

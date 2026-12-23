@@ -51,6 +51,17 @@
     const isPast = event => event.past || event.date < today;
     const upcoming = events.filter(event => !isPast(event)).sort((a, b) => a.date.localeCompare(b.date));
     const past = events.filter(isPast).sort((a, b) => b.date.localeCompare(a.date));
+    // Elements marked data-when appear only when there are (or are not) upcoming events.
+    document.querySelectorAll('[data-when]').forEach(node => {
+      node.hidden = (node.dataset.when === 'upcoming') !== upcoming.length > 0;
+    });
+    document.querySelectorAll('[data-event-links]').forEach(container => {
+      container.replaceChildren(...upcoming.slice(0, 2).map(event => {
+        const button = link(`/${event.id}/`, 'sticky-btn', event.location.split(',')[0]);
+        button.title = `${event.name}, ${event.location}`;
+        return button;
+      }));
+    });
     document.querySelectorAll('[data-event-list]').forEach(container => {
       const mode = container.dataset.eventList;
       // Past-event pages retain two cards, with the nearest upcoming event first.
