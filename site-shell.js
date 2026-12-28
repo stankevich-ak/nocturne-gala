@@ -15,6 +15,9 @@
         <a href="/blog/"${active === 'blog' ? ' class="active" aria-current="page"' : ''}>Blog</a>
         <a href="/contact/"${active === 'contact' ? ' class="active" aria-current="page"' : ''}>Contact</a>
       </div>`;
+    const syncNav = () => nav.classList.toggle('scrolled', window.scrollY > 0);
+    window.addEventListener('scroll', syncNav, {passive: true});
+    syncNav();
   }
 
   const footer = document.querySelector('footer');

@@ -24,6 +24,8 @@
 .ev-ctas .btn{font-size:11px!important;padding:12px 22px!important;letter-spacing:.12em!important}
 #sticky .sticky-btn{font-size:12px!important}
 
+/* Site nav: the only place it is styled. Markup and scroll behaviour live in /site-shell.js;
+   a page only needs <nav id="nav"></nav>. */
 #nav{
   position:fixed!important;
   top:0!important;
@@ -50,23 +52,22 @@
   display:flex!important;
   align-items:center!important;
   gap:11px!important;
-  font-family:var(--font-serif,'Libre Baskerville',Georgia,serif)!important;
-  font-size:16px!important;
-  font-weight:400!important;
+  font:400 16px/1.2 'Libre Baskerville',Georgia,serif!important;
   color:var(--candlelight,#D4B86A)!important;
   letter-spacing:.02em!important;
   text-decoration:none!important;
-  text-shadow:none!important;
+  text-shadow:0 1px 10px rgba(0,0,0,.7)!important;
 }
 #nav .nav-logo{height:30px!important;width:auto!important;object-fit:contain!important;flex-shrink:0}
 #nav .nav-links{display:flex!important;gap:26px!important;align-items:center!important}
 #nav .nav-links a{
-  font:500 13px/1 var(--font-sans,'Poppins',sans-serif)!important;
+  font:500 13px/1 'Poppins',sans-serif!important;
   letter-spacing:.16em!important;
   text-transform:uppercase!important;
   color:var(--parchment,#F0E8D5)!important;
   opacity:.65!important;
-  text-shadow:none!important;
+  text-decoration:none!important;
+  text-shadow:0 1px 10px rgba(0,0,0,.7)!important;
   transition:opacity .2s,color .2s!important;
 }
 #nav .nav-links a:hover,#nav .nav-links a.active{opacity:1!important;color:var(--candlelight,#D4B86A)!important}

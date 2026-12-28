@@ -191,14 +191,6 @@ img{display:block;object-fit:cover}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 :focus-visible{outline:2px solid var(--candlelight);outline-offset:3px}
 
-#nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 44px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .3s,border-color .4s;border-bottom:1px solid transparent}
-#nav.scrolled{background:rgba(15,13,11,.96);backdrop-filter:blur(18px);padding:12px 44px;border-bottom-color:var(--hair)}
-.nav-brand{display:flex;align-items:center;gap:11px;font-family:var(--font-serif);font-size:16px;color:var(--candlelight);letter-spacing:.02em;text-decoration:none}
-.nav-logo{height:30px;width:auto;object-fit:contain;flex-shrink:0}
-.nav-links{display:flex;gap:26px;align-items:center}
-.nav-links a{font:500 13px/1 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--parchment);opacity:.65;transition:opacity .2s,color .2s}
-.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--candlelight)}
-
 #page-hero{min-height:520px;display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 44px 82px;background:radial-gradient(110% 120% at 78% 18%,#181109 0%,var(--pitch) 60%,#070605 100%)}
 .page-hero-media{position:absolute;inset:0;z-index:0;background:linear-gradient(145deg,rgba(46,24,64,.38),rgba(15,13,11,.78) 58%,rgba(7,6,5,.9)),url('/images/2. what is nocturne gala.webp') center/cover no-repeat;opacity:1}
 .page-hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,13,11,.34),rgba(15,13,11,.82))}
@@ -261,16 +253,14 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:860px){
   .wrap{padding:0 26px}
-  #nav{padding:14px 26px}#nav.scrolled{padding:10px 26px}
-  .nav-links{gap:18px}
-  .nav-brand-text{display:none}
+
   #page-hero{padding:118px 26px 70px;min-height:480px}
   .event-grid{grid-template-columns:1fr}
   .ev-ctas .btn{flex:1;text-align:center}
   .ticket-types{grid-template-columns:1fr}
 }
 @media(max-width:560px){
-  .nav-links a{font-size:11px;letter-spacing:.12em}
+
   .footer-nav{grid-template-columns:1fr;gap:14px}
   .page-blurb{font-size:16px}
 }
@@ -286,17 +276,7 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<nav id="nav">
-  <a href="https://nocturne-gala.vercel.app/" class="nav-brand">
-    <img class="nav-logo" src="/logo.svg" alt="Nocturne Gala logo"/>
-    <span class="nav-brand-text">Nocturne Gala</span>
-  </a>
-  <div class="nav-links">
-    <a href="https://nocturne-gala.vercel.app/">Home</a>
-    <a href="https://nocturne-gala.vercel.app/events" class="active">Events</a>
-    <a href="https://nocturne-gala.vercel.app/contact">Contact</a>
-  </div>
-</nav>
+<nav id="nav"></nav>
 
 <section id="page-hero">
   <div class="page-hero-media" aria-hidden="true"></div>
@@ -418,12 +398,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
-const nav=document.getElementById('nav');
-const syncNav=()=>{
-  nav.classList.toggle('scrolled',window.scrollY>0);
-};
-window.addEventListener('scroll',syncNav,{passive:true});
-syncNav();
 document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver((entries,observer)=>{if(entries[0].isIntersecting){el.classList.add('visible');observer.unobserve(el);}},{threshold:.08}).observe(el));
 document.querySelectorAll('.faq-item').forEach(item=>item.addEventListener('toggle',()=>{if(item.open){document.querySelectorAll('.faq-item[open]').forEach(openItem=>{if(openItem!==item)openItem.open=false;});}}));
 </script>
