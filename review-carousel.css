@@ -11,11 +11,13 @@
   gap: 12px;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
+  scroll-behavior: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
 .review-carousel .tm-layout::-webkit-scrollbar { display: none; }
+.review-carousel .review-loop { scroll-snap-type: none; }
 .review-carousel .tm-layout:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .review-carousel .tm-card {
@@ -25,7 +27,8 @@
   min-height: 0 !important;
 }
 
-.review-carousel .tm-mark { display: none; }
+.review-carousel .tm-card[hidden] { display: none; }
+.review-carousel .tm-mark { margin-bottom: 5px !important; }
 .review-carousel .tm-quote { margin: 0; font-size: 1rem !important; line-height: 1.55 !important; }
 
 .review-carousel .review-controls {
@@ -50,4 +53,6 @@
 
 .review-carousel .review-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 900px) { .review-carousel .tm-card { flex-basis: calc((100% - 12px) / 2); } }
-@media (max-width: 580px) { .review-carousel .tm-card { flex-basis: 100%; } }
+@media (max-width: 580px) {
+  .review-carousel .tm-card { flex-basis: 88%; }
+}
