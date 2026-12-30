@@ -336,6 +336,8 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 <script defer src="/site-shell.js"></script>
 <script defer src="/events-data.js"></script>
 <script defer src="/events-render.js"></script>
+<link rel="stylesheet" href="/review-carousel.css">
+<script src="/review-carousel.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -389,6 +391,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ 3. UPCOMING EVENTS ============ -->
 <!-- Cards come from /events-data.js. The whole section is hidden when there are no upcoming events. -->
+<section id="testimonials" class="review-carousel">
+  <!-- ASSET: /images/5. guests - Ballroom.webp, full-width -->
+  <img class="tm-bg" src="/images/5. guests - Ballroom.webp" alt="" aria-hidden="true"/>
+  <div class="wrap">
+    <div class="tm-head reveal">
+      <h2 class="stitle" style="margin-bottom:0">What guests say</h2>
+    </div>
+    <div class="tm-layout" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
+      <div class="tm-card tm-feature">
+        <span class="tm-mark">&ldquo;</span>
+        <p class="tm-quote">I loved that everyone learned together before the ball. It made the event feel less intimidating and much easier to meet people naturally. I made new friends, and honestly, we learned so much during the rehearsals. It felt almost like a full semester of dance school, very impressive!</p>
+      </div>
+      <div class="tm-card">
+        <span class="tm-mark">&ldquo;</span>
+        <p class="tm-quote">Everyone looked so pretty, and the whole thing just clicked, even the Spanish Waltz lol. The music, the dancing, the outfits, everyone smiling. Honestly, it was the best evening I had all year</p>
+      </div>
+      <div class="tm-card">
+        <span class="tm-mark">&ldquo;</span>
+        <p class="tm-quote">My wife invited me and, honestly, I did not really want to come at first. But after the ball I get it now. It was actually very manly in the best way, and I had a great time dancing, meeting people, and being part of the whole evening. Highly recommend.</p>
+      </div>
+      <div class="tm-card">
+        <span class="tm-mark">&ldquo;</span>
+        <p class="tm-quote">LOVED the music, the performers were great, the food amazing. Looking forward to the next event.</p>
+      </div>
+      <div class="tm-card">
+        <span class="tm-mark">&ldquo;</span>
+        <p class="tm-quote">I really enjoyed this event!! The dance lesson prior to the event was an amazing part that made the night even better.</p>
+      </div>
+      <div class="tm-card">
+        <span class="tm-mark">&ldquo;</span>
+        <p class="tm-quote">This is one of the most fun and unique events I have ever attended. I believe more people should attend events like this. You learn new dances and skills, and it’s a great place to meet new people!</p>
+      </div>
+    </div>
+    <div class="review-controls" hidden>
+      <button type="button" data-review-prev aria-label="Previous review">Previous</button>
+      <button type="button" data-review-next aria-label="Next review">Next</button>
+      <button type="button" data-review-playback>Pause rotation</button>
+    </div>
+  </div>
+</section>
+
 <section id="events" data-when="upcoming" hidden>
   <div class="wrap">
     <div class="events-head reveal">
@@ -455,42 +498,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ============ 6. TESTIMONIALS ============ -->
-<section id="testimonials">
-  <!-- ASSET: /images/5. guests - Ballroom.webp, full-width -->
-  <img class="tm-bg" src="/images/5. guests - Ballroom.webp" alt="" aria-hidden="true"/>
-  <div class="wrap">
-    <div class="tm-head reveal">
-      <h2 class="stitle" style="margin-bottom:0">What guests say</h2>
-    </div>
-    <div class="tm-layout">
-      <div class="tm-card tm-feature reveal">
-        <span class="tm-mark">&ldquo;</span>
-        <p class="tm-quote">I loved that everyone learned together before the ball. It made the event feel less intimidating and much easier to meet people naturally. I made new friends, and honestly, we learned so much during the rehearsals. It felt almost like a full semester of dance school, very impressive!</p>
-      </div>
-      <div class="tm-card reveal d1">
-        <span class="tm-mark">&ldquo;</span>
-        <p class="tm-quote">Everyone looked so pretty, and the whole thing just clicked, even the Spanish Waltz lol. The music, the dancing, the outfits, everyone smiling. Honestly, it was the best evening I had all year</p>
-      </div>
-      <div class="tm-card reveal d2">
-        <span class="tm-mark">&ldquo;</span>
-        <p class="tm-quote">My wife invited me and, honestly, I did not really want to come at first. But after the ball I get it now. It was actually very manly in the best way, and I had a great time dancing, meeting people, and being part of the whole evening. Highly recommend.</p>
-      </div>
-      <div class="tm-card reveal d3">
-        <span class="tm-mark">&ldquo;</span>
-        <p class="tm-quote">LOVED the music, the performers were great, the food amazing. Looking forward to the next event.</p>
-      </div>
-      <div class="tm-card reveal">
-        <span class="tm-mark">&ldquo;</span>
-        <p class="tm-quote">I really enjoyed this event!! The dance lesson prior to the event was an amazing part that made the night even better.</p>
-      </div>
-      <div class="tm-card reveal d1">
-        <span class="tm-mark">&ldquo;</span>
-        <p class="tm-quote">This is one of the most fun and unique events I have ever attended. I believe more people should attend events like this. You learn new dances and skills, and it’s a great place to meet new people!</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ 7. MAILING LIST ============ -->
 <section id="newsletter">
