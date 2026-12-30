@@ -6,6 +6,8 @@
   margin: 0 auto 15px !important;
 }
 
+.review-carousel .tm-bg { object-position: center top; }
+
 .review-carousel .tm-layout {
   position: relative;
   z-index: 2;

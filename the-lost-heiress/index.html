@@ -6,8 +6,16 @@
 <meta property="og:title" content="The Lost Heiress | Nocturne Gala">
 <meta property="og:description" content="An immersive mystery and historic dance ball in Vancouver. Ticket sales start January 15.">
 <meta property="og:url" content="https://nocturne-gala.vercel.app/the-lost-heiress/">
-<meta property="og:image" content="https://nocturne-gala.vercel.app/the-lost-heiress/card.jpg">
+<meta property="og:image" content="https://nocturne-gala.vercel.app/the-lost-heiress/the-lost-heiress-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Lost Heiress. An Immersive Mystery Ball. May 15, 2027, Aberthau Mansion, Vancouver.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nocturne-gala.vercel.app/the-lost-heiress/the-lost-heiress-og.jpg">
+<meta name="twitter:image:alt" content="The Lost Heiress. An Immersive Mystery Ball. May 15, 2027, Aberthau Mansion, Vancouver.">
+<link rel="preload" as="image" href="./assets/hero-640.jpg" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/hero.jpg" media="(min-width: 641px)" fetchpriority="high">
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>The Lost Heiress | An Immersive Mystery Ball | Nocturne Gala</title>
 <meta name="description" content="Solve a two-hour mystery in teams of eight, then stay for a historic dance ball at Aberthau Mansion in Vancouver. May 15, 2027."/>
@@ -420,7 +428,7 @@ footer{padding:54px 44px 46px;background:var(--navy-deep);border-top:1px solid v
 #rehearsals .id-card{min-height:380px}
 #rehearsals .journey-photo{display:flex;flex-direction:column;background:none}
 #rehearsals .journey-photo::after{display:none}
-.journey-image{width:100%;aspect-ratio:3/2;background-position:center;background-size:cover;background-repeat:no-repeat}
+.journey-image{display:block;object-fit:cover;width:100%;aspect-ratio:3/2;background-position:center;background-size:cover;background-repeat:no-repeat}
 #rehearsals .id-body{background:rgba(58,65,46,.88)}
 .journey-card-title{font-family:var(--font-serif);font-size:clamp(1.35rem,2.5vw,2rem);font-weight:400;color:var(--candlelight);line-height:1.28;margin-bottom:14px}
 .journey-card-text{font:400 16px/1.75 var(--font-sans);color:var(--parchment);opacity:.9;margin-bottom:12px}
@@ -944,9 +952,6 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 #experience .notice h3 { font-weight: 400; }
 #experience .notice .missing-portrait {
   border: 0;
-  filter: url(#newsprint-ink);
-  mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse 73% 72% at 50% 47%, #000 57%, transparent 97%);
 }
 </style>
 <style>
@@ -1021,6 +1026,9 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
     background-position: center 24%;
     mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
   }
+}
+@media (max-width: 640px) {
+  #hero .hero-bg::before { background-image: url("./assets/hero-640.jpg"); }
 }
 #experience .story .experience-welcome {
   max-width: none;
@@ -1286,13 +1294,21 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 #experience .evidence-papers::before { content: none; }
 #experience .evidence-papers { padding: 0 8px 0 2px; }
 #experience .evidence-papers .notice {
-  isolation: isolate;
-  background: url("./assets/15.png") center / 100% 100% no-repeat;
+  position: relative;
+  background: none;
   border: 0;
   box-shadow: none;
-  filter: drop-shadow(1px 5px 5px rgba(68, 48, 23, .23));
   padding: clamp(30px, 5vw, 57px) clamp(24px, 4.5vw, 51px);
   transform: rotate(-2deg);
+}
+#experience .evidence-papers .notice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./assets/15.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(1px 5px 5px rgba(68, 48, 23, .23));
 }
 #experience .notice h3.paper {
   margin: 0 0 .45em;
@@ -1466,18 +1482,6 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 <section id="experience" aria-labelledby="experience-title">
   <div class="wrap">
     <div class="story">
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-    <defs>
-      <filter id="newsprint-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0"/>
-        <feComponentTransfer>
-          <feFuncR type="linear" slope="2.6" intercept="-.66"/>
-          <feFuncG type="linear" slope="2.6" intercept="-.66"/>
-          <feFuncB type="linear" slope="2.6" intercept="-.66"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
       <div class="evidence-papers">
         <article class="notice" aria-labelledby="missing-notice-title">
         <h3 class="paper" id="missing-notice-title">Missing Person</h3>
@@ -1544,11 +1548,11 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 <section id="rehearsals"><div class="wrap">
   <div class="journey-header reveal"><span class="eyebrow">Dates &amp; Locations</span><h2 class="stitle">Three dance rehearsals.<br><em>One night at the mansion.</em></h2></div>
   <div class="id-cards journey-cards">
-    <div class="id-card reveal"><div class="id-photo journey-photo"><div class="journey-image" role="img" aria-label="Couples practising a dance at a rehearsal" style="background-image:url(./assets/19.webp)"></div></div>
+    <div class="id-card reveal"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/19.webp" alt="Couples practising a dance at a rehearsal"></div>
       <div class="id-body"><h3 class="journey-card-title">Rehearsals</h3><div class="journey-when"><div class="journey-dates">April 28, May 5, May 12</div></div>
         <p class="journey-card-text">Learn the dances step by step and get to know other guests before the ball. Beginners and solo guests are welcome.</p>
         <p class="journey-card-text journey-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Location: Taylor Park Elementary, Burnaby (subject to change).</strong></p></div></div>
-    <div class="id-card flip reveal d1"><div class="id-photo journey-photo"><div class="journey-image" role="img" aria-label="Guests in gowns and long gloves joining hands in a large circle" style="background-image:url(./assets/20.webp);background-position:46% 60%"></div></div>
+    <div class="id-card flip reveal d1"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/20.webp" alt="Guests in gowns and long gloves joining hands in a large circle" style="object-position:46% 60%"></div>
       <div class="id-body"><h3 class="journey-card-title">The Mystery &amp; Ball</h3><div class="journey-when"><strong>May 15</strong><small>Mystery · 7:00–9:00 p.m.</small><small>Ball · 9:00–11:00 p.m.</small></div>
         <p class="journey-card-text">Arrive in your evening attire and meet your team before the mystery begins.</p>
         <p class="journey-card-text journey-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Location: Aberthau Mansion, Vancouver.</strong></p></div></div>
