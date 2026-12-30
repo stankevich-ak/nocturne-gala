@@ -1,11 +1,8 @@
 document.querySelectorAll('.review-carousel').forEach(section => {
   const track = section.querySelector('.tm-layout');
-  const controls = section.querySelector('.review-controls');
-  const previous = controls.querySelector('[data-review-prev]');
-  const next = controls.querySelector('[data-review-next]');
-  const playback = controls.querySelector('[data-review-playback]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const cards = Array.from(track.children);
+  if (cards.length < 2) return;
   const copies = cards.map(card => {
     const copy = card.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
@@ -15,7 +12,7 @@ document.querySelectorAll('.review-carousel').forEach(section => {
   });
   track.append(...copies);
 
-  let playing = !reduceMotion.matches;
+  let paused = false;
   let hovered = false;
   let inView = false;
   let cycle = 0;
@@ -40,9 +37,6 @@ document.querySelectorAll('.review-carousel').forEach(section => {
     track.classList.toggle('review-loop', loop);
     cycle = loop ? distance(cards[0], copies[0]) : 0;
     if (previousCycle && !cycle) track.scrollLeft = previousPosition % previousCycle;
-    controls.hidden = !overflows;
-    playback.textContent = playing ? 'Pause rotation' : 'Play rotation';
-    playback.hidden = reduceMotion.matches;
     schedule();
   }
 
@@ -69,24 +63,26 @@ document.querySelectorAll('.review-carousel').forEach(section => {
     resumeAfter = performance.now() + 1000;
   }
 
+  function hasKeyboardFocus() {
+    return section.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+  }
+
   function schedule() {
-    if (!frame && playing && cycle && inView && !document.hidden && !hovered &&
-        !section.contains(document.activeElement)) {
+    if (!frame && !paused && cycle && inView && !document.hidden && !hovered && !hasKeyboardFocus()) {
       lastTime = 0;
       frame = requestAnimationFrame(advance);
     }
   }
 
   function advance(time) {
-    if (!playing || !cycle || !inView || document.hidden || hovered ||
-        section.contains(document.activeElement)) {
+    if (paused || !cycle || !inView || document.hidden || hovered || hasKeyboardFocus()) {
       frame = 0;
       return;
     }
     if (time >= resumeAfter && lastTime) {
       // Keep fractional progress even when scrollLeft rounds to a full pixel.
       if (track.scrollLeft !== lastScroll) position = track.scrollLeft;
-      position = (position + Math.min(time - lastTime, 40) * 0.04) % cycle;
+      position = (position + Math.min(time - lastTime, 40) * 0.0115) % cycle;
       track.scrollLeft = position;
       lastScroll = track.scrollLeft;
     }
@@ -94,11 +90,15 @@ document.querySelectorAll('.review-carousel').forEach(section => {
     frame = requestAnimationFrame(advance);
   }
 
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  playback.addEventListener('click', () => {
-    playing = !playing;
-    updateLayout();
+  function togglePlayback() {
+    if (!cycle) return;
+    paused = !paused;
+    schedule();
+  }
+
+  track.addEventListener('click', event => {
+    if (event.target.closest('a, button') || window.getSelection()?.type === 'Range') return;
+    togglePlayback();
   });
   section.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; });
   section.addEventListener('pointerleave', () => { hovered = false; schedule(); });
@@ -108,14 +108,16 @@ document.querySelectorAll('.review-carousel').forEach(section => {
   track.addEventListener('touchend', hold, { passive: true });
   track.addEventListener('wheel', hold, { passive: true });
   track.addEventListener('keydown', event => {
+    if (event.key === ' ' && event.target === track && cycle) {
+      event.preventDefault();
+      togglePlayback();
+      return;
+    }
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  reduceMotion.addEventListener('change', () => {
-    if (reduceMotion.matches) playing = false;
-    updateLayout();
-  });
+  reduceMotion.addEventListener('change', updateLayout);
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule(); }).observe(track);
   new ResizeObserver(updateLayout).observe(track);

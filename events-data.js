@@ -1,6 +1,17 @@
 // Shared event source for /events and past-event recommendations. Dates use British Columbia local calendar days.
 window.nocturneEvents = [
   {
+    "id": "the-lost-heiress",
+    "name": "The Lost Heiress",
+    "date": "2027-05-15",
+    "location": "Vancouver, BC",
+    "image": "/the-lost-heiress/card.jpg",
+    "description": "Solve a mystery at Aberthau Mansion, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start January 15.",
+    "status": "Tickets available",
+    "cta": "Pre-register",
+    "anchor": "tickets"
+  },
+  {
     "id": "blood-moon-ball",
     "name": "Blood Moon Ball",
     "date": "2026-10-30",
