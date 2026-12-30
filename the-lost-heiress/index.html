@@ -656,7 +656,13 @@ html body #sticky,html body footer{background:var(--ink)!important}body{backgrou
 #hero::before{background:linear-gradient(180deg,rgba(240,227,197,.86),rgba(240,227,197,0) 84px)}}
 /* Dates sit beside the photo, never on it */
 .journey-when{border-left:3px solid #7FB2CA;padding:1px 0 1px 14px;margin-bottom:14px;color:var(--blue-deep)}.journey-when .journey-dates,.journey-when strong{display:block;max-width:none!important;font:400 21px/1.35 var(--font-serif)!important;color:var(--blue-deep)!important}.journey-when small{font:500 13px/1.5 var(--font-sans);color:#31372A}
-#rehearsals .journey-card-title{margin-bottom:10px}
+#rehearsals .journey-card-title {
+  font-size: clamp(1.25rem, 1.85vw, 1.65rem);
+  margin-bottom: 10px;
+}
+#rehearsals .journey-when :is(.journey-dates, strong) {
+  font: 600 1rem/1.4 var(--font-sans) !important;
+}
 @media(min-width:821px){#rehearsals .journey-photo,#rehearsals .id-card{min-height:310px!important}}
 /* Darker hero: green toile wallpaper */
 #hero{background:#444B30}
@@ -866,7 +872,7 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 #hero .hero-location{font:500 .875rem/1.7 var(--font-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--pale-gold)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px 22px;margin-top:29px}
 #hero .hero-content .hero-actions .hero-more{margin:0;color:#fff3d8;border-color:#ad986d}
-#experience .story{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(36px,7.5vw,94px)}
+#experience .story{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px)}
 #experience .notice{color:#3e3023;background:#f6ebd4;padding:25px 30px;transform:rotate(-1deg);border:1px solid #b4a185}
 #experience .notice .paper{font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px;color:#52392c}
 #experience .notice h3{font-size:clamp(1rem,2vw,1.4rem);margin:13px 0 8px}
@@ -1011,8 +1017,8 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 #hero .hero-title { font-family: "Libre Baskerville", Georgia, serif; }
 @media (min-width: 821px) {
   #hero {
-    min-height: clamp(500px, 72svh, 720px);
-    padding: 100px 44px 56px !important;
+    min-height: min(84svh, 940px);
+    padding: clamp(100px, 13svh, 150px) 44px clamp(48px, 8svh, 88px) !important;
   }
   #hero .hero-bg::before {
     width: 77%;
@@ -1263,12 +1269,6 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 .inclusion-strip small { color: #deedf0; font-weight: 400; }
 .cash-bar-note { color: #deedf0; margin: 15px 0 0; font: 400 .8125rem/1.45 var(--font-sans); }
 #tickets .tix-layout { grid-template-columns: minmax(0, 1fr); }
-#music .spring-dances { margin: 16px 0 0; padding-left: 1.25em; color: #31372a; }
-#music .spring-dances li + li { margin-top: .3em; }
-.spring-dance-video { width: min(100%, 280px); margin: 0 auto; }
-.spring-dance-video iframe { display: block; width: 100%; aspect-ratio: 9/16; border: 0; background: #24382e; }
-.spring-dance-video figcaption { margin-top: 5px; text-align: center; font-size: .8rem; }
-.spring-dance-video a { color: #24485a; text-decoration: underline; }
 #past-photos .hl-tile { border-color: rgba(212,184,106,.28); }
 @media (max-width: 820px) {
   #experience .evidence-papers { width: min(100%, 470px); margin-inline: auto; }
@@ -1345,7 +1345,7 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
   container-type: inline-size;
   width: 100%;
   transform: rotate(-1.8deg);
-  padding: clamp(28px, 4.1vw, 55px) clamp(28px, 3.7vw, 50px) clamp(39px, 4.1vw, 55px);
+  padding: clamp(27px, 3.1vw, 44px) clamp(23px, 3.1vw, 43px) clamp(33px, 3.5vw, 48px);
 }
 #experience .notice h3.paper {
   font: 400 min(10cqi, 2.65rem)/1.05 Newsprint, Georgia, serif;
@@ -1387,15 +1387,41 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 }
 #dress .dress-directions { margin-block: 14px; }
 #dress .pinterest-link { margin-top: 4px; }
-#music .spring-dance-video { width: min(100%, 224px); }
+
+#music .dance-preview-link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+#music .dance-preview-link img { position: absolute; inset: 0; }
+#music .dance-preview-link span {
+  position: relative;
+  padding: 12px 16px;
+  border-radius: 3px;
+  background: #18241e;
+  color: #fff8e9;
+  font: 600 .85rem/1.35 var(--font-sans);
+}
 #faq .faq-hdr { margin-bottom: 12px !important; }
 #faq .faq-hdr .stitle { margin-bottom: 0; }
 #faq summary { padding-block: 12px !important; }
 @media (min-width: 600px) and (max-width: 820px) {
   #dress .outfit-grid { width: 100%; }
 }
-#experience .story .experience-welcome {
-  padding-top: 14px;
+@media (min-width: 821px) {
+  #experience .clipping-article {
+    display: grid;
+    grid-template-columns: minmax(0, 168px) minmax(0, 1fr);
+    gap: clamp(14px, 2vw, 26px);
+    align-items: center;
+  }
+  #experience .clipping-article .missing-portrait { width: 100%; margin: 0; }
+}
+#experience .section-text .experience-welcome {
+  margin: 20px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #a5ab91;
   color: #484f3e;
   font-size: .875rem;
   line-height: 1.6;
@@ -1449,7 +1475,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
   #ticket-includes .inclusion-icon { grid-column: 2; grid-row: 1; width: 52px; height: 52px; }
   #ticket-includes .inclusion-text { grid-column: 1; grid-row: 1; }
 }
-#cast .cast-requirements ul, #music .spring-dances { font: 400 1rem/1.62 var(--font-sans); }
+#cast .cast-requirements ul { font: 400 1rem/1.62 var(--font-sans); }
 #cast .cast-requirements h3, #experience .evening-steps h3 { font: 700 1.2rem/1.35 var(--font-serif); }
 #cast .stitle { font-size: clamp(1.7rem, 3.2vw, 2.45rem); }
 #ticket-includes {
@@ -1496,6 +1522,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
   }
 }
 </style>
+<link rel="stylesheet" href="../event-blocks.css">
 <link rel="stylesheet" href="../review-carousel.css">
 <script defer src="../review-carousel.js"></script>
 </head>
@@ -1544,8 +1571,8 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
             <p>Once you’ve solved the mystery, head to the dance floor for the ball.</p>
           </li>
         </ol>
+        <p class="experience-welcome">Come solo or with friends. You can join a team on the night, and you don’t need a dance partner or acting experience.</p>
       </div>
-      <p class="experience-welcome">Come solo or with friends. You can join a team on the night, and you don’t need a dance partner or acting experience.</p>
     </div>
   </div>
 </section>
@@ -1667,12 +1694,12 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 </div></section>
 
 <section id="music" aria-labelledby="music-title">
-  <div class="wrap music-layout">
+  <div class="wrap video-feature">
     <div class="music-copy">
       <span class="eyebrow">Dances</span>
       <h2 class="stitle" id="music-title">Real historic dances</h2>
       <p>A light, playful programme with an emphasis on English country dancing. You’ll learn the dances at rehearsals before the ball.</p>
-      <ul class="spring-dances">
+      <ul class="video-feature__list">
         <li>Waltz box step</li>
         <li>Duke of Kent</li>
         <li>Circassian Circle</li>
@@ -1680,7 +1707,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
         <li>Valse Écossaise</li>
       </ul>
     </div>
-    <figure class="spring-dance-video"><iframe src="https://www.youtube-nocookie.com/embed/0TJy_tQ5Y18" title="Historic dance rehearsal" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
+    <figure class="video-feature__frame"><iframe src="https://www.youtube-nocookie.com/embed/0TJy_tQ5Y18" title="Historic dance rehearsal" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
   </div>
 </section>
 
@@ -1792,6 +1819,21 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 
 <script>
 (() => {
+  if (location.protocol === 'file:') {
+    const frame = document.querySelector('#music .video-feature__frame');
+    const iframe = frame.querySelector('iframe');
+    const link = document.createElement('a');
+    link.href = 'https://www.youtube.com/shorts/0TJy_tQ5Y18';
+    link.className = 'dance-preview-link';
+    link.setAttribute('aria-label', 'Play the historic dance rehearsal video on YouTube');
+    const poster = document.createElement('img');
+    poster.src = './assets/19.webp';
+    poster.alt = '';
+    const play = document.createElement('span');
+    play.textContent = 'Play rehearsal video';
+    link.append(poster, play);
+    iframe.replaceWith(link);
+  }
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const groups = [
     '#experience .section-text', '#testimonials .tm-head', '#rehearsals .journey-header',
