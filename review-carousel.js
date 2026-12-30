@@ -14,6 +14,7 @@ document.querySelectorAll('.review-carousel').forEach(section => {
 
   let paused = false;
   let hovered = false;
+  let crossingSpeed = 0;
   let inView = false;
   let cycle = 0;
   let frame = 0;
@@ -27,6 +28,7 @@ document.querySelectorAll('.review-carousel').forEach(section => {
   }
 
   function updateLayout() {
+    crossingSpeed = track.clientWidth / 30000;
     const last = cards.at(-1);
     const width = distance(cards[0], last) + last.getBoundingClientRect().width;
     const overflows = width > track.clientWidth + 1;
@@ -68,21 +70,22 @@ document.querySelectorAll('.review-carousel').forEach(section => {
   }
 
   function schedule() {
-    if (!frame && !paused && cycle && inView && !document.hidden && !hovered && !hasKeyboardFocus()) {
+    if (!frame && !paused && cycle && inView && !document.hidden && !hasKeyboardFocus()) {
       lastTime = 0;
       frame = requestAnimationFrame(advance);
     }
   }
 
   function advance(time) {
-    if (paused || !cycle || !inView || document.hidden || hovered || hasKeyboardFocus()) {
+    if (paused || !cycle || !inView || document.hidden || hasKeyboardFocus()) {
       frame = 0;
       return;
     }
     if (time >= resumeAfter && lastTime) {
       // Keep fractional progress even when scrollLeft rounds to a full pixel.
       if (track.scrollLeft !== lastScroll) position = track.scrollLeft;
-      position = (position + Math.min(time - lastTime, 40) * 0.0115) % cycle;
+      const speed = hovered ? crossingSpeed / 2 : crossingSpeed;
+      position = (position + Math.min(time - lastTime, 40) * speed) % cycle;
       track.scrollLeft = position;
       lastScroll = track.scrollLeft;
     }

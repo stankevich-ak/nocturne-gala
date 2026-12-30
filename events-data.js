@@ -6,6 +6,8 @@ window.nocturneEvents = [
     "date": "2027-05-15",
     "location": "Vancouver, BC",
     "image": "/the-lost-heiress/card.jpg",
+    "imageSmall": "/the-lost-heiress/card-640.jpg",
+    "imageAlt": "A woman in a dark gown at a piano beside a girl in a white dress",
     "description": "Solve a mystery at Aberthau Mansion, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start January 15.",
     "status": "Tickets available",
     "cta": "Pre-register",

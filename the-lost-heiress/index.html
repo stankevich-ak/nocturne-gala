@@ -1004,7 +1004,8 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 </style>
 <style>
 #nav:not(.scrolled) {
-  background: linear-gradient(180deg, rgba(19, 27, 16, .94), rgba(19, 27, 16, .68) 58%, rgba(19, 27, 16, .18)) !important;
+  background: linear-gradient(180deg, rgba(19, 27, 16, .94), rgba(19, 27, 16, .68) 48%, transparent) !important;
+  border-bottom: 0 !important;
   box-shadow: none;
 }
 #hero .hero-title { font-family: "Libre Baskerville", Georgia, serif; }
@@ -1015,15 +1016,18 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
   }
   #hero .hero-bg::before {
     width: 77%;
+    background-position: right top;
     mask-image: linear-gradient(90deg, transparent 0%, #000 39%);
   }
+  #hero .hero-format { font-size: clamp(3.2rem, 5.1vw, 5.4rem); }
 }
 @media (max-width: 820px) {
   #hero { padding: max(185px, 49vw) 24px 32px !important; }
+  #hero .hero-location { white-space: normal; line-height: 1.55; }
   #hero .hero-bg::before {
     height: clamp(220px, 61vw, 475px);
     background-size: 100% auto;
-    background-position: center 24%;
+    background-position: center top;
     mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
   }
 }
@@ -1350,21 +1354,13 @@ footer .footer-copy{font:400 11px/1.6 var(--font-sans,'Poppins',sans-serif)!impo
 }
 #experience .clipping-article { display: flow-root; }
 #experience .clipping-article .missing-portrait {
-  float: left;
-  width: 43%;
-  margin: 2px 15px 3px 0;
-  mask-image: none;
+  display: block;
+  width: min(63%, 168px);
+  margin: 4px auto 13px;
 }
 #experience .clipping-article p.notice-copy {
-  font: 400 clamp(1rem, 1.65vw, 1.19rem)/1.48 Newsprint, Georgia, serif;
+  font: 400 clamp(.92rem, 1.35vw, 1.07rem)/1.55 Newsprint, Georgia, serif;
   margin: 0;
-}
-@media (max-width: 430px), (min-width: 821px) and (max-width: 1000px) {
-  #experience .clipping-article .missing-portrait {
-    float: none;
-    width: min(58%, 140px);
-    margin: 0 auto 12px;
-  }
 }
 </style>
 <style>
@@ -1458,6 +1454,50 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 #cast .cast-requirements ul, #music .spring-dances { font: 400 1rem/1.62 var(--font-sans); }
 #cast .cast-requirements h3, #experience .evening-steps h3 { font: 700 1.2rem/1.35 var(--font-serif); }
 #cast .stitle { font-size: clamp(1.7rem, 3.2vw, 2.45rem); }
+#ticket-includes {
+  padding-block: clamp(42px, 6.5vw, 82px);
+}
+#ticket-includes h2 { margin-bottom: clamp(24px, 3.5vw, 40px); }
+#ticket-includes .inclusion-strip { column-gap: clamp(16px, 3vw, 42px); }
+#ticket-includes .inclusion-strip li { row-gap: 14px; }
+#ticket-includes .inclusion-icon {
+  color: #ffe194 !important;
+  width: clamp(42px, 4.6vw, 64px);
+  height: clamp(42px, 4.6vw, 64px);
+}
+#ticket-includes .cash-bar-note { margin-top: 30px; }
+#rehearsals .id-body { background: #edf5df !important; }
+#rehearsals .id-card { background: #edf5df !important; }
+#rehearsals .pro-tip { background: #f4f8eb; }
+#tickets .ticket-prereg {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #acd4b5;
+  border-left: 4px solid #4b8065;
+  background: #e3f3df;
+  color: #213e31;
+}
+#tickets .ticket-prereg .ticket-sale-tag { color: #275d4b; }
+#tickets .ticket-prereg .btn-gold {
+  background: #24614f;
+  border-color: #24614f;
+  color: #fff9e8;
+}
+#tickets .ticket-prereg .btn-gold:hover { background: #174838; }
+#tickets .tix-row { background: #f6faec !important; border-color: #b2c9a2; }
+#tickets .tix-role { color: #213e31; }
+#tickets .tix-accent { background: #66a187; }
+@media (max-width: 720px) {
+  #ticket-includes .inclusion-strip li { min-height: 102px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lost-heiress-reveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .in-view-reveal {
+    animation: lost-heiress-reveal .62s cubic-bezier(.2,.65,.3,1) var(--reveal-delay, 0ms) both;
+  }
+}
 </style>
 <link rel="stylesheet" href="/review-carousel.css">
 <script defer src="/review-carousel.js"></script>
@@ -1486,7 +1526,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
         <article class="notice" aria-labelledby="missing-notice-title">
         <h3 class="paper" id="missing-notice-title">Missing Person</h3>
         <div class="clipping-article">
-          <img class="missing-portrait" src="./assets/17.jpg" alt="Printed portrait of Rosalind as a child">
+          <img class="missing-portrait" src="./assets/rosalind-newsprint.png" alt="Printed portrait of Rosalind as a child" width="282" height="440" loading="lazy" decoding="async">
           <p class="notice-copy">Lady Rosalind Ashbourne, six years old, vanished at the Ashbourne House ball 20 years ago. Anyone with information is asked to come forward.</p>
         </div>
       </article>
@@ -1515,7 +1555,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 
 <section id="testimonials" class="review-carousel">
   <!-- ASSET: /images/5. guests - Ballroom.webp, full-width -->
-  <img class="tm-bg" src="./assets/18.webp" alt="" aria-hidden="true"/>
+  <img class="tm-bg" src="./assets/18.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async"/>
   <div class="wrap">
     <div class="tm-head reveal">
       <span class="eyebrow">Testimonials</span>
@@ -1548,11 +1588,11 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 <section id="rehearsals"><div class="wrap">
   <div class="journey-header reveal"><span class="eyebrow">Dates &amp; Locations</span><h2 class="stitle">Three dance rehearsals.<br><em>One night at the mansion.</em></h2></div>
   <div class="id-cards journey-cards">
-    <div class="id-card reveal"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/19.webp" alt="Couples practising a dance at a rehearsal"></div>
+    <div class="id-card reveal"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/19.webp" alt="Couples practising a dance at a rehearsal" width="1400" height="934" loading="lazy" decoding="async"></div>
       <div class="id-body"><h3 class="journey-card-title">Rehearsals</h3><div class="journey-when"><div class="journey-dates">April 28, May 5, May 12</div></div>
         <p class="journey-card-text">Learn the dances step by step and get to know other guests before the ball. Beginners and solo guests are welcome.</p>
         <p class="journey-card-text journey-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Location: Taylor Park Elementary, Burnaby (subject to change).</strong></p></div></div>
-    <div class="id-card flip reveal d1"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/20.webp" alt="Guests in gowns and long gloves joining hands in a large circle" style="object-position:46% 60%"></div>
+    <div class="id-card flip reveal d1"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/20.webp" alt="Guests in gowns and long gloves joining hands in a large circle" style="object-position:46% 60%" width="1700" height="1133" loading="lazy" decoding="async"></div>
       <div class="id-body"><h3 class="journey-card-title">The Mystery &amp; Ball</h3><div class="journey-when"><strong>May 15</strong><small>Mystery · 7:00–9:00 p.m.</small><small>Ball · 9:00–11:00 p.m.</small></div>
         <p class="journey-card-text">Arrive in your evening attire and meet your team before the mystery begins.</p>
         <p class="journey-card-text journey-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Location: Aberthau Mansion, Vancouver.</strong></p></div></div>
@@ -1614,7 +1654,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 </section>
 
 <section id="mansion"><div class="wrap mansion-grid">
-  <div class="mansion-pics"><img src="./assets/26.webp" alt="Aberthau Mansion, a stone and half-timbered house with dark green trim"/><img src="./assets/27.webp" alt="Wood-panelled staircase and chandelier inside Aberthau Mansion"/></div>
+  <div class="mansion-pics"><img src="./assets/26.webp" alt="Aberthau Mansion, a stone and half-timbered house with dark green trim" width="1500" height="1125" loading="lazy" decoding="async"/><img src="./assets/27.webp" alt="Wood-panelled staircase and chandelier inside Aberthau Mansion" width="1100" height="1466" loading="lazy" decoding="async"/></div>
   <div><span class="eyebrow">The Venue</span><h2 class="stitle">Aberthau Mansion</h2><p>For one night, this Tudor-style heritage mansion in West Point Grey becomes Ashbourne House, where you’ll investigate the disappearance and dance after the case is closed.</p></div>
 </div></section>
 
@@ -1626,7 +1666,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
     <p>Wear a floor-length ball gown, tailcoat, tuxedo or formal suit with evening gloves.</p>
     <ul class="dress-directions"><li>Floor-length ball gowns with evening gloves</li><li>Tailcoats, tuxedos or formal suits with gloves</li><li>Pearls, tiaras, lace and pinned-up hair</li><li>Shoes you can comfortably dance in</li></ul>
     <a class="pinterest-link" href="https://pin.it/2flMDO44K" target="_blank" rel="noopener">Open Pinterest inspiration <span aria-hidden="true">&#8599;</span></a></div>
-  <div class="outfit-grid" aria-label="Outfit inspiration"><div class="outfit-card"><img src="./assets/28.webp" alt="Ivory lace gloves with a high lace collar and brooch" loading="lazy"/></div><div class="outfit-card"><img src="./assets/29.webp" alt="Blue and cream ruffled gown with lace sleeves and a folding fan" loading="lazy"/></div><div class="outfit-card"><img src="./assets/30.webp" alt="Dark velvet jacket with a silk cravat, waistcoat and cameo brooch" loading="lazy"/></div><div class="outfit-card"><img src="./assets/31.webp" alt="White shirt with full sleeves under a black waistcoat" loading="lazy"/></div></div>
+  <div class="outfit-grid" aria-label="Outfit inspiration"><div class="outfit-card"><img src="./assets/28.webp" alt="Ivory lace gloves with a high lace collar and brooch" loading="lazy" width="736" height="985" decoding="async"/></div><div class="outfit-card"><img src="./assets/29.webp" alt="Blue and cream ruffled gown with lace sleeves and a folding fan" loading="lazy" width="736" height="985" decoding="async"/></div><div class="outfit-card"><img src="./assets/30.webp" alt="Dark velvet jacket with a silk cravat, waistcoat and cameo brooch" loading="lazy" width="736" height="985" decoding="async"/></div><div class="outfit-card"><img src="./assets/31.webp" alt="White shirt with full sleeves under a black waistcoat" loading="lazy" width="736" height="981" decoding="async"/></div></div>
 </div></section>
 
 <section id="music" aria-labelledby="music-title">
@@ -1664,16 +1704,16 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
       </div>
     </div>
     <ul class="photo-album hl-track" tabindex="0" aria-label="Photos from Blood Moon Ball, Celestial Winter Masquerade, and Spring Ball">
-      <li class="hl-tile"><img src="./assets/32.webp" alt="A dance in blue satin at Celestial Winter Masquerade" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/33.webp" alt="Spring Ball highlight" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/34.webp" alt="Spring Ball highlight" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/35.webp" alt="A performer with illuminated wings at Celestial Winter Masquerade" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/36.webp" alt="A pair dancing under raised hands at Blood Moon Ball" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/37.webp" alt="A smiling dance pair at Blood Moon Ball" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/38.webp" alt="A couple waltzing at Celestial Winter Masquerade" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/39.webp" alt="Spring Ball highlight" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/40.webp" alt="Guests in gothic evening wear at Blood Moon Ball" loading="lazy" decoding="async"></li>
-      <li class="hl-tile"><img src="./assets/41.webp" alt="Spring Ball highlight" loading="lazy" decoding="async"></li>
+      <li class="hl-tile"><img src="./assets/32.webp" alt="A dance in blue satin at Celestial Winter Masquerade" loading="lazy" decoding="async" width="933" height="1400"></li>
+      <li class="hl-tile"><img src="./assets/33.webp" alt="Spring Ball highlight" loading="lazy" decoding="async" width="1080" height="1350"></li>
+      <li class="hl-tile"><img src="./assets/34.webp" alt="Spring Ball highlight" loading="lazy" decoding="async" width="1080" height="1350"></li>
+      <li class="hl-tile"><img src="./assets/35.webp" alt="A performer with illuminated wings at Celestial Winter Masquerade" loading="lazy" decoding="async" width="933" height="1400"></li>
+      <li class="hl-tile"><img src="./assets/36.webp" alt="A pair dancing under raised hands at Blood Moon Ball" loading="lazy" decoding="async" width="934" height="1400"></li>
+      <li class="hl-tile"><img src="./assets/37.webp" alt="A smiling dance pair at Blood Moon Ball" loading="lazy" decoding="async" width="1400" height="935"></li>
+      <li class="hl-tile"><img src="./assets/38.webp" alt="A couple waltzing at Celestial Winter Masquerade" loading="lazy" decoding="async" width="933" height="1400"></li>
+      <li class="hl-tile"><img src="./assets/39.webp" alt="Spring Ball highlight" loading="lazy" decoding="async" width="1080" height="1350"></li>
+      <li class="hl-tile"><img src="./assets/40.webp" alt="Guests in gothic evening wear at Blood Moon Ball" loading="lazy" decoding="async" width="934" height="1400"></li>
+      <li class="hl-tile"><img src="./assets/41.webp" alt="Spring Ball highlight" loading="lazy" decoding="async" width="1080" height="1350"></li>
     </ul>
   </div>
 </section>
@@ -1694,7 +1734,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
   if (nav) {
     nav.innerHTML = `
       <a href="https://nocturne-gala.vercel.app/" class="nav-brand">
-        <img class="nav-logo" src="./assets/42.svg" alt="Nocturne Gala logo"/>
+        <img class="nav-logo" src="./assets/42.svg" alt="Nocturne Gala logo" width="1000" height="1000"/>
         <span class="nav-brand-text">Nocturne Gala</span>
       </a>
       <div class="nav-links">
@@ -1753,4 +1793,25 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 </script>
 
 
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const groups = [
+    '#experience .section-text', '#testimonials .tm-head', '#rehearsals .journey-header',
+    '#rehearsals .id-body', '#ticket-includes .inclusion-strip', '#tickets .ticket-prereg',
+    '#cast > .wrap', '#dress .dress-copy', '#music .music-copy', '#faq .faq-hdr',
+  ];
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      [...entry.target.children].forEach((child, index) => {
+        child.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 85}ms`);
+        child.classList.add('in-view-reveal');
+      });
+    }
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .08 });
+  document.querySelectorAll(groups.join(',')).forEach(group => observer.observe(group));
+})();
+</script>
 </body></html>

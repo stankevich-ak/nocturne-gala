@@ -27,8 +27,15 @@
     const frame = element('div', 'ev-img');
     const image = element('img', 'ev-photo');
     image.src = event.image;
-    image.alt = event.name;
+    image.alt = event.imageAlt || event.name;
     image.loading = 'lazy';
+    image.decoding = 'async';
+    image.width = 1200;
+    image.height = 675;
+    if (event.imageSmall) {
+      image.srcset = `${event.imageSmall} 640w, ${event.image} 1200w`;
+      image.sizes = '(max-width: 720px) calc(100vw - 48px), (max-width: 1200px) 46vw, 560px';
+    }
     frame.append(image, element('span', `ev-status${past ? ' past' : ''}`, past ? 'Past Event' : event.status));
     cover.append(frame);
     const body = element('div', 'ev-body');
@@ -70,6 +77,9 @@
         image.src = event.image;
         image.alt = '';
         image.loading = 'lazy';
+        image.decoding = 'async';
+        image.width = 1200;
+        image.height = 675;
         thumb.append(image);
         const copy = element('span', 'past-copy');
         copy.append(element('span', 'past-event-title', event.name), element('span', 'past-event-location', `${event.location} \u00b7 ${dateLabel(event.date)}`));
