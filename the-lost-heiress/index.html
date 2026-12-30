@@ -1421,9 +1421,7 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
   display: block;
   width: 42px;
   height: 42px;
-  color: inherit !important;
-  background: currentColor;
-  mask: var(--icon) center / contain no-repeat;
+  object-fit: contain;
 }
 .inclusion-text > span { display: block; }
 #ticket-includes .inclusion-text small {
@@ -1461,7 +1459,6 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
 #ticket-includes .inclusion-strip { column-gap: clamp(16px, 3vw, 42px); }
 #ticket-includes .inclusion-strip li { row-gap: 14px; }
 #ticket-includes .inclusion-icon {
-  color: #ffe194 !important;
   width: clamp(42px, 4.6vw, 64px);
   height: clamp(42px, 4.6vw, 64px);
 }
@@ -1499,8 +1496,8 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
   }
 }
 </style>
-<link rel="stylesheet" href="/review-carousel.css">
-<script defer src="/review-carousel.js"></script>
+<link rel="stylesheet" href="../review-carousel.css">
+<script defer src="../review-carousel.js"></script>
 </head>
 <body>
 <nav id="nav"></nav>
@@ -1604,11 +1601,11 @@ body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) {
   <div class="wrap">
     <h2 id="inclusions-title">Your ticket includes</h2>
     <ul class="inclusion-strip">
-      <li><span class="inc-ico inclusion-icon" aria-hidden="true" style="--icon:url(./assets/21.png)"></span><div class="inclusion-text"><span>Heritage mansion</span><small>Decorated for the evening</small></div></li>
-      <li><span class="inc-ico inclusion-icon" aria-hidden="true" style="--icon:url(./assets/22.png)"></span><div class="inclusion-text"><span>2&#8209;hour mystery game</span><span>2&#8209;hour ball</span></div></li>
-      <li><span class="inc-ico inclusion-icon" aria-hidden="true" style="--icon:url(./assets/23.png)"></span><div class="inclusion-text"><span>Three guided rehearsals</span><small>Before the ball</small></div></li>
-      <li><span class="inc-ico inclusion-icon" aria-hidden="true" style="--icon:url(./assets/24.png)"></span><div class="inclusion-text"><span>Light snacks &amp; soft drinks*</span></div></li>
-      <li><span class="inc-ico inclusion-icon" aria-hidden="true" style="--icon:url(./assets/25.png)"></span><div class="inclusion-text"><span>Photo &amp; video coverage</span></div></li>
+      <li><img class="inclusion-icon" src="./assets/21.png" alt="" width="512" height="512" loading="lazy" decoding="async"><div class="inclusion-text"><span>Heritage mansion</span><small>Decorated for the evening</small></div></li>
+      <li><img class="inclusion-icon" src="./assets/22.png" alt="" width="512" height="512" loading="lazy" decoding="async"><div class="inclusion-text"><span>2&#8209;hour mystery game</span><span>2&#8209;hour ball</span></div></li>
+      <li><img class="inclusion-icon" src="./assets/23.png" alt="" width="512" height="512" loading="lazy" decoding="async"><div class="inclusion-text"><span>Three guided rehearsals</span><small>Before the ball</small></div></li>
+      <li><img class="inclusion-icon" src="./assets/24.png" alt="" width="512" height="512" loading="lazy" decoding="async"><div class="inclusion-text"><span>Light snacks &amp; soft drinks*</span></div></li>
+      <li><img class="inclusion-icon" src="./assets/25.png" alt="" width="512" height="512" loading="lazy" decoding="async"><div class="inclusion-text"><span>Photo &amp; video coverage</span></div></li>
     </ul>
     <p class="cash-bar-note">* Alcoholic drinks will be available for purchase.</p>
   </div>
