@@ -8,9 +8,9 @@ window.nocturneEvents = [
     "image": "/lost-heiress-vancouver/card.webp",
     "imageSmall": "/lost-heiress-vancouver/card-640.webp",
     "imageAlt": "A woman in a dark gown at a piano beside a girl in a white dress",
-    // VENUE HIDDEN: "description": "Solve a mystery at Aberthau Mansion, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start February 1.",
-    "description": "Solve a mystery, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start February 1.",
-    "status": "Tickets available",
+    // VENUE HIDDEN: "description": "Solve a mystery at Aberthau Mansion, then stay for a historic dance ball. Three guided rehearsals are included. Registration opens February 15.",
+    "description": "Solve a mystery, then stay for a historic dance ball. Three guided rehearsals are included. Registration opens February 15.",
+    "status": "Registration opens February 15",
     "cta": "Pre-register",
     "anchor": "tickets"
   },
@@ -24,7 +24,7 @@ window.nocturneEvents = [
     "imageAlt": "Translucent couples dancing in a dark ballroom",
     "description": "A Halloween dance ball for elegant ghosts. Four beginner-friendly rehearsals are included. Registration opens June 1.",
     "status": "Registration opens June 1",
-    "cta": "Join the Waitlist",
+    "cta": "Pre-register",
     "anchor": "tickets"
   },
   {
