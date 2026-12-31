@@ -1,68 +1,64 @@
 (() => {
-  const nav = document.querySelector('#nav .nav-links a[href="/events/"]');
-  nav.classList.add('active');
-  nav.setAttribute('aria-current', 'page');
+  const $ = selector => document.querySelector(selector);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Keep site navigation usable when the draft is opened directly from disk.
-  if (location.protocol === 'file:') {
-    document.querySelectorAll('#nav [href^="/"], footer [href^="/"]').forEach(link => {
-      link.href = '..' + link.getAttribute('href') + 'index.html';
-    });
-    document.querySelector('#nav .nav-logo').src = '../logo.svg';
-  }
+  const nav = $('#nav');
+  const syncNav = () => nav.classList.toggle('scrolled', scrollY > 0);
+  addEventListener('scroll', syncNav, { passive: true });
+  syncNav();
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hero = document.querySelector('#hero');
-  const tickets = document.querySelector('#tickets');
-  const sticky = document.querySelector('#sticky');
-
+  // Sticky bar: after the hero, except while the tickets are on screen
+  const hero = $('#hero'), tickets = $('#tickets'), sticky = $('#sticky');
   const stickyObserver = new IntersectionObserver(() => {
-    const heroPassed = hero.getBoundingClientRect().bottom <= 0;
-    const ticketBounds = tickets.getBoundingClientRect();
-    const ticketsVisible = ticketBounds.top < innerHeight && ticketBounds.bottom > 0;
-    const show = heroPassed && !ticketsVisible;
+    const box = tickets.getBoundingClientRect();
+    const show = hero.getBoundingClientRect().bottom <= 0 && !(box.top < innerHeight && box.bottom > 0);
     sticky.classList.toggle('is-visible', show);
     sticky.inert = !show;
   });
   stickyObserver.observe(hero);
   stickyObserver.observe(tickets);
 
-  const gallery = document.querySelector('.photo-album');
-  const controls = document.querySelector('.album-controls');
-  const previous = controls.querySelector('[data-album-prev]');
-  const next = controls.querySelector('[data-album-next]');
+  // Hero video
+  const video = $('#heroVideo'), button = $('#motion');
+  const syncIcon = () => {
+    button.querySelector('path').setAttribute('d', video.paused ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
+    button.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+  };
+  video.addEventListener('play', syncIcon);
+  video.addEventListener('pause', syncIcon);
+  button.addEventListener('click', () => video.paused ? video.play().catch(() => {}) : video.pause());
+  if (reduceMotion) { video.autoplay = false; video.pause(); }
+  syncIcon();
 
-  function syncGallery() {
-    const maximum = gallery.scrollWidth - gallery.clientWidth;
-    controls.hidden = maximum <= 1;
-    previous.disabled = gallery.scrollLeft <= 1;
-    next.disabled = gallery.scrollLeft >= maximum - 1;
+  // Photo carousel
+  const track = $('#hlTrack'), prev = $('#hlPrev'), next = $('#hlNext');
+  const syncTrack = () => {
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+  };
+  const move = direction => track.scrollBy({ left: direction * Math.max(track.clientWidth * .8, 260), behavior: reduceMotion ? 'instant' : 'smooth' });
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', syncTrack, { passive: true });
+  new ResizeObserver(syncTrack).observe(track);
+
+  // YouTube needs a web address, so a page opened from disk shows a poster that links to the video
+  if (location.protocol === 'file:' || document.body.hasAttribute('data-preview')) {
+    document.querySelectorAll('iframe[data-poster]').forEach(iframe => {
+      const link = document.createElement('a'), poster = document.createElement('img'), label = document.createElement('span');
+      link.className = 'video-link';
+      link.href = 'https://www.youtube.com/watch?v=' + iframe.src.split('/embed/')[1];
+      link.target = '_blank';
+      link.rel = 'noopener';
+      poster.src = iframe.dataset.poster;
+      poster.alt = '';
+      label.textContent = iframe.dataset.label;
+      link.append(poster, label);
+      iframe.replaceWith(link);
+    });
   }
 
-  function moveGallery(direction) {
-    const [first, second] = gallery.children;
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    gallery.scrollBy({ left: direction * step, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-  }
-
-  previous.addEventListener('click', () => moveGallery(-1));
-  next.addEventListener('click', () => moveGallery(1));
-  gallery.addEventListener('scroll', syncGallery, { passive: true });
-  new ResizeObserver(syncGallery).observe(gallery);
-
-  const video = document.querySelector('.window-glass video');
-  const toggle = document.querySelector('.motion-toggle');
-  function syncVideo() {
-    toggle.setAttribute('aria-pressed', String(video.paused));
-    toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
-  }
-  toggle.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
-  video.addEventListener('play', syncVideo);
-  video.addEventListener('pause', syncVideo);
-  if (reduceMotion.matches) { video.autoplay = false; video.pause(); }
-  syncVideo();
-
-  if (reduceMotion.matches) return;
+  if (reduceMotion) return;
 
   // Drifting blossom petals in the hero and the closing section
   const petalColours = ['#f7bccb', '#fbd5de', '#d3c3f1', '#fff6f8'];
@@ -86,7 +82,7 @@
   // Section entrances, same as the Lost Heiress page
   const groups = [
     '#experience .section-text', '#rehearsals .journey-header', '#rehearsals .id-body',
-    '#ticket-includes .inclusion-strip', '#tickets .tix-head', '#tickets .tix-rows',
+    '#ticket-includes .inclusion-strip', '#tickets .tix-head', '#tickets .tix-rows', '#final-cta .final-c',
     '#testimonials .tm-head', '#dress .dress-copy', '#music .music-copy', '#faq .faq-hdr',
   ];
   const revealObserver = new IntersectionObserver(entries => {

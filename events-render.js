@@ -36,7 +36,7 @@
       image.srcset = `${event.imageSmall} 640w, ${event.image} 1200w`;
       image.sizes = '(max-width: 720px) calc(100vw - 48px), (max-width: 1200px) 46vw, 560px';
     }
-    frame.append(image, element('span', `ev-status${past ? ' past' : ''}`, past ? 'Past Event' : event.status));
+    frame.append(image, element('span', 'ev-city', event.location.split(',')[0]), element('span', `ev-status${past ? ' past' : ''}`, past ? 'Past Event' : event.status));
     cover.append(frame);
     const body = element('div', 'ev-body');
     const meta = element('p', 'ev-meta', `${event.location} \u00b7 `);

@@ -16,6 +16,8 @@
 .ev-card:hover .ev-photo{transform:none!important}
 .ev-img::after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(15,13,11,0) 45%,rgba(15,13,11,.78))!important;z-index:1!important}
 .ev-status{position:relative!important;z-index:2!important;font:600 9px/1 var(--font-sans,'Poppins',sans-serif)!important;letter-spacing:.2em!important;text-transform:uppercase!important;padding:6px 11px!important;border-radius:3px!important;background:rgba(15,13,11,.7)!important;color:var(--candlelight,#D4B86A)!important;border:1px solid var(--hair-hi,rgba(212,184,106,.4))!important}
+/* City tag, top left of every event image. Text comes from "location" in events-data.js. */
+.ev-city{position:absolute;top:16px;left:16px;z-index:2;padding:8px 14px;border-radius:3px;background:var(--candlelight,#D4B86A);color:#0F0D0B;font:600 14px/1.2 var(--font-sans,'Poppins',sans-serif);letter-spacing:.04em}
 .ev-body{padding:22px 24px 24px!important;display:flex!important;flex-direction:column!important;flex:1!important;min-height:0!important;background:transparent!important;backdrop-filter:none!important}
 .ev-name{font-family:var(--font-serif,'Libre Baskerville',Georgia,serif)!important;font-size:1.3rem!important;font-weight:400!important;color:var(--candlelight,#D4B86A)!important;line-height:1.3!important;margin-bottom:9px!important}
 .ev-meta{font:500 11px/1.6 var(--font-sans,'Poppins',sans-serif)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--warm-sand,#ECD9BC)!important;opacity:.85!important;margin-bottom:14px!important}
