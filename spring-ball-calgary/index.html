@@ -10,13 +10,13 @@
   <meta property="og:title" content="Calgary Spring Ball | Nocturne Gala">
   <meta property="og:description" content="A Bridgerton-inspired historic dance ball in Calgary. March 20, 2027. Beginner-friendly, with a dance workshop on March 13.">
   <meta property="og:url" content="https://nocturne-gala.vercel.app/spring-ball-calgary/">
-  <meta property="og:image" content="https://nocturne-gala.vercel.app/spring-ball-calgary/spring-ball-og.jpg">
+  <meta property="og:image" content="https://nocturne-gala.vercel.app/spring-ball-calgary/spring-ball-og.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Spring Ball. March 20, 2027, Calgary. A couple slow dancing, she in a yellow gown with flowers in her hair.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://nocturne-gala.vercel.app/spring-ball-calgary/spring-ball-og.jpg">
+  <meta name="twitter:image" content="https://nocturne-gala.vercel.app/spring-ball-calgary/spring-ball-og.jpg?v=2">
   <meta name="twitter:image:alt" content="Spring Ball. March 20, 2027, Calgary. A couple slow dancing, she in a yellow gown with flowers in her hair.">
   <link rel="icon" href="./assets/favicon.webp" type="image/webp">
   <link rel="preload" as="font" type="font/otf" href="./assets/victorian-parlor.otf" crossorigin>
@@ -37,7 +37,7 @@
 <main>
 <!-- HERO: video runs behind the whole section and fades into the wallpaper under the text -->
 <section id="hero" aria-labelledby="event-title">
-<video id="heroVideo" autoplay muted loop playsinline poster="./assets/hero.webp" aria-hidden="true"><source src="./assets/hero-mobile.mp4" type="video/mp4" media="(max-width: 600px)"><source src="./assets/hero.mp4" type="video/mp4"></video>
+<video id="heroVideo" autoplay muted loop playsinline poster="./assets/hero.webp" aria-hidden="true"><source src="./assets/hero-mobile-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' media="(max-width: 600px)"><source src="./assets/hero-mobile.mp4" type="video/mp4" media="(max-width: 600px)"><source src="./assets/hero-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'><source src="./assets/hero.mp4" type="video/mp4"></video>
 <div class="hero-paper" aria-hidden="true"></div>
 <img class="wisteria w4" src="./assets/wisteria-2.svg" alt="" width="130" height="290">
 <img class="wisteria w3" src="./assets/wisteria-3.svg" alt="" width="110" height="210">
@@ -69,7 +69,6 @@
 <!-- VIDEO: placeholder for now, swap the ID after /embed/ -->
 <figure class="video-feature__frame"><iframe src="https://www.youtube-nocookie.com/embed/Ek10nkKAMqw" title="Spring Ball rehearsal moments" data-poster="./assets/experience-poster.webp" data-label="Play video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
 <aside class="dance-card" aria-label="Some of the dances">
-          <span class="butterfly" aria-hidden="true"><svg viewBox="0 0 64 60"><g class="wing"><path d="M31 30C24 8 6 2 3 10S10 33 31 32Z" fill="#a88fdc"/><path d="M31 32C16 32 8 42 13 50s15 0 18-16Z" fill="#cdbcf0"/><path d="M33 30C40 8 58 2 61 10S54 33 33 32Z" fill="#a88fdc"/><path d="M33 32c15 0 23 10 18 18s-15 0-18-16Z" fill="#cdbcf0"/><g fill="#fff" opacity=".75"><circle cx="11" cy="14" r="3"/><circle cx="53" cy="14" r="3"/><circle cx="19" cy="45" r="2.4"/><circle cx="45" cy="45" r="2.4"/></g></g><path d="M32 22v24M32 23c-1-7-5-10-8-11M32 23c1-7 5-10 8-11" fill="none" stroke="#46386b" stroke-width="2" stroke-linecap="round"/></svg></span>
           <p class="dance-card-title">Dance Card</p>
           <ol><li>Figure waltz</li><li>Minuet</li><li>Cotillion</li><li>Polka for Three</li></ol>
         </aside>
@@ -129,15 +128,15 @@
 <section id="ticket-includes" aria-labelledby="inclusions-title"><div class="wrap">
 <h2 class="stitle" id="inclusions-title">Your ticket includes</h2>
 <ul class="inclusion-strip">
-<li><img class="inclusion-icon" src="./assets/icon-chandelier.svg" alt="" width="64" height="64"><div class="inclusion-text"><span>Decorated ballroom</span><small>Spring florals</small></div></li>
-<li><img class="inclusion-icon" src="./assets/icon-watch.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>An evening ball</span><small>March 20</small></div></li>
-<li><img class="inclusion-icon" src="./assets/icon-dancers.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Guided dance workshop</span><small>March 13</small></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-chandelier.svg" alt="" width="64" height="64"><div class="inclusion-text"><span>Decorated ballroom</span><small>Exquisite venue decorated for the occasion</small></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-watch.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>An evening ball</span><small>4 hours of dancing, ballroom games, and performers</small></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-dancers.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Guided dance workshop</span><small>4-hour workshop, with video training materials provided</small></div></li>
 <li><img class="inclusion-icon" src="./assets/icon-treats.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Light snacks &amp; soft drinks</span></div></li>
 <li><img class="inclusion-icon" src="./assets/icon-camera.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Photo &amp; video coverage</span></div></li>
 </ul></div></section>
 
 <!-- TICKETS -->
-<section id="tickets"><span class="butterfly" aria-hidden="true"><svg viewBox="0 0 64 60"><g class="wing"><path d="M31 30C24 8 6 2 3 10S10 33 31 32Z" fill="#f3a6bd"/><path d="M31 32C16 32 8 42 13 50s15 0 18-16Z" fill="#f9ccd8"/><path d="M33 30C40 8 58 2 61 10S54 33 33 32Z" fill="#f3a6bd"/><path d="M33 32c15 0 23 10 18 18s-15 0-18-16Z" fill="#f9ccd8"/><g fill="#fff" opacity=".75"><circle cx="11" cy="14" r="3"/><circle cx="53" cy="14" r="3"/><circle cx="19" cy="45" r="2.4"/><circle cx="45" cy="45" r="2.4"/></g></g><path d="M32 22v24M32 23c-1-7-5-10-8-11M32 23c1-7 5-10 8-11" fill="none" stroke="#46386b" stroke-width="2" stroke-linecap="round"/></svg></span><div class="wrap">
+<section id="tickets"><div class="wrap">
 <div class="tix-head"><span class="eyebrow">Tickets</span><h2 class="stitle">One workshop. One ball. One ticket.</h2>
 <p class="tix-open">Registration opens February 1. Pre-register and we’ll let you know.</p></div>
 <!-- On February 1: replace the three Tally links below with the Helcim ticket pages and change the button text back to "Get ticket". -->
@@ -229,13 +228,9 @@
 </div></div></section>
 
 <!-- FINAL CTA -->
-<section id="final-cta"><img class="wisteria w4" src="./assets/wisteria-2.svg" alt="" width="130" height="290">
-<img class="wisteria w3" src="./assets/wisteria-3.svg" alt="" width="110" height="210">
-<img class="wisteria w2" src="./assets/wisteria-2.svg" alt="" width="130" height="290">
-<img class="wisteria w1" src="./assets/wisteria-1.svg" alt="" width="150" height="400">
-<img class="wisteria w6" src="./assets/wisteria-3.svg" alt="" width="110" height="210">
-<img class="wisteria w5" src="./assets/wisteria-2.svg" alt="" width="130" height="290">
-<div class="final-c"><span class="butterfly" aria-hidden="true"><svg viewBox="0 0 64 60"><g class="wing"><path d="M31 30C24 8 6 2 3 10S10 33 31 32Z" fill="#8fb9e2"/><path d="M31 32C16 32 8 42 13 50s15 0 18-16Z" fill="#c3dcf3"/><path d="M33 30C40 8 58 2 61 10S54 33 33 32Z" fill="#8fb9e2"/><path d="M33 32c15 0 23 10 18 18s-15 0-18-16Z" fill="#c3dcf3"/><g fill="#fff" opacity=".75"><circle cx="11" cy="14" r="3"/><circle cx="53" cy="14" r="3"/><circle cx="19" cy="45" r="2.4"/><circle cx="45" cy="45" r="2.4"/></g></g><path d="M32 22v24M32 23c-1-7-5-10-8-11M32 23c1-7 5-10 8-11" fill="none" stroke="#46386b" stroke-width="2" stroke-linecap="round"/></svg></span>
+<section id="final-cta">
+<img class="final-photo" src="./assets/closing.webp" srcset="./assets/closing-900.webp 900w, ./assets/closing.webp 1800w" sizes="100vw" alt="" width="1800" height="1197" loading="lazy" decoding="async">
+<div class="final-c">
 <h2 class="stitle final-t">See you on the dance <span class="fl">f</span>loor</h2>
 <p class="final-m">Calgary &middot; March 20, 2027</p>
 <a href="#tickets" class="btn">Pre-register</a></div></section>
