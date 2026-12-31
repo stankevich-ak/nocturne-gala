@@ -15,6 +15,19 @@ window.nocturneEvents = [
     "anchor": "tickets"
   },
   {
+    "id": "ghost-ball-vancouver",
+    "name": "The Ghost Ball",
+    "date": "2027-10-30",
+    "location": "Vancouver, BC",
+    "image": "/ghost-ball-vancouver/card.webp",
+    "imageSmall": "/ghost-ball-vancouver/card-640.webp",
+    "imageAlt": "Translucent couples dancing in a dark ballroom",
+    "description": "A Halloween dance ball for elegant ghosts. Four beginner-friendly rehearsals are included. Registration opens June 1.",
+    "status": "Registration opens June 1",
+    "cta": "Join the Waitlist",
+    "anchor": "tickets"
+  },
+  {
     "id": "blood-moon-ball",
     "name": "Blood Moon Ball",
     "date": "2026-10-30",

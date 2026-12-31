@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ghost Ball | Nocturne Gala</title>
+<!-- Share image. These links assume the page folder is /ghost-ball-vancouver/. -->
+<link rel="canonical" href="https://nocturne-gala.vercel.app/ghost-ball-vancouver/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Ghost Ball | Nocturne Gala">
+<meta property="og:description" content="A Halloween dance ball for elegant ghosts in Vancouver. October 30, 2027. Four beginner-friendly rehearsals included.">
+<meta property="og:url" content="https://nocturne-gala.vercel.app/ghost-ball-vancouver/">
+<meta property="og:image" content="https://nocturne-gala.vercel.app/ghost-ball-vancouver/the-ghost-ball-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Ghost Ball. A Halloween dance ball, October 30, 2027, Vancouver. Translucent couples dancing in a dark ballroom.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nocturne-gala.vercel.app/ghost-ball-vancouver/the-ghost-ball-og.jpg">
+<meta name="twitter:image:alt" content="The Ghost Ball. A Halloween dance ball, October 30, 2027, Vancouver. Translucent couples dancing in a dark ballroom.">
+<meta name="description" content="A Halloween dance ball for elegant ghosts in Vancouver. October 30, 2027. Four beginner-friendly rehearsals included.">
+<link rel="icon" href="./assets/favicon.webp" type="image/webp">
+<link rel="preload" href="./assets/grimoire-noire.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/review-carousel.css">
+<style>
+/* Site styles, taken from the Lost Heiress page, the home page and shared-components.css */
+:root { --pitch: #272C1F; --navy-deep: #272C1F; --navy-dark: #272C1F; --navy-mid: #383D25; --navy-rich: #383D25; --navy-light: #5F653F; --blue-velvet: #383D25; --beeswax: #D9B65A; --candlelight: #F2DFA0; --pale-gold: #F8EFCB; --parchment: #F7F1DC; --ivory: #FAF7F0; --hair: rgba(242,223,160,.2); --hair-hi: rgba(242,223,160,.4); --teal: #2E8890; --velvet: #2E1840; --velvet-light: #D4BAEB; --font-serif: 'Libre Baskerville',Georgia,serif; --font-sans: 'Poppins',sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
+*, ::before, ::after { box-sizing: border-box; margin: 0px; padding: 0px; }
+html { scroll-behavior: smooth; }
+body { background: var(--navy-dark); color: var(--parchment); font-family: var(--font-sans); font-size: 17px; line-height: 1.75; overflow-x: hidden; padding-bottom: 90px; -webkit-font-smoothing: antialiased; }
+a { color: var(--candlelight); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--pale-gold); }
+img { display: block; object-fit: cover; }
+.wrap { max-width: 980px; margin: 0px auto; padding: 0px 44px; }
+.eyebrow { font: 600 11px/1.4 var(--font-sans); letter-spacing: 0.32em; text-transform: uppercase; color: var(--beeswax); display: block; margin-bottom: 14px; }
+.stitle { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; color: var(--candlelight); line-height: 1.2; margin-bottom: 14px; }
+.stitle em { font-style: italic; color: var(--pale-gold); }
+.btn { display: inline-block; font: 600 13px/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; padding: 15px 34px; transition: background 0.25s, color 0.25s, transform 0.2s, box-shadow 0.25s; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; cursor: pointer; text-decoration: none; }
+.btn-gold { background: var(--beeswax); color: var(--pitch); }
+.btn-gold:hover { background: var(--candlelight); color: var(--pitch); transform: translateY(-2px); box-shadow: rgba(184, 144, 42, 0.28) 0px 10px 30px; }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease),transform .7s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+#nav { position: fixed; top: 0px; left: 0px; right: 0px; z-index: 100; padding: 18px 44px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s, padding 0.3s, border-color 0.4s; border-bottom: 1px solid transparent; }
+#nav.scrolled { background: rgba(39, 44, 31, 0.96); backdrop-filter: blur(18px); padding: 12px 44px; border-bottom-color: var(--hair); }
+.nav-brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-serif); font-size: 16px; color: var(--candlelight); letter-spacing: 0.02em; text-decoration: none; }
+.nav-logo { height: 30px; width: auto; object-fit: contain; flex-shrink: 0; }
+.nav-links { display: flex; gap: 26px; align-items: center; }
+.nav-links a { font: 500 13px/1 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--parchment); opacity: 0.65; transition: opacity 0.2s, color 0.2s; }
+.nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--candlelight); }
+#hero { height: 100vh; min-height: 600px; max-height: 900px; display: flex; align-items: center; position: relative; overflow: hidden; padding: 160px 44px 120px; }
+.hero-content { position: relative; z-index: 2; max-width: 680px; margin-left: 4%; transform: translateY(-18px); }
+.hero-title { font-family: 'Federo',var(--font-serif); font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 400; color: var(--candlelight); line-height: 1.2; margin-bottom: 26px; opacity: 0; animation: fadeUp .9s .3s var(--ease) forwards; }
+.hero-details { display: flex; flex-direction: column; gap: 11px; margin-bottom: 38px; opacity: 0; animation: fadeUp .9s .5s var(--ease) forwards; }
+.hero-location { font: 400 clamp(16px,1.65vw,20px)/1.5 var(--font-sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--pale-gold); }
+.hero-bullets { font: 400 15px/1.5 var(--font-sans); color: var(--parchment); opacity: 0.82; letter-spacing: 0.04em; }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: fadeUp .9s .65s var(--ease) forwards; }
+.hero-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding-bottom: 5px; border-bottom: 1px solid rgba(242, 223, 160, 0.55); font: 600 12px/1.5 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--candlelight); }
+@keyframes fadeUp { 
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: none; }
+}
+#experience { padding: 80px 0px; background: linear-gradient(rgba(39, 44, 31, 0.84), rgba(39, 44, 31, 0.88)); position: relative; overflow: hidden; }
+#rehearsals { position: relative; overflow: hidden; }
+#rehearsals::before { content: ""; position: absolute; inset: 0px; background: rgba(39, 44, 31, 0.76); z-index: 1; pointer-events: none; }
+#rehearsals .wrap { position: relative; z-index: 2; }
+.section-text h2 { font-family: var(--font-serif); font-size: clamp(1.4rem, 2.8vw, 2.1rem); font-weight: 400; color: var(--candlelight); line-height: 1.3; margin-bottom: 18px; }
+.section-text p { font: 400 16px/1.85 var(--font-sans); color: var(--parchment); opacity: 0.86; margin-bottom: 14px; }
+.exp-bullets { list-style: none; padding: 0px; margin-top: 18px; }
+.exp-bullets li { font: 400 16px/1.65 var(--font-sans); color: var(--parchment); opacity: 0.88; padding: 9px 0px; display: flex; gap: 12px; align-items: flex-start; }
+.exp-bullets li::before { content: "◆"; color: var(--beeswax); font-size: 8px; flex-shrink: 0; margin-top: 7px; }
+#rehearsals { padding: 80px 0px; background: linear-gradient(135deg,var(--navy-mid),var(--navy-rich) 60%,var(--navy-dark)); position: relative; overflow: hidden; }
+.pro-tip { margin-top: 20px; padding: 16px 20px; background: rgba(242, 223, 160, 0.07); border-top: 1px solid rgba(242, 223, 160, 0.28); border-right: 1px solid rgba(242, 223, 160, 0.28); border-bottom: 1px solid rgba(242, 223, 160, 0.28); border-image: none; border-left: 3px solid var(--candlelight); }
+.pro-tip-label { font: 600 10px/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--candlelight); margin-bottom: 8px; }
+.pro-tip p { font: 400 14px/1.7 var(--font-sans); color: var(--parchment); opacity: 0.78; margin: 0px; }
+#tickets { padding: 46px 0px 44px; position: relative; overflow: hidden; background: linear-gradient(170deg,var(--navy-rich),var(--navy-deep)); }
+#tickets .stitle { font-size: clamp(1.9rem, 2.6vw, 2.45rem); white-space: nowrap; margin-bottom: 24px !important; }
+#tickets .wrap { position: relative; z-index: 1; max-width: 1160px; }
+.tix-layout { display: grid; grid-template-columns: minmax(560px, 0.98fr) minmax(330px, 0.7fr); gap: 58px; align-items: start; margin-top: 0px; }
+.tix-rows { display: flex; flex-direction: column; max-width: 640px; }
+.tix-row { position: relative; padding: 14px 18px 14px 24px; border: 1px solid var(--hair); margin-bottom: -1px; background: rgba(58, 65, 46, 0.7); backdrop-filter: blur(8px); transition: border-color 0.3s, background 0.3s; cursor: pointer; }
+.tix-row:hover { border-color: var(--hair-hi); background: rgba(95, 101, 63, 0.9); z-index: 1; }
+.tix-row:focus-visible { outline: 1px solid var(--candlelight); outline-offset: 3px; z-index: 2; }
+.tix-accent { position: absolute; left: 0px; top: 0px; bottom: 0px; width: 3px; }
+.tix-inner { display: flex; align-items: flex-start; gap: 18px; justify-content: space-between; }
+.tix-left { flex: 1 1 0%; min-width: 0px; }
+.tix-role { font-family: var(--font-serif); font-size: 18px; color: var(--candlelight); line-height: 1.2; margin-bottom: 4px; }
+.tix-desc { font: 400 14px/1.45 var(--font-sans); color: var(--parchment); opacity: 0.82; margin-bottom: 10px; max-width: 520px; }
+.tix-right { text-align: right; flex-shrink: 0; min-width: 82px; padding-top: 1px; }
+.tix-price { font-family: var(--font-serif); font-size: 22px; color: var(--pale-gold); line-height: 1; }
+.tix-note { font: 400 11px/1 var(--font-sans); color: var(--candlelight); opacity: 0.52; margin-top: 3px; }
+.tix-footer { text-align: center; margin-top: 12px; font-variant-ligatures: ; font-variant-caps: ; font-variant-numeric: ; font-variant-east-asian: ; font-variant-alternates: ; font-variant-position: ; font-variant-emoji: ; font-weight: ; font-stretch: ; font-size: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; color: var(--pale-gold); opacity: 0.36; font-style: italic; }
+.id-cards { display: flex; flex-direction: column; gap: 3px; }
+.id-card { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; border: 1px solid var(--hair); overflow: hidden; transition: border-color 0.3s; }
+.id-card:hover { border-color: var(--hair-hi); }
+.id-card.flip { direction: rtl; }
+.id-card.flip > * { direction: ltr; }
+.id-photo { background-size: cover; background-position: center center; position: relative; }
+.id-photo::after { content: ""; position: absolute; inset: 0px; background: rgba(39, 44, 31, 0.15); }
+.id-body { background: rgba(58, 65, 46, 0.75); backdrop-filter: blur(6px); padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; }
+#faq { padding: 80px 0px; background: var(--navy-dark); }
+.faq-hdr { text-align: center; margin-bottom: 48px; }
+.faq-list { max-width: 680px; margin: 0px auto; }
+details { border-bottom: 1px solid var(--hair); }
+details:first-child { border-top: 1px solid var(--hair); }
+summary { list-style: none; padding: 20px 0px; font: 500 14px/1.4 var(--font-sans); color: var(--parchment); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; user-select: none; transition: color 0.2s; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--beeswax); font-size: 20px; font-weight: 300; flex-shrink: 0; transition: transform 0.3s; }
+details[open] > summary { color: var(--candlelight); }
+details[open] > summary::after { transform: rotate(45deg); }
+.faq-ans { padding: 0px 0px 20px; font: 400 15px/1.85 var(--font-sans); color: var(--parchment); opacity: 0.84; }
+.faq-ans a { color: var(--candlelight); border-bottom: 1px solid rgba(242, 223, 160, 0.3); }
+#final-cta { min-height: 75vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 44px; position: relative; overflow: hidden; }
+.final-bg { position: absolute; inset: 0px; z-index: 0; background-size: cover; background-position: center center; }
+.final-bg::after { content: ""; position: absolute; inset: 0px; background: linear-gradient(rgba(39, 44, 31, 0.55), rgba(39, 44, 31, 0.85)); }
+.final-c { position: relative; z-index: 1; max-width: 760px; }
+.final-t { font-family: var(--font-serif); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 400; color: var(--candlelight); line-height: 1.18; margin-bottom: 24px; }
+.final-m { margin: 0px auto 28px; font: 600 clamp(11px,1.3vw,13px)/1.55 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--pale-gold); opacity: 0.82; max-width: 680px; }
+footer { padding: 54px 44px 46px; background: var(--navy-deep); border-top: 1px solid var(--hair); text-align: center; }
+.footer-nav { display: grid; grid-template-columns: repeat(3, 92px); justify-content: center; gap: 0px; margin-bottom: 18px; }
+.footer-nav a { font: 500 11px/1 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--parchment); opacity: 0.6; transition: opacity 0.2s, color 0.2s; text-align: center; }
+.footer-nav a:hover { opacity: 1; color: var(--candlelight); }
+.footer-social { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+.footer-social a { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--candlelight); opacity: 0.8; transition: opacity 0.2s, color 0.2s; }
+.footer-social a:hover { opacity: 1; color: var(--pale-gold); }
+.footer-divider { width: 46px; height: 1px; background: var(--hair); margin: 0px auto 22px; }
+.footer-email { margin-bottom: 14px; }
+.footer-email a { font: 400 13px/1 var(--font-sans); letter-spacing: 0.04em; color: var(--candlelight); opacity: 0.7; }
+.footer-copy { font: 400 11px/1.6 var(--font-sans); letter-spacing: 0.06em; color: var(--parchment); opacity: 0.4; }
+#sticky { position: fixed; bottom: 0px; left: 0px; right: 0px; z-index: 200; background: rgba(39, 44, 31, 0.97); border-top: 1px solid var(--hair); backdrop-filter: blur(18px); display: flex; align-items: center; justify-content: space-between; padding: 14px 44px calc(14px + env(safe-area-inset-bottom)); gap: 20px; transform: none; }
+#sticky.visible { transform: none; }
+.sticky-info { display: flex; flex-direction: column; gap: 4px; }
+.sticky-name { font-family: var(--font-serif); font-size: 16.1px; color: var(--candlelight); }
+.sticky-btn { display: inline-block; padding: 13px 30px; background: var(--beeswax); color: var(--pitch); font: 700 11.5px/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; transition: background 0.25s; white-space: nowrap; text-decoration: none; flex-shrink: 0; }
+.sticky-btn:hover { background: var(--candlelight); color: var(--pitch); }
+@media (prefers-reduced-motion: reduce){
+*, ::before, ::after { animation: auto ease 0s 1 normal none running none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 820px){
+.wrap { padding: 0px 24px; }
+#nav { padding: 14px 24px; }
+#nav.scrolled { padding: 10px 24px; }
+.nav-links { gap: 18px; }
+.nav-brand-text { display: none; }
+#hero { padding: 130px 28px 90px; min-height: 720px; height: auto; max-height: none; }
+.hero-content { margin-left: 0px; max-width: 100%; }
+.hero-title { font-size: clamp(2.15rem, 13vw, 3.65rem); line-height: 1.22; max-width: 100%; }
+.hero-location { font-size: 12px; line-height: 1.7; }
+.hero-bullets { font-size: 14px; line-height: 1.65; max-width: 320px; }
+.hero-ctas { gap: 12px; }
+.hero-ctas .btn { width: 100%; text-align: center; }
+.two-col, .tix-layout, .story-grid { grid-template-columns: 1fr; gap: 30px; }
+#tickets { padding: 64px 0px; }
+#tickets .wrap { max-width: 980px; }
+#tickets .stitle { font-size: clamp(1.7rem, 7vw, 2.1rem); white-space: normal; margin-bottom: 24px !important; }
+.id-card, .id-card.flip { display: flex; flex-direction: column; direction: ltr; min-height: 0px; }
+.id-card.flip > * { direction: ltr; }
+.id-photo { min-height: 260px; width: 100%; }
+.id-body { padding: 34px 26px; }
+.tix-inner { gap: 18px; }
+.tix-role { font-size: 19px; }
+.tix-desc { font-size: 14px; line-height: 1.65; }
+#sticky { padding: 13px 20px calc(13px + env(safe-area-inset-bottom)); }
+}
+#rehearsals .wrap > .pro-tip { width: 100%; margin-top: 28px; }
+#tickets, #couples-ticket, #solo-tickets, #ticket-includes { scroll-margin-top: 80px; }
+#tickets { padding: 60px 0px 58px; overflow: visible; }
+#tickets .stitle { white-space: normal; }
+.tix-layout { grid-template-columns: minmax(0px, 1.22fr) minmax(300px, 0.82fr); gap: 48px; }
+.tix-rows { max-width: 640px; }
+.tix-row { min-width: 0px; padding: 15px 18px 15px 24px; background: rgba(58, 65, 46, 0.78); cursor: default; transition: border-color 0.2s, background 0.2s; }
+.tix-inner { gap: 18px; }
+.tix-role { font: 400 18px/1.2 var(--font-serif); color: var(--ivory); margin: 0px 0px 6px; }
+.tix-desc { font: 400 14px/1.45 var(--font-sans); opacity: 0.86; margin: 0px 0px 12px; }
+.tix-price { font: 400 22px/1 var(--font-serif); }
+.tix-note { font: 400 11px/1.3 var(--font-sans); opacity: 0.75; margin-top: 4px; }
+.tix-footer { margin: 12px 0px 0px; font: italic 13px/1.5 var(--font-sans); color: var(--candlelight); opacity: 0.82; }
+@media (max-width: 1080px){
+#tickets .tix-layout { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 820px){
+#hero { min-height: 0px; padding: 118px 28px 52px; }
+#experience, #rehearsals, #tickets, #identity, #faq, #contact { padding-top: 48px; padding-bottom: 48px; }
+#tickets .tix-rows { max-width: none; }
+#final-cta { min-height: 0px; padding: 70px 28px; }
+.tix-inner { display: grid; grid-template-columns: minmax(0px, 1fr) auto; gap: 10px 12px; }
+.tix-left { display: contents; }
+.tix-role, .tix-desc { grid-column: 1; }
+.tix-role { grid-row: 1; margin-bottom: 0px; }
+.tix-desc { grid-row: 2; margin-bottom: 0px; }
+.tix-right { grid-area: 1 / 2 / 3; }
+}
+#testimonials { padding: 84px 0px; background: linear-gradient(165deg,#5F653F 0%,#272C1F 55%,var(--pitch) 100%); }
+.tm-head { max-width: 560px; margin: 0px auto 44px; text-align: center; }
+.tm-context { margin-top: 10px; font: 400 13px/1.6 var(--font-sans); color: var(--parchment); opacity: 0.78; }
+.tm-layout { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+.tm-layout::-webkit-scrollbar { display: none; }
+.tm-layout:focus-visible { outline: 2px solid var(--pale-gold); outline-offset: 4px; }
+.tm-card { position: relative; flex: 0 0 calc(50% - 9px); scroll-snap-align: start; padding: 34px 32px; border: 1px solid var(--hair); background: rgba(56, 61, 37, 0.48); }
+.tm-mark { font-family: var(--font-serif); font-size: 42px; line-height: 0.45; color: var(--beeswax); opacity: 0.62; margin-bottom: 16px; display: block; }
+.tm-feature { padding: 34px 32px; border-color: rgba(242, 223, 160, 0.3); display: flex; flex-direction: column; justify-content: flex-start; }
+.tm-feature .tm-mark { font-family: var(--font-serif); font-size: 42px; line-height: 0.45; color: var(--beeswax); opacity: 0.62; margin-bottom: 16px; display: block; }
+.tm-feature .tm-quote { font-size: 16px; line-height: 1.7; color: var(--pale-gold); }
+.tm-quote { font-family: var(--font-serif); font-style: italic; font-size: 16px; line-height: 1.7; color: var(--pale-gold); margin-bottom: 18px; }
+#testimonials { position: relative; overflow: hidden; }
+.tm-bg { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+#testimonials::before { content: ""; position: absolute; inset: 0px; background: linear-gradient(165deg, rgba(95, 101, 63, 0.78), rgba(39, 44, 31, 0.88)); z-index: 1; }
+#testimonials .wrap { position: relative; z-index: 2; }
+@media (max-width: 820px){
+#testimonials { padding: 48px 0px; }
+.tm-card { flex-basis: 100%; }
+.tm-head { margin-bottom: 26px; }
+}
+.journey-header { text-align: center; margin-bottom: 40px; }
+.journey-header .eyebrow { display: block; }
+.journey-header .stitle em { font-style: italic; color: var(--pale-gold); }
+#rehearsals .journey-cards { gap: 3px; }
+#rehearsals .id-card { min-height: 380px; }
+#rehearsals .journey-photo { display: flex; flex-direction: column; background: none; }
+#rehearsals .journey-photo::after { display: none; }
+.journey-image { display: block; object-fit: cover; width: 100%; aspect-ratio: 3 / 2; background-position: center center; background-size: cover; background-repeat: no-repeat; }
+#rehearsals .id-body { background: rgba(58, 65, 46, 0.88); }
+.journey-card-title { font-family: var(--font-serif); font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 400; color: var(--candlelight); line-height: 1.28; margin-bottom: 14px; }
+.journey-card-text { font: 400 16px/1.75 var(--font-sans); color: var(--parchment); opacity: 0.9; margin-bottom: 12px; }
+.journey-location strong { font-weight: 600; color: var(--ivory); }
+.journey-dates { font: 400 clamp(19px,2vw,26px)/1.3 var(--font-serif); color: var(--candlelight); }
+#rehearsals .pro-tip { margin-top: 28px; }
+#music { padding: 80px 0px; background: linear-gradient(rgba(39, 44, 31, 0.72), rgba(39, 44, 31, 0.84)); scroll-margin-top: 80px; }
+#highlights { padding: 80px 0px; background: var(--navy-deep); overflow: hidden; }
+.hl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.hl-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+.hl-arrow { width: 44px; height: 44px; border: 1px solid var(--hair-hi); background: none; color: var(--candlelight); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s, border-color 0.25s; }
+.hl-arrow:hover { background: rgba(242, 223, 160, 0.12); border-color: var(--beeswax); }
+.hl-arrow:disabled { opacity: 0.3; cursor: default; }
+.hl-arrow:focus-visible { outline: 2px solid var(--pale-gold); outline-offset: 3px; }
+.hl-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 6px; scrollbar-width: none; }
+.hl-track::-webkit-scrollbar { display: none; }
+.hl-tile { position: relative; flex: 0 0 300px; aspect-ratio: 4 / 5; scroll-snap-align: start; background: var(--navy-mid); border: 1px solid var(--hair); overflow: hidden; }
+.hl-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hl-tile.video { flex-basis: 211px; aspect-ratio: 9 / 16; }
+.hl-tile.video iframe { display: block; width: 100%; height: 100%; border: 0px; }
+@media (max-width: 820px){
+#rehearsals .journey-header { text-align: left; margin-bottom: 26px; }
+#rehearsals .id-card, #rehearsals .id-card.flip { display: flex; flex-direction: column; min-height: 0px; direction: ltr; }
+#rehearsals .journey-photo { height: auto; min-height: 0px; background: var(--navy-dark); }
+#rehearsals .id-body { padding: 34px 28px; border-top: 1px solid var(--hair); }
+#highlights { padding: 48px 0px; }
+.hl-head { flex-direction: column; align-items: flex-start; margin-bottom: 22px; }
+.hl-tile { flex-basis: 240px; }
+#music { padding: 48px 0px; }
+}
+@media (prefers-reduced-motion: reduce){
+.hl-track, #identity .id-cards { scroll-behavior: auto; }
+}
+#rehearsals .journey-cards { display: grid; grid-template-columns: 1fr; gap: 3px; }
+#rehearsals .id-card, #rehearsals .id-card.flip { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; border: 1px solid rgba(242, 223, 160, 0.4); background: rgb(56, 61, 37); box-shadow: rgba(0, 0, 0, 0.25) 0px 18px 50px; }
+#rehearsals .id-card { direction: ltr; }
+#rehearsals .id-card.flip { direction: rtl; }
+#rehearsals .id-card > * { direction: ltr; }
+#rehearsals .journey-photo { display: block; position: relative; min-height: 420px; height: 100%; background: rgb(56, 61, 37); }
+.journey-image { position: absolute; inset: 0px; width: 100%; height: 100%; aspect-ratio: auto; }
+.journey-image::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(242, 223, 160, 0.55); border-radius: 2px 18px; box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.2) 0px 0px 20px inset; pointer-events: none; }
+#rehearsals .journey-dates { max-width: 230px; font-size: 19.2px; }
+#rehearsals .id-body { background: rgb(56, 61, 37); border-left: 1px solid rgba(242, 223, 160, 0.24); padding: 40px 36px; justify-content: center; }
+#rehearsals .id-card.flip .id-body { border-left: 0px; border-right: 1px solid rgba(242, 223, 160, 0.24); }
+#rehearsals .journey-location { display: flex; align-items: flex-start; gap: 9px; }
+#rehearsals .journey-location svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 5px; fill: none; stroke: var(--pale-gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#dress { padding: 80px 0px; background: rgb(39, 44, 31); scroll-margin-top: 80px; }
+.dress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.dress-copy p, .dress-directions { font: 400 16px/1.8 var(--font-sans); color: var(--parchment); }
+.dress-directions { padding-left: 20px; margin: 20px 0px; }
+.dress-directions li { padding: 5px 0px; }
+.pinterest-link { display: inline-flex; gap: 12px; margin-top: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--beeswax); font: 600 12px/1.5 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--pale-gold); }
+.outfit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.outfit-card { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid rgba(242, 223, 160, 0.4); background: rgb(56, 61, 37); }
+.outfit-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.outfit-card::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(242, 223, 160, 0.4); border-radius: 2px 14px; pointer-events: none; }
+#music { background: linear-gradient(105deg, rgba(39, 44, 31, 0.83), rgba(39, 44, 31, 0.7)); padding: 80px 0px; }
+.music-copy > p { font: 400 16px/1.8 var(--font-sans); color: var(--parchment); max-width: 460px; }
+.playlist-card:focus-visible, .pinterest-link:focus-visible { outline: 2px solid var(--pale-gold); outline-offset: 5px; }
+@media (max-width: 820px){
+#rehearsals .journey-cards, .dress-grid, .music-layout { grid-template-columns: 1fr; gap: 28px; }
+#rehearsals .id-card, #rehearsals .id-card.flip { display: flex; flex-direction: column; direction: ltr; min-height: 0px; }
+#rehearsals .journey-photo { display: flex; flex-direction: column; min-height: 0px; height: auto; }
+#rehearsals .journey-image { position: relative; inset: auto; aspect-ratio: 3 / 2; height: auto; }
+#rehearsals .journey-dates, #rehearsals .journey-chip-location { max-width: none; }
+#rehearsals .id-body, #rehearsals .id-card.flip .id-body { padding: 24px; border: 0px; }
+#dress, #music { padding: 48px 0px; }
+}
+#sticky { padding: 14px 44px calc(14px + env(safe-area-inset-bottom)) !important; transition: none !important; }
+#sticky .sticky-info { margin-left: 0px !important; }
+#sticky .sticky-btn { min-height: 51px !important; padding: 13px 30px !important; font-size: 13px !important; }
+@media (max-width: 820px){
+#sticky { padding: 12px 20px calc(12px + env(safe-area-inset-bottom)) !important; }
+#sticky .sticky-btn { min-height: 46px !important; padding: 12px 18px !important; font-size: 12px !important; }
+}
+:root { --accent: #5F653F; }
+.hero-title { font-size: clamp(3.4rem, 8.4vw, 6.6rem); line-height: 1; }
+.hero-content { transform: none; }
+#experience { background: var(--navy-mid); }
+#rehearsals { background: var(--pitch); }
+#rehearsals::before { display: none; }
+#tickets { background: var(--navy-mid); }
+#music { background: var(--navy-mid); }
+.final-bg { background-image: none; background-position: 60% 40%; }
+.reveal { opacity: 1; transform: none; }
+.hero-title, .hero-details, .hero-ctas { opacity: 1; animation: auto ease 0s 1 normal none running none; }
+html body #sticky { background: rgb(39, 44, 31) !important; }
+html body #sticky .sticky-info { margin-left: 0px !important; }
+#sticky .sticky-name { white-space: nowrap; overflow: visible; }
+.final-bg::after { background: rgba(39, 44, 31, 0.68); }
+#nav.scrolled { background: rgba(39, 44, 31, 0.97) !important; }
+html body #sticky, footer { background: rgb(39, 44, 31) !important; }
+#experience, #music { background: rgb(245, 235, 198); color: rgb(49, 55, 42); }
+#experience h2, #music .stitle { color: rgb(56, 61, 37); }
+#experience p, #music p { color: rgb(49, 55, 42); opacity: 1; max-width: 520px; }
+#experience .eyebrow, #music .eyebrow { color: rgb(95, 74, 12); }
+#rehearsals { background: none 50% 0px / 1150px auto rgb(95, 101, 63); }
+#rehearsals .journey-header { background: rgb(251, 246, 228); max-width: 560px; margin-inline: auto; padding: 26px 30px 24px; }
+#rehearsals .journey-header .stitle { color: rgb(56, 61, 37); margin: 0px; }
+#rehearsals .journey-header em { color: rgb(106, 85, 18); }
+#rehearsals .journey-header .eyebrow { color: rgb(106, 85, 18); }
+#rehearsals .id-card { border: 0px; }
+#rehearsals .id-body { background: rgb(251, 246, 228) !important; }
+#rehearsals .journey-card-title { color: rgb(56, 61, 37); }
+#rehearsals .journey-card-text, #rehearsals .journey-location strong { color: rgb(49, 55, 42); opacity: 1; }
+#rehearsals .journey-location svg { stroke: rgb(106, 85, 18); }
+#rehearsals .pro-tip { background: rgb(251, 246, 228); border-width: 0px 0px 0px 4px; border-style: none none none solid; border-color: currentcolor currentcolor currentcolor rgb(217, 182, 90); border-image: none; }
+#rehearsals .pro-tip-label { color: rgb(106, 85, 18); }
+#rehearsals .pro-tip p { color: rgb(49, 55, 42); opacity: 1; }
+#tickets .eyebrow, #tickets .stitle, #tickets .tix-footer { color: rgb(251, 243, 214); }
+#tickets { background: none 50% 0px / 1150px auto rgb(95, 101, 63); }
+.tix-row { background: rgb(56, 61, 37) !important; }
+#mansion .eyebrow, #dress .eyebrow { color: rgb(106, 85, 18); }
+#dress { background: rgb(223, 225, 200); }
+#dress .stitle { color: rgb(56, 61, 37); }
+#dress p, #dress li, #dress .pinterest-link { color: rgb(49, 55, 42); }
+#dress .pinterest-link { border-color: rgb(56, 61, 37); }
+#faq { background: rgb(56, 61, 37); }
+#testimonials { background: rgb(95, 101, 63); }
+#testimonials::before { background: rgba(95, 101, 63, 0.8) !important; }
+.tm-bg { opacity: 0.6 !important; }
+.tm-card { background: rgba(56, 61, 37, 0.8) !important; }
+.tm-context, .tm-mark { opacity: 1; }
+.tix-note, .tix-footer { opacity: 1; }
+#experience { background: linear-gradient(rgba(249, 241, 214, 0.83), rgba(249, 241, 214, 0.83)), none 50% 34% / cover; }
+#music { background: linear-gradient(rgba(245, 235, 198, 0.62), rgba(245, 235, 198, 0.62)), none 50% 0px / 1150px auto; }
+#music .music-copy { background: rgb(251, 246, 228); padding: 34px 36px; }
+#hero::before { content: ""; position: absolute; inset: 0px; z-index: 1; background: linear-gradient(90deg, rgb(39, 44, 31) 0px, rgb(39, 44, 31) calc(100% + 1px - (1.25 * min(100vh, 900px))), rgba(39, 44, 31, 0.72) calc(100% - (1.02 * min(100vh, 900px))), rgba(39, 44, 31, 0.06) calc(100% - (0.62 * min(100vh, 900px))), transparent), linear-gradient(rgba(39, 44, 31, 0.8), transparent 130px); }
+#hero .hero-content { max-width: 500px; }
+#hero .hero-location { font-size: clamp(12px, 1.15vw, 16px); white-space: nowrap; }
+.final-bg::after { background: linear-gradient(90deg, rgba(39, 44, 31, 0.86) 0px, rgba(39, 44, 31, 0.6) 45%, rgba(39, 44, 31, 0.08) 80%) !important; }
+#final-cta { justify-content: flex-start; text-align: left; padding-left: max(44px, -536px + 50vw); }
+.final-c { max-width: 560px; }
+.final-s, .final-m { margin-left: 0px; }
+@media (max-width: 820px){
+#hero::before { background: linear-gradient(rgba(39, 44, 31, 0.9) 0px, rgba(39, 44, 31, 0.25) 90px, transparent 40vw, rgb(39, 44, 31) calc(40px + 104vw)); }
+#hero { padding-top: calc(20px + 104vw) !important; min-height: 0px !important; }
+#hero .hero-content { max-width: none; }
+#final-cta { padding: 270px 28px 56px; }
+.final-bg { background-size: auto 480px; background-position: 64% 0px; background-repeat: no-repeat; background-color: rgb(39, 44, 31); }
+.final-bg::after { background: linear-gradient(rgba(39, 44, 31, 0.1), rgba(39, 44, 31, 0.35) 200px, rgb(39, 44, 31) 440px) !important; }
+.final-m { font-size: 11px !important; letter-spacing: 0.1em !important; }
+#music .music-copy { padding: 26px 22px; }
+}
+:root { --blue: #A5CDE0; --blue-deep: #2F6079; --ink: #161E27; }
+.btn-gold, .btn-gold-sm, html body #sticky .sticky-btn { background: var(--blue) !important; color: rgb(20, 36, 46) !important; border-color: var(--blue) !important; }
+.btn-gold:hover, .btn-gold-sm:hover, html body #sticky .sticky-btn:hover { box-shadow: none; background: rgb(198, 226, 238) !important; color: rgb(20, 36, 46) !important; }
+#experience .eyebrow, #music .eyebrow, #rehearsals .journey-header .eyebrow, #mansion .eyebrow, #dress .eyebrow, #rehearsals .pro-tip-label { color: var(--blue-deep); }
+#rehearsals .journey-header em { color: var(--blue-deep); }
+#rehearsals .journey-location svg { stroke: var(--blue-deep); }
+#rehearsals .pro-tip { border-left-color: rgb(127, 178, 202); }
+#rehearsals .journey-date-chip > strong, #rehearsals .journey-dates { color: rgb(251, 246, 228); }
+#dress { background: rgb(220, 233, 238); }
+#dress .pinterest-link { color: var(--blue-deep); border-color: var(--blue-deep); }
+#cast .eyebrow, #testimonials .eyebrow, #faq .eyebrow { color: var(--blue); }
+summary::after { color: var(--blue) !important; }
+.hero-content .hero-more { color: rgb(213, 234, 243); border-color: var(--blue); }
+#rehearsals { background: linear-gradient(rgba(249, 243, 222, 0.68), rgba(249, 243, 222, 0.68)), none 50% 0px / 1150px auto; }
+#rehearsals .journey-header { background: none; padding: 0px; max-width: none; }
+#rehearsals .journey-photo { min-height: 290px; }
+#rehearsals .id-card { min-height: 290px !important; }
+#rehearsals .id-body { padding: 26px 38px !important; }
+#music { background: linear-gradient(rgba(249, 243, 222, 0.72), rgba(249, 243, 222, 0.72)), none 50% 0px / 1150px auto; }
+#music .music-copy { background: none; padding: 0px; }
+#hero { height: calc(-79px + 100vh); min-height: 560px; max-height: 860px; --h: min(calc(100vh - 79px),860px); }
+#hero::before { background: linear-gradient(90deg,var(--ink) 0,var(--ink) calc(100% - max(var(--h),560px)*1.25 + 1px),rgba(22,30,39,.5) calc(100% - max(var(--h),560px)*1.04),transparent calc(100% - max(var(--h),560px)*.84)),linear-gradient(180deg,rgba(22,30,39,.72),transparent 110px); }
+#hero { padding-top: 90px !important; padding-bottom: 36px !important; }
+#hero .hero-details { margin-bottom: 28px; }
+.final-bg::after { background: linear-gradient(90deg, rgba(56, 61, 37, 0.78) 0px, rgba(56, 61, 37, 0.5) 40%, rgba(56, 61, 37, 0) 68%) !important; }
+html body #sticky, html body footer { background: var(--ink) !important; }
+body { background: var(--ink); }
+html body #nav.scrolled { background: rgba(22, 30, 39, 0.97) !important; }
+@media (max-width: 820px){
+#hero { max-height: 720px; align-items: flex-end; height: calc(-70px + 100svh) !important; min-height: 530px !important; padding: 0px 26px 26px !important; }
+#hero::before { background: linear-gradient(180deg,rgba(22,30,39,.7) 0,transparent 90px,transparent 26%,rgba(22,30,39,.8) 47%,var(--ink) 64%); }
+#hero .hero-title { font-size: clamp(2.9rem, 14.5vw, 3.9rem); margin-bottom: 14px; }
+#hero .hero-details { gap: 5px; margin-bottom: 18px; }
+#hero .hero-bullets { font-size: 13.5px; line-height: 1.55; }
+#hero .hero-content .hero-more { display: inline-flex; margin-top: 16px; font-size: 10.5px; letter-spacing: 0.07em; }
+#rehearsals .journey-image { aspect-ratio: 16 / 9 !important; }
+#rehearsals .journey-photo, #rehearsals .id-card { min-height: 0px !important; }
+#rehearsals .id-body { padding: 22px 24px !important; }
+#rehearsals .journey-header { padding: 0px; }
+.final-bg { background-color: rgb(56, 61, 37); }
+.final-bg::after { background: linear-gradient(rgba(56, 61, 37, 0), rgba(56, 61, 37, 0.12) 200px, rgb(56, 61, 37) 450px) !important; }
+}
+#hero { --w: max(var(--h),560px); background: rgb(230, 214, 180); --cut: calc(100% - var(--w)*1.25 + 60px); }
+#hero::after { content: ""; position: absolute; inset: 0px; z-index: 1; background: linear-gradient(rgba(240, 227, 197, 0.55), rgba(240, 227, 197, 0.55)), none 0px 0px / 1050px auto; mask-image: linear-gradient(90deg,#000 0,#000 var(--cut),rgba(0,0,0,.75) calc(var(--cut) + 70px),transparent calc(var(--cut) + 190px)); }
+#hero::before { z-index: 2; background: linear-gradient(rgba(240, 227, 197, 0.82), rgba(240, 227, 197, 0) 120px); }
+#hero .hero-content { z-index: 3; }
+#hero .hero-title { color: rgb(36, 72, 90); text-shadow: none; }
+#hero .hero-location { color: rgb(31, 47, 56); font-weight: 500; }
+#hero .hero-bullets { color: rgb(43, 55, 48); opacity: 1; }
+#hero .btn-gold { background: rgb(36, 72, 90) !important; border-color: rgb(36, 72, 90) !important; color: rgb(251, 246, 228) !important; }
+#hero .btn-gold:hover { background: rgb(47, 96, 121) !important; }
+#hero .hero-content .hero-more { color: rgb(36, 72, 90); border-color: rgb(36, 72, 90); }
+@media (min-width: 821px){
+#hero .hero-content { max-width: 400px; margin-left: max(0px, -624px + 50vw); }
+#hero .hero-title { font-size: clamp(3.4rem, 7.6vw, 6rem); }
+}
+#nav:not(.scrolled) .nav-brand, #nav:not(.scrolled) .nav-links a { color: rgb(36, 53, 61) !important; text-shadow: none !important; opacity: 1 !important; }
+#nav:not(.scrolled) .nav-links a.active { border-bottom: 1px solid; color: rgb(36, 72, 90) !important; }
+#nav:not(.scrolled) .nav-logo { filter: brightness(0.25); }
+@media (max-width: 820px){
+#hero::after { mask-image: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.86) 45%, rgb(0, 0, 0) 60%); background-size: auto, 760px auto; }
+#hero::before { background: linear-gradient(rgba(240, 227, 197, 0.86), rgba(240, 227, 197, 0) 84px); }
+}
+.journey-when { border-left: 3px solid rgb(127, 178, 202); padding: 1px 0px 1px 14px; margin-bottom: 14px; color: var(--blue-deep); }
+.journey-when .journey-dates, .journey-when strong { display: block; max-width: none !important; font: 400 21px/1.35 var(--font-serif) !important; color: var(--blue-deep) !important; }
+.journey-when small { font: 500 13px/1.5 var(--font-sans); color: rgb(49, 55, 42); }
+#rehearsals .journey-card-title { font-size: clamp(1.25rem, 1.85vw, 1.65rem); margin-bottom: 10px; }
+#rehearsals .journey-when :is(.journey-dates, strong) { font: 600 1rem/1.4 var(--font-sans) !important; }
+@media (min-width: 821px){
+#rehearsals .journey-photo, #rehearsals .id-card { min-height: 310px !important; }
+}
+#hero { background: rgb(68, 75, 48); }
+#hero::after { background: none 0px 0px / 1180px auto; mask-image: linear-gradient(90deg,#000 0,#000 calc(var(--cut) + 20px),transparent calc(var(--cut) + 170px)); }
+#hero::before { background: linear-gradient(rgba(38, 44, 26, 0.82), rgba(38, 44, 26, 0) 130px); }
+#hero .hero-title { color: rgb(245, 227, 168); text-shadow: rgba(24, 30, 16, 0.55) 0px 2px 18px; }
+#hero .hero-location { color: rgb(251, 246, 228); }
+#hero .hero-bullets { color: rgb(243, 237, 214); }
+#hero .btn-gold { background: var(--blue) !important; border-color: var(--blue) !important; color: rgb(20, 36, 46) !important; }
+#hero .btn-gold:hover { background: rgb(198, 226, 238) !important; }
+#hero .hero-content .hero-more { color: rgb(227, 241, 247); border-color: var(--blue); }
+#nav:not(.scrolled) .nav-brand, #nav:not(.scrolled) .nav-links a { color: rgb(251, 246, 228) !important; text-shadow: rgba(20, 24, 14, 0.6) 0px 1px 8px !important; }
+#nav:not(.scrolled) .nav-links a.active { color: rgb(245, 227, 168) !important; }
+#nav:not(.scrolled) .nav-logo { filter: none; }
+@media (max-width: 820px){
+#hero::after { background-size: 780px auto; mask-image: linear-gradient(transparent 32%, rgb(0, 0, 0) 50%); }
+#hero::before { background: linear-gradient(rgba(38, 44, 26, 0.8), rgba(38, 44, 26, 0) 90px); }
+}
+@media (max-width: 820px){
+#experience, #rehearsals, #tickets, #mansion, #testimonials, #dress, #music, #faq { padding-top: 46px !important; padding-bottom: 46px !important; }
+#hero::before { background: linear-gradient(rgba(38, 44, 26, 0.8), rgba(38, 44, 26, 0) 90px), linear-gradient(rgba(68, 75, 48, 0) 40%, rgba(62, 69, 43, 0.8) 58%, rgba(56, 63, 38, 0.88) 100%); }
+#nav, #nav.scrolled { padding: 14px 20px !important; }
+#experience { background: linear-gradient(rgba(250, 244, 222, 0.93), rgba(250, 244, 222, 0.93)), none 50% 0px / 900px auto; }
+#experience .section-text p, #mansion p, #dress p, #music p, .cast-lead, #rehearsals .journey-card-text { font-size: 16px !important; line-height: 1.62 !important; }
+#rehearsals { background: linear-gradient(rgba(249, 243, 222, 0.86), rgba(249, 243, 222, 0.86)), none 50% 0px / 900px auto; }
+#music { background: linear-gradient(rgba(249, 243, 222, 0.88), rgba(249, 243, 222, 0.88)), none 50% 0px / 900px auto; }
+#tickets { background: linear-gradient(rgba(95, 101, 63, 0.72), rgba(95, 101, 63, 0.72)), none 50% 0px / 900px auto; }
+#rehearsals .journey-header { margin-bottom: 22px !important; }
+#rehearsals .id-cards { gap: 18px !important; }
+#rehearsals .id-photo::after, #rehearsals .id-photo::before, #rehearsals .journey-image::after, #rehearsals .journey-image::before { display: none !important; }
+#rehearsals .id-body { padding: 20px 22px 22px !important; }
+#rehearsals .journey-location { margin-top: 10px !important; }
+#rehearsals .journey-location strong { font-weight: 500; font-size: 15px; }
+.pro-tip { margin-top: 18px !important; padding: 16px 20px !important; }
+.tix-footer { font-size: 12.5px !important; }
+#tickets .tix-layout { gap: 26px; }
+.tm-card { padding: 22px 24px 26px !important; min-height: 0px !important; }
+.tm-mark { margin-bottom: 0px !important; }
+.tm-quote { font-size: 16px !important; line-height: 1.6 !important; }
+.tm-head { margin-bottom: 20px !important; }
+.dress-directions li { padding-block: 3px !important; }
+#dress .outfit-grid { gap: 10px; }
+#dress .outfit-card::after, #dress .outfit-card::before { display: none !important; }
+#faq .faq-hdr { margin-bottom: 16px !important; }
+#faq summary { padding-block: 16px !important; }
+}
+@media (max-width: 380px){
+#nav .nav-links { gap: 11px !important; }
+#nav .nav-links a { font-size: 10.5px !important; letter-spacing: 0.05em !important; }
+#hero .hero-location { font-size: 11px; letter-spacing: 0.04em !important; }
+footer .footer-nav { gap: 12px !important; }
+}
+@media (min-width: 600px) and (max-width: 820px){
+#rehearsals .id-cards { grid-template-columns: 1fr 1fr; display: grid !important; }
+#rehearsals .id-card { flex-direction: column; display: flex !important; }
+#dress .outfit-grid { grid-template-columns: repeat(4, 1fr) !important; }
+}
+@media (max-width: 820px){
+#tickets { padding-bottom: 34px !important; }
+#rehearsals .id-card { outline: 0px; border: 0px !important; background: rgb(251, 246, 228) !important; }
+#rehearsals .id-body { flex: 1 1 0%; border: 0px !important; }
+.final-bg { background-size: auto 540px; background-position: 62% -84px; }
+.final-bg::after { background: linear-gradient(rgba(56, 61, 37, 0) 0px, rgba(56, 61, 37, 0.1) 210px, rgba(56, 61, 37, 0.82) 330px, rgb(56, 61, 37) 440px) !important; }
+#final-cta { padding: 292px 24px 48px; }
+#hero .hero-content { padding-inline: 0px; }
+#hero { padding-inline: 24px !important; }
+}
+@media (max-width: 380px){
+#nav, #nav.scrolled { padding-inline: 16px !important; }
+#nav .nav-links { gap: 9px !important; }
+#nav .nav-links a { font-size: 10px !important; letter-spacing: 0.03em !important; }
+footer .footer-nav a { font-size: 10px !important; letter-spacing: 0.06em !important; }
+footer .footer-nav { gap: 8px !important; }
+}
+@media (max-width: 400px){
+html body footer .footer-nav { display: flex !important; justify-content: center !important; gap: 18px !important; padding-inline: 0px !important; }
+html body footer .footer-nav a { font-size: 10.5px !important; letter-spacing: 0.08em !important; padding-inline: 0px !important; margin: 0px !important; min-width: 0px !important; }
+}
+@media (max-width: 820px){
+#hero { align-items: flex-end; min-height: calc(-70px + 100svh) !important; }
+.hero-title { font-size: clamp(3.2rem, 17vw, 4.6rem); }
+#nav .nav-links { gap: 16px !important; }
+#nav .nav-links a { font-size: 11.5px !important; letter-spacing: 0.08em !important; }
+#sticky .sticky-info { min-width: max-content; }
+#sticky .sticky-btn { letter-spacing: 0.08em !important; }
+#nav .nav-brand-text { display: none; }
+#nav, #nav.scrolled { padding: 14px 22px !important; }
+footer .footer-nav { grid-template-columns: repeat(4, auto) !important; gap: 20px !important; }
+}
+:root { --shared-radius: 3px; }
+.btn, .tix-btn, .sticky-btn, .social-btn, .nav-cta { border-radius: var(--shared-radius) !important; }
+#sticky .sticky-btn { font-size: 12px !important; }
+#nav { min-height: 72px; backdrop-filter: none; position: fixed !important; top: 0px !important; left: 0px !important; right: 0px !important; z-index: 100 !important; padding: 18px 44px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; background: none !important; border-bottom: 1px solid transparent !important; transition: background 0.4s, padding 0.3s, border-color 0.4s !important; }
+#nav.scrolled { backdrop-filter: blur(18px); padding: 12px 44px !important; background: rgba(15, 13, 11, 0.97) !important; border-bottom-color: var(--hair,rgba(212,184,106,.28)) !important; }
+#nav .nav-brand { display: flex !important; align-items: center !important; gap: 11px !important; font: 400 16px / 1.2 "Libre Baskerville", Georgia, serif !important; color: var(--candlelight,#D4B86A) !important; letter-spacing: 0.02em !important; text-decoration: none !important; text-shadow: rgba(0, 0, 0, 0.7) 0px 1px 10px !important; }
+#nav .nav-logo { flex-shrink: 0; height: 30px !important; width: auto !important; object-fit: contain !important; }
+#nav .nav-links { display: flex !important; gap: 26px !important; align-items: center !important; }
+#nav .nav-links a { font: 500 13px / 1 Poppins, sans-serif !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.65 !important; text-decoration: none !important; text-shadow: rgba(0, 0, 0, 0.7) 0px 1px 10px !important; transition: opacity 0.2s, color 0.2s !important; }
+#nav .nav-links a:hover, #nav .nav-links a.active { opacity: 1 !important; color: var(--candlelight,#D4B86A) !important; }
+footer { padding: 54px 44px 46px !important; background: var(--navy-deep,#070605) !important; border-top: 1px solid var(--hair,rgba(212,184,106,.28)) !important; text-align: center !important; }
+footer .footer-nav { display: grid !important; grid-template-columns: repeat(4, 92px) !important; justify-content: center !important; gap: 0px !important; margin-bottom: 18px !important; }
+footer .footer-nav a { font: 500 11px/1 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.6 !important; text-align: center !important; }
+footer .footer-nav a:hover { opacity: 1 !important; color: var(--candlelight,#D4B86A) !important; }
+footer .footer-divider { width: 46px !important; height: 1px !important; background: var(--hair,rgba(212,184,106,.28)) !important; margin: 0px auto 22px !important; }
+footer .footer-social { display: flex !important; gap: 16px !important; justify-content: center !important; flex-wrap: wrap !important; margin-bottom: 22px !important; }
+footer .footer-social a { display: inline-flex !important; align-items: center !important; gap: 7px !important; font: 500 11px/1 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: var(--candlelight,#D4B86A) !important; opacity: 0.8 !important; }
+footer .footer-social a:hover { opacity: 1 !important; color: var(--pale-gold,#E8D49A) !important; }
+footer .footer-email { margin-bottom: 14px !important; }
+footer .footer-email a { font: 400 13px/1 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.04em !important; color: var(--candlelight,#D4B86A) !important; opacity: 0.7 !important; }
+footer .footer-copy { font: 400 11px/1.6 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.06em !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.4 !important; }
+.faq-list { display: block !important; max-width: 680px !important; margin-left: auto !important; margin-right: auto !important; }
+.faq-list details, .faq-list .faq-item { border: 0px !important; background: none !important; margin: 0px !important; }
+.faq-list details:first-child { border: 0px !important; }
+.faq-list summary, .faq-list .faq-q { list-style: none !important; padding: 20px 0px !important; font: 500 14px/1.4 var(--font-sans,'Poppins',sans-serif) !important; color: var(--parchment,#F0E8D5) !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after, .faq-list .faq-q::after { content: "+" !important; color: var(--beeswax,#B8902A) !important; font: 300 20px/1 var(--font-sans,'Poppins',sans-serif) !important; transition: transform 0.3s !important; }
+.faq-list details[open] > summary::after, .faq-list .faq-item[open] > .faq-q::after { content: "+" !important; transform: rotate(45deg) !important; }
+.faq-list details[open] > summary { color: var(--candlelight,#D4B86A) !important; }
+.faq-list .faq-a, .faq-list .faq-ans { font: 400 15px/1.85 var(--font-sans,'Poppins',sans-serif) !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.84 !important; }
+#sticky { position: fixed !important; bottom: 0px !important; left: 0px !important; right: 0px !important; z-index: 200 !important; background: rgba(10, 15, 28, 0.97) !important; border-top: 1px solid var(--hair,rgba(212,184,106,.28)) !important; backdrop-filter: blur(18px) !important; display: grid !important; grid-template-columns: minmax(0px, 1fr) auto !important; align-items: center !important; justify-content: space-between !important; padding: 12px 44px !important; gap: 20px !important; transition: transform .45s var(--ease,ease) !important; }
+#sticky .sticky-info { display: flex !important; flex-direction: column !important; gap: 4px !important; min-width: 0px !important; margin-left: clamp(86px, 9vw, 118px) !important; }
+#sticky .sticky-name { font-family: var(--font-serif,'Libre Baskerville',Georgia,serif) !important; font-size: 16px !important; color: var(--candlelight,#D4B86A) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+#sticky .sticky-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 132px !important; min-height: 44px !important; padding: 11px 22px !important; text-align: center !important; }
+@media (max-width: 820px){
+#nav { min-height: 58px; padding: 14px 24px !important; }
+#nav.scrolled { padding: 10px 24px !important; }
+#nav .nav-brand-text { display: none !important; }
+#nav .nav-links { gap: clamp(10px, 3vw, 18px) !important; }
+#nav .nav-links a { font-size: 11px !important; }
+footer { padding: 46px 24px 40px !important; }
+#sticky .sticky-btn { font-size: 11px !important; }
+#sticky { padding: 10px 20px !important; gap: 12px !important; }
+#sticky .sticky-info { margin-left: 76px !important; }
+#sticky .sticky-name { font-size: 12px !important; white-space: nowrap !important; }
+#sticky .sticky-btn { min-width: 92px !important; min-height: 40px !important; padding: 10px 12px !important; }
+}
+#hero { height: auto; min-height: clamp(640px, 82svh, 860px); max-height: none; align-items: center; isolation: isolate; background: rgb(36, 39, 29); padding: 120px 44px 82px !important; }
+#hero::before, #hero::after { display: none; }
+#hero .hero-content { width: 100%; max-width: 1120px; margin: 0px auto; transform: none; padding: 0px; }
+#hero .hero-title { font: 400 clamp(3.75rem,7.1vw,6.25rem)/1 'Federo',var(--font-serif); margin: 0px 0px 13px; letter-spacing: -0.025em; color: rgb(255, 243, 216); text-shadow: rgba(18, 20, 14, 0.45) 0px 3px 25px; opacity: 1; animation: auto ease 0s 1 normal none running none; }
+#hero .hero-location { font: 500 .875rem/1.7 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--pale-gold); }
+#experience .section-text h2 { text-wrap: balance; }
+.album-controls:not([hidden]) { display: flex; gap: 9px; }
+:focus-visible { outline: 2px solid currentcolor; outline-offset: 4px; }
+@media (max-width: 820px){
+#hero { align-items: flex-end; height: auto !important; min-height: 0px !important; padding: clamp(250px, 56vw, 420px) 24px 44px !important; }
+#hero .hero-title { font-size: clamp(2.65rem, 10vw, 4.65rem); margin-bottom: 9px; }
+#hero .hero-location { font-size: 0.875rem; letter-spacing: 0.13em; }
+}
+#experience, #tickets, #cast, #past-photos { scroll-margin-top: 70px; }
+#hero .hero-title { margin: 0px 0px 18px; color: rgb(232, 211, 161); font: 400 clamp(1.2rem, 2.55vw, 2rem)/1.25 var(--font-serif); letter-spacing: 0.09em; }
+@media (max-width: 820px){
+#hero .hero-title { margin-bottom: 12px; }
+}
+#nav:not(.scrolled) { box-shadow: none; background: linear-gradient(rgba(19, 27, 16, 0.94), rgba(19, 27, 16, 0.68) 48%, transparent) !important; border-bottom: 0px !important; }
+#hero .hero-title { font-family: "Libre Baskerville", Georgia, serif; }
+@media (min-width: 821px){
+#hero { min-height: min(84svh, 940px); padding: clamp(100px, 13svh, 150px) 44px clamp(48px, 8svh, 88px) !important; }
+}
+@media (max-width: 820px){
+#hero { padding: max(185px, 49vw) 24px 32px !important; }
+#hero .hero-location { white-space: normal; line-height: 1.55; }
+}
+#tickets { background: linear-gradient(rgba(32, 35, 24, 0.76), rgba(32, 35, 24, 0.8)), none center center / cover no-repeat; }
+.hl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.hl-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+.hl-arrow { width: 44px; height: 44px; border: 1px solid var(--hair-hi); background: none; color: var(--candlelight); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.hl-arrow:hover { background: rgba(184, 144, 42, 0.12); border-color: var(--beeswax); }
+.hl-arrow:disabled { opacity: 0.3; cursor: default; }
+.hl-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 6px; scrollbar-width: none; }
+.hl-track::-webkit-scrollbar { display: none; }
+.hl-tile { position: relative; flex: 0 0 300px; aspect-ratio: 4 / 5; scroll-snap-align: start; background: var(--navy-mid); border: 1px solid var(--hair); display: flex; align-items: flex-end; padding: 16px; overflow: hidden; }
+.hl-tile::after { content: attr(data-note); font: 500 9px/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--parchment); opacity: 0.42; }
+.hl-tile img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; z-index: 0; background: var(--ebony); }
+#tickets .eyebrow, #tickets .inc-header { color: rgb(183, 222, 239); opacity: 1; }
+#tickets .stitle { color: rgb(248, 245, 232); }
+#tickets .tix-rows { max-width: none; gap: 10px; }
+#tickets .tix-row, #tickets .inc-panel { border: 1px solid rgb(82, 111, 104); background: rgb(32, 47, 38) !important; }
+#tickets .tix-row { margin-bottom: 0px; }
+#tickets .tix-accent { background: rgb(164, 205, 221); }
+#tickets .tix-role, #tickets .tix-desc, #tickets .inc-li { color: rgb(255, 248, 230); opacity: 1; }
+#tickets .tix-price { color: rgb(183, 222, 239); }
+#tickets .tix-note { color: rgb(235, 240, 232); font-size: 0.8125rem; }
+#tickets .tix-rows { gap: 0px; }
+#tickets .tix-row { margin-bottom: -1px; }
+#tickets .tix-row, #tickets .inc-panel { border: 1px solid rgb(132, 151, 122); background: rgb(228, 234, 215) !important; }
+#tickets .tix-role, #tickets .tix-desc, #tickets .inc-li { color: rgb(38, 60, 45); opacity: 1; }
+#tickets .tix-price, #tickets .inc-header, #tickets .inc-ico { color: rgb(35, 86, 109); }
+#tickets .tix-note { color: rgb(53, 82, 69); }
+#tickets .tix-accent { background: rgb(72, 124, 147); }
+#ticket-includes { padding: clamp(24px, 3.5vw, 42px) 0px; background: rgb(36, 73, 87); color: rgb(255, 245, 228); border-block: 1px solid rgb(92, 135, 151); }
+#ticket-includes h2 { color: rgb(255, 245, 228); font: 400 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--font-serif); margin: 0px 0px 16px; }
+.inclusion-strip { padding: 0px; margin: 0px; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 14px; }
+.inclusion-strip li { display: flex; flex-direction: column; gap: 5px; font: 600 .9rem/1.35 var(--font-sans); }
+.inclusion-strip small { color: rgb(222, 237, 240); font-weight: 400; }
+#tickets .tix-layout { grid-template-columns: minmax(0px, 1fr); }
+@media (max-width: 820px){
+.inclusion-strip { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+}
+@media (max-width: 440px){
+.inclusion-strip { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+body { --eyebrow-ink: #245d7c; }
+body :is(.eyebrow, .hero-eyebrow, .cta-strip-eyebrow, .pro-tip-label) { color: var(--eyebrow-ink) !important; }
+:is(#hero, #testimonials, #tickets, #cast, #faq, #final-cta) { --eyebrow-ink: #c4e6f8; }
+#dress, #music, #faq { padding-block: clamp(24px, 3.1vw, 42px) !important; }
+#dress .dress-grid { gap: clamp(18px, 3.5vw, 48px); }
+#dress .outfit-grid { width: min(100%, 330px); justify-self: center; }
+#dress .dress-directions { margin-block: 14px; }
+#dress .pinterest-link { margin-top: 4px; }
+#faq .faq-hdr { margin-bottom: 12px !important; }
+#faq .faq-hdr .stitle { margin-bottom: 0px; }
+#faq summary { padding-block: 12px !important; }
+@media (min-width: 600px) and (max-width: 820px){
+#dress .outfit-grid { width: 100%; }
+}
+#ticket-includes { background: rgb(40, 98, 135); color: rgb(255, 248, 233); border-color: rgb(60, 118, 152); text-align: center; }
+#ticket-includes h2 { color: inherit; margin-bottom: 22px; }
+#ticket-includes .inclusion-strip { grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: clamp(10px, 1.8vw, 24px); }
+#ticket-includes .inclusion-strip li { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 9px; }
+#ticket-includes .inclusion-icon { display: block; width: 42px; height: 42px; object-fit: contain; }
+.inclusion-text > span { display: block; }
+#ticket-includes .inclusion-text small { display: block; margin-top: 4px; color: rgb(226, 242, 250); }
+@media (max-width: 720px){
+#ticket-includes .inclusion-strip { grid-template-columns: minmax(0px, 22rem); justify-content: center; gap: 0px; }
+#ticket-includes .inclusion-strip li { grid-template-columns: minmax(0px, 1fr) 52px; grid-template-rows: auto; align-items: center; min-height: 90px; gap: 18px; padding: 12px 16px; }
+#ticket-includes .inclusion-strip li + li { border-top: 1px solid rgba(255, 255, 255, 0.25); }
+#ticket-includes .inclusion-icon { grid-area: 1 / 2; width: 52px; height: 52px; }
+#ticket-includes .inclusion-text { grid-area: 1 / 1; }
+}
+#ticket-includes { padding-block: clamp(42px, 6.5vw, 82px); }
+#ticket-includes h2 { margin-bottom: clamp(24px, 3.5vw, 40px); }
+#ticket-includes .inclusion-strip { column-gap: clamp(16px, 3vw, 42px); }
+#ticket-includes .inclusion-strip li { row-gap: 14px; }
+#ticket-includes .inclusion-icon { width: clamp(42px, 4.6vw, 64px); height: clamp(42px, 4.6vw, 64px); }
+#rehearsals .id-body { background: rgb(237, 245, 223) !important; }
+#rehearsals .id-card { background: rgb(237, 245, 223) !important; }
+#rehearsals .pro-tip { background: rgb(244, 248, 235); }
+#tickets .tix-row { border-color: rgb(178, 201, 162); background: rgb(246, 250, 236) !important; }
+#tickets .tix-role { color: rgb(33, 62, 49); }
+#tickets .tix-accent { background: rgb(102, 161, 135); }
+@media (max-width: 720px){
+#ticket-includes .inclusion-strip li { min-height: 102px; }
+}
+@keyframes fadeUp { 
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: none; }
+}
+.hl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.hl-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+.hl-arrow { width: 44px; height: 44px; border: 1px solid var(--hair-hi); background: none; color: var(--candlelight); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.hl-arrow:hover { background: rgba(184, 144, 42, 0.12); border-color: var(--beeswax); }
+.hl-arrow:disabled { opacity: 0.3; cursor: default; }
+.hl-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 6px; scrollbar-width: none; }
+.hl-track::-webkit-scrollbar { display: none; }
+.hl-tile { position: relative; flex: 0 0 300px; aspect-ratio: 4 / 5; scroll-snap-align: start; background: var(--navy-mid); border: 1px solid var(--hair); display: flex; align-items: flex-end; padding: 16px; overflow: hidden; }
+.hl-tile::after { content: attr(data-note); font: 500 9px/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--parchment); opacity: 0.42; }
+.hl-social { margin-top: 40px; text-align: center; }
+.hl-social p { font: 400 14px/1.7 var(--font-sans); color: var(--parchment); opacity: 0.8; margin-bottom: 20px; }
+.social-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.social-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 3px; border: 1px solid var(--beeswax); color: var(--candlelight); font: 600 12px/1 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.25s, color 0.25s, transform 0.2s; }
+.social-btn:hover { background: rgba(184, 144, 42, 0.12); color: var(--pale-gold); transform: translateY(-2px); }
+.social-btn svg { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce){
+.hl-track { scroll-behavior: auto; }
+}
+@media (max-width: 860px){
+.hl-head { flex-direction: column; align-items: flex-start; }
+.hl-tile { flex-basis: 240px; }
+}
+.hl-tile img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; z-index: 0; background: var(--ebony); }
+.hl-tile.video { flex-basis: 211px; aspect-ratio: 9 / 16; padding: 0px; }
+.hl-tile.video iframe { display: block; width: 100%; height: 100%; border: 0px; background: var(--ebony); }
+.hl-tile.video { cursor: pointer; }
+:root { --shared-radius: 3px; }
+.btn, .tix-btn, .sticky-btn, .social-btn, .nav-cta { border-radius: var(--shared-radius) !important; }
+#sticky .sticky-btn { font-size: 12px !important; }
+#nav { min-height: 72px; backdrop-filter: none; position: fixed !important; top: 0px !important; left: 0px !important; right: 0px !important; z-index: 100 !important; padding: 18px 44px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; background: none !important; border-bottom: 1px solid transparent !important; transition: background 0.4s, padding 0.3s, border-color 0.4s !important; }
+#nav.scrolled { backdrop-filter: blur(18px); padding: 12px 44px !important; background: rgba(15, 13, 11, 0.97) !important; border-bottom-color: var(--hair,rgba(212,184,106,.28)) !important; }
+#nav .nav-brand { display: flex !important; align-items: center !important; gap: 11px !important; font: 400 16px / 1.2 "Libre Baskerville", Georgia, serif !important; color: var(--candlelight,#D4B86A) !important; letter-spacing: 0.02em !important; text-decoration: none !important; text-shadow: rgba(0, 0, 0, 0.7) 0px 1px 10px !important; }
+#nav .nav-logo { flex-shrink: 0; height: 30px !important; width: auto !important; object-fit: contain !important; }
+#nav .nav-links { display: flex !important; gap: 26px !important; align-items: center !important; }
+#nav .nav-links a { font: 500 13px / 1 Poppins, sans-serif !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.65 !important; text-decoration: none !important; text-shadow: rgba(0, 0, 0, 0.7) 0px 1px 10px !important; transition: opacity 0.2s, color 0.2s !important; }
+#nav .nav-links a:hover, #nav .nav-links a.active { opacity: 1 !important; color: var(--candlelight,#D4B86A) !important; }
+footer { padding: 54px 44px 46px !important; background: var(--navy-deep,#070605) !important; border-top: 1px solid var(--hair,rgba(212,184,106,.28)) !important; text-align: center !important; }
+footer .footer-nav { display: grid !important; grid-template-columns: repeat(4, 92px) !important; justify-content: center !important; gap: 0px !important; margin-bottom: 18px !important; }
+footer .footer-nav a { font: 500 11px/1 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.6 !important; text-align: center !important; }
+footer .footer-nav a:hover { opacity: 1 !important; color: var(--candlelight,#D4B86A) !important; }
+footer .footer-divider { width: 46px !important; height: 1px !important; background: var(--hair,rgba(212,184,106,.28)) !important; margin: 0px auto 22px !important; }
+footer .footer-social { display: flex !important; gap: 16px !important; justify-content: center !important; flex-wrap: wrap !important; margin-bottom: 22px !important; }
+footer .footer-social a { display: inline-flex !important; align-items: center !important; gap: 7px !important; font: 500 11px/1 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: var(--candlelight,#D4B86A) !important; opacity: 0.8 !important; }
+footer .footer-social a:hover { opacity: 1 !important; color: var(--pale-gold,#E8D49A) !important; }
+footer .footer-email { margin-bottom: 14px !important; }
+footer .footer-email a { font: 400 13px/1 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.04em !important; color: var(--candlelight,#D4B86A) !important; opacity: 0.7 !important; }
+footer .footer-copy { font: 400 11px/1.6 var(--font-sans,'Poppins',sans-serif) !important; letter-spacing: 0.06em !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.4 !important; }
+.faq-list { display: block !important; max-width: 680px !important; margin-left: auto !important; margin-right: auto !important; }
+.faq-list details, .faq-list .faq-item { border: 0px !important; background: none !important; margin: 0px !important; }
+.faq-list details:first-child { border: 0px !important; }
+.faq-list summary, .faq-list .faq-q { list-style: none !important; padding: 20px 0px !important; font: 500 14px/1.4 var(--font-sans,'Poppins',sans-serif) !important; color: var(--parchment,#F0E8D5) !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after, .faq-list .faq-q::after { content: "+" !important; color: var(--beeswax,#B8902A) !important; font: 300 20px/1 var(--font-sans,'Poppins',sans-serif) !important; transition: transform 0.3s !important; }
+.faq-list details[open] > summary::after, .faq-list .faq-item[open] > .faq-q::after { content: "+" !important; transform: rotate(45deg) !important; }
+.faq-list details[open] > summary { color: var(--candlelight,#D4B86A) !important; }
+.faq-list .faq-a, .faq-list .faq-ans { font: 400 15px/1.85 var(--font-sans,'Poppins',sans-serif) !important; color: var(--parchment,#F0E8D5) !important; opacity: 0.84 !important; }
+#sticky { position: fixed !important; bottom: 0px !important; left: 0px !important; right: 0px !important; z-index: 200 !important; background: rgba(10, 15, 28, 0.97) !important; border-top: 1px solid var(--hair,rgba(212,184,106,.28)) !important; backdrop-filter: blur(18px) !important; display: grid !important; grid-template-columns: minmax(0px, 1fr) auto !important; align-items: center !important; justify-content: space-between !important; padding: 12px 44px !important; gap: 20px !important; transition: transform .45s var(--ease,ease) !important; }
+#sticky .sticky-info { display: flex !important; flex-direction: column !important; gap: 4px !important; min-width: 0px !important; margin-left: clamp(86px, 9vw, 118px) !important; }
+#sticky .sticky-name { font-family: var(--font-serif,'Libre Baskerville',Georgia,serif) !important; font-size: 16px !important; color: var(--candlelight,#D4B86A) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+#sticky .sticky-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 132px !important; min-height: 44px !important; padding: 11px 22px !important; text-align: center !important; }
+@media (max-width: 820px){
+#nav { min-height: 58px; padding: 14px 24px !important; }
+#nav.scrolled { padding: 10px 24px !important; }
+#nav .nav-brand-text { display: none !important; }
+#nav .nav-links { gap: clamp(10px, 3vw, 18px) !important; }
+#nav .nav-links a { font-size: 11px !important; }
+footer { padding: 46px 24px 40px !important; }
+#sticky .sticky-btn { font-size: 11px !important; }
+#sticky { padding: 10px 20px !important; gap: 12px !important; }
+#sticky .sticky-info { margin-left: 76px !important; }
+#sticky .sticky-name { font-size: 12px !important; white-space: nowrap !important; }
+#sticky .sticky-btn { min-width: 92px !important; min-height: 40px !important; padding: 10px 12px !important; }
+}
+.video-feature { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); align-items: center; gap: clamp(28px, 4.1vw, 52px); }
+.video-feature__frame { position: relative; width: min(100%, 348.75px, 38.25vh); aspect-ratio: 9 / 16; justify-self: center; margin: 0px; overflow: hidden; background: rgb(24, 32, 35); }
+.video-feature__frame iframe, .video-feature__frame img { display: block; width: 100%; height: 100%; border: 0px; }
+.video-feature__list { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 9px 18px; margin: 22px 0px 0px; padding: 0px; list-style: none; }
+.video-feature__list li { position: relative; padding-left: 19px; font: 600 .875rem/1.55 var(--font-sans, sans-serif); }
+.video-feature__list li::before { content: ""; position: absolute; top: 0.56em; left: 1px; width: 6px; height: 6px; background: var(--beeswax, currentColor); transform: rotate(45deg); }
+@media (max-width: 860px){
+.video-feature, .video-feature__list { grid-template-columns: 1fr; }
+}
+</style>
+<style>
+/* The Ghost Ball: silver, white and black, with dark purple and cream. */
+@font-face{font-family:'Grimoire Noire';src:url('./assets/grimoire-noire.woff2') format('woff2');font-display:swap}
+:root{--pitch:#0B0B10;--navy-deep:#0B0B10;--navy-dark:#0B0B10;--navy-mid:#1B1624;--navy-rich:#1B1624;--navy-light:#472A60;--blue-velvet:#2E1840;--ebony:#1B1624;
+--beeswax:#D8C7E6;--candlelight:#F3E9D2;--pale-gold:#F3E9D2;--parchment:#E9E7EE;--ivory:#FBFAFC;--hair:rgba(216,199,230,.24);--hair-hi:rgba(216,199,230,.5);
+--ink:#15121B;--plum:#4A2B5A;--purple:#2E1840;--cream:#F3E9D2;--font-event:'Grimoire Noire','Libre Baskerville',serif}
+html{scroll-padding-top:60px}
+body{background:#F4F3F7}
+.stitle,.final-t,#ticket-includes h2{font-family:var(--font-event)!important;font-weight:400!important;letter-spacing:0;text-wrap:balance}
+.stitle{font-size:clamp(2.1rem,3.7vw,3rem)!important;line-height:1.12!important}
+.stitle em{font-style:normal!important}
+body :is(.eyebrow,.pro-tip-label){color:var(--plum)!important}
+body :is(#testimonials,#tickets,#highlights) .eyebrow{color:var(--beeswax)!important}
+body .btn-gold,#hero .btn-gold,#tickets .btn-gold,#sticky .sticky-btn{background:var(--cream)!important;color:var(--purple)!important}
+.btn-gold:hover,#sticky .sticky-btn:hover{background:#fff!important;box-shadow:none}
+
+#nav:not(.scrolled){background:linear-gradient(rgba(11,11,16,.7),transparent)!important}
+#nav.scrolled{background:rgba(11,11,16,.96)!important}
+#nav .nav-logo{filter:brightness(0) invert(.95) sepia(.22)}
+#nav .nav-links a{color:var(--cream)!important;opacity:.78!important}
+#nav .nav-links a.active,#nav .nav-links a:hover{opacity:1!important;color:var(--cream)!important;text-decoration:none!important;border:0!important}
+#nav .nav-links a::after{content:none!important}
+
+#hero{height:100vh!important;height:100svh!important;min-height:600px!important;max-height:900px!important;padding:120px 44px 110px!important;align-items:center;background:#0B0B10}
+#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero::after{content:''!important;display:block!important;position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(17,11,24,.88),rgba(17,11,24,.6) 42%,rgba(17,11,24,.06) 78%)!important}
+#hero .hero-content{z-index:2;max-width:680px;margin-left:4%;transform:none}
+#hero .hero-title{font:400 clamp(3.2rem,6.4vw,5.4rem)/1.05 var(--font-event)!important;letter-spacing:0;color:var(--cream);margin:0 0 26px;white-space:nowrap}
+#hero .hero-location{color:var(--cream)}
+#hero .hero-bullets{color:#fff;opacity:.9}
+#hero .hero-more{color:var(--cream);border-color:rgba(243,233,210,.55)}
+.hero-content>.hero-more{display:table}
+.motion{position:absolute;right:24px;bottom:92px;z-index:3;width:44px;height:44px;border:0;background:rgba(11,11,16,.6);color:var(--cream);cursor:pointer;display:grid;place-items:center}
+
+#experience{background:#F4F3F7!important;padding:44px 0!important}
+#experience .stitle,#music .stitle,#dress .stitle,#faq .stitle,#rehearsals .stitle{color:var(--ink)!important}
+#experience .section-text p,#experience .exp-bullets li{color:var(--ink)!important;opacity:1}
+#experience .exp-bullets li{padding:5px 0}
+#experience .exp-bullets li::before,.video-feature__list li::before{color:var(--plum)!important}
+.video-feature__list li::before{background:var(--plum)!important}
+
+#rehearsals{background:#D5D8E0!important;padding:64px 0!important}
+#rehearsals::before{content:none!important}
+#rehearsals .stitle em{color:var(--plum)!important}
+#rehearsals .id-card,#rehearsals .id-body{background:#FBFAFC!important}
+#rehearsals .journey-card-title{color:var(--ink)!important}
+#rehearsals .journey-when{border-color:#A58BB8!important}
+#rehearsals .journey-when *{color:var(--plum)!important;opacity:1}
+#rehearsals .journey-card-text,#rehearsals .journey-card-text strong,#rehearsals .pro-tip p{color:var(--ink)!important;opacity:1}
+#rehearsals .journey-location svg{color:var(--plum)!important;stroke:var(--plum)}
+#rehearsals .pro-tip{background:#EDE8F2!important;border-color:#A58BB8!important}
+
+#testimonials{background:#1B1624!important}
+#testimonials::before{background:rgba(38,20,54,.72)!important}
+#testimonials .tm-card{background:rgba(20,12,29,.78)!important;border-color:var(--hair)!important}
+#testimonials :is(.stitle,.tm-quote,.tm-mark){color:var(--cream)!important}
+#testimonials .tm-context{color:#fff!important}
+
+#ticket-includes{background:var(--purple)!important;border:0!important;padding-block:clamp(36px,4.4vw,56px)!important;color:#fff}
+#ticket-includes h2{font-size:clamp(1.9rem,3vw,2.5rem);color:var(--cream);margin-bottom:28px}
+#ticket-includes .inclusion-strip{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(12px,2vw,26px)}
+#ticket-includes .inclusion-text small{color:#E2D6EC}
+
+#tickets{background:linear-gradient(rgba(13,10,18,.8),rgba(13,10,18,.86)),url('./assets/wings.webp') 50% 35%/cover no-repeat!important;padding:44px 0 36px!important}
+#tickets .wrap{max-width:980px}
+#tickets .stitle{color:var(--cream)!important;margin-bottom:20px!important}
+#tickets .tix-row{background:#F4F3F7!important;border-color:#C9C3D2!important;padding:13px 20px 13px 26px!important;cursor:default}
+#tickets .tix-accent{background:#7D5C94!important}
+#tickets :is(.tix-role,.tix-desc,.tix-note){color:var(--ink)!important;opacity:1}
+#tickets .tix-price{color:var(--plum)!important}
+#tickets .tix-desc{margin-bottom:0!important;max-width:none!important}
+.tix-soon{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
+.tix-soon p{font:400 15px/1.5 var(--font-sans);color:#fff}
+#tickets .tix-footer{color:#fff!important;opacity:.75;text-align:left;line-height:1.5}
+
+#dress{background:#E4DDEC!important}
+#dress .dress-copy :is(p,li){color:var(--ink)!important;opacity:1}
+#dress .pinterest-link{color:var(--plum)!important;border-color:var(--plum)!important}
+#dress .outfit-card{border-color:#A58BB8!important;background:#CFC4DA!important}
+#music{background:#F4F3F7!important}
+#music .music-copy :is(p,li){color:var(--ink)!important;opacity:1}
+#highlights{padding:56px 0!important;background:#17111F;overflow:hidden}
+#highlights .stitle{color:var(--cream)!important}
+#highlights .hl-social{margin-top:28px}
+.social-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#faq{background:#D5D8E0!important}
+#faq summary{color:var(--ink)!important}
+#faq summary::after,#faq details[open]>summary{color:var(--plum)!important}
+#faq .faq-ans,#faq .faq-ans a{color:var(--ink)!important;opacity:1!important}
+#faq .faq-ans a{border-bottom:1px solid var(--plum)}
+
+#final-cta{min-height:68vh;justify-content:center!important;text-align:center!important}
+#final-cta .final-c{margin-inline:auto!important;text-align:center!important}
+#final-cta .final-bg{background:url('./assets/wings.webp') 50% 40%/cover no-repeat!important}
+#final-cta .final-bg::after{background:rgba(23,13,33,.55)!important}
+#final-cta .final-t{font-size:clamp(2.6rem,5vw,4.2rem);color:var(--cream)}
+#final-cta .final-m{color:#fff;opacity:1}
+#sticky{background:rgba(11,11,16,.97)!important}
+#sticky .sticky-info{margin-left:0!important}
+
+/* Cream logo, tabs and buttons over the site defaults */
+html body #nav#nav .nav-logo{filter:brightness(0) invert(.95) sepia(.22)!important}
+html body #nav#nav .nav-links a:is(.active,:hover){color:var(--cream)!important;-webkit-text-fill-color:currentColor}
+html body #sticky#sticky .sticky-btn{background:var(--cream)!important;color:var(--purple)!important;border-color:transparent!important}
+html body #hero#hero .hero-more{color:var(--cream)!important;border-color:rgba(243,233,210,.55)!important}
+/* Preview stand-in for the YouTube player */
+.yt{position:absolute;inset:0;background:#0B0B10}
+.yt video{display:block;width:100%;height:100%;object-fit:cover}
+.yt button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(11,11,16,.18);cursor:pointer;display:grid;place-items:center}
+.yt button[hidden]{display:none}
+.yt svg{width:68px;height:48px}
+@media(max-width:820px){
+#hero{height:100svh!important;max-height:none!important;align-items:flex-end!important;padding:90px 24px 104px!important}
+#hero video{object-position:78% 50%}
+#hero::after{background:linear-gradient(rgba(17,11,24,.3),rgba(17,11,24,.08) 30%,rgba(17,11,24,.92) 76%)!important}
+#hero .hero-content{margin-left:0}
+#hero .hero-title{font-size:clamp(3rem,15vw,5.4rem)!important;margin-bottom:16px}
+#hero .hero-details{margin-bottom:24px}
+#ticket-includes .inclusion-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 16px!important}
+#ticket-includes .inclusion-strip li{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important;min-height:0!important;padding:0!important;border:0!important;gap:10px!important}
+#ticket-includes :is(.inclusion-icon,.inclusion-text){grid-column:1!important;grid-row:auto!important}
+}
+@media(min-width:721px) and (max-width:820px){#ticket-includes .inclusion-strip{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Monochrome palette: black, white and frosty blue-grey. One accent for buttons, icons and small details. */
+:root{--accent:#4A0C1A;--accent-hi:#74182B;--button:#5C1021;--accent-lt:#C6CCD3;--frost:#E2E5E9;--frost-deep:#CBD0D6;
+--plum:var(--accent);--purple:#0B0B10;--ink:#111116;--beeswax:#CFD8E1;--candlelight:#fff;--pale-gold:#fff;--parchment:#E3E9EF;--navy-mid:#16171C;--navy-rich:#16171C;--ebony:#16171C;--hair:rgba(207,216,225,.24);--hair-hi:rgba(207,216,225,.5)}
+body{background:#FBFCFD}
+html body :is(.btn-gold,#hero .btn-gold,#tickets .btn-gold),html body #sticky#sticky .sticky-btn{background:var(--accent)!important;color:#fff!important}
+html body :is(.btn-gold,#hero .btn-gold,#tickets .btn-gold):hover,html body #sticky#sticky .sticky-btn:hover{background:var(--accent-hi)!important;color:#fff!important}
+#hero .hero-title,#hero .hero-location{color:#fff!important}
+html body #hero#hero .hero-more{color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+#hero::after{background:linear-gradient(90deg,rgba(11,11,16,.88),rgba(11,11,16,.6) 42%,rgba(11,11,16,.06) 78%)!important}
+#experience,#music{background:#FBFCFD!important}
+#rehearsals,#faq,#dress{background:var(--frost)!important}
+#rehearsals .stitle em{color:#5E6875!important}
+#rehearsals .journey-when,#rehearsals .pro-tip{border-color:var(--accent)!important}
+#rehearsals .journey-when *{color:var(--ink)!important}
+#rehearsals .pro-tip{background:#FBFCFD!important;border-width:0 0 0 3px!important}
+#testimonials{background:#0B0B10!important}
+#testimonials::before{background:rgba(11,11,16,.62)!important}
+#testimonials .tm-card{background:rgba(11,11,16,.8)!important}
+#testimonials :is(.stitle,.tm-quote),#tickets .stitle,#highlights .stitle,#final-cta .final-t{color:#fff!important}
+#testimonials .tm-mark,body :is(#testimonials,#tickets,#highlights) .eyebrow{color:var(--accent-lt)!important;opacity:1}
+#ticket-includes{background:var(--frost-deep)!important;color:var(--ink)!important}
+#ticket-includes h2{color:var(--ink)!important}
+#ticket-includes .inclusion-text small{color:#3B424C!important}
+#tickets{background:linear-gradient(rgba(11,11,16,.76),rgba(11,11,16,.84)),url('./assets/wings.webp') 50% 35%/cover no-repeat!important}
+#tickets .tix-row{background:#FBFCFD!important;border-color:var(--frost-deep)!important}
+#tickets .tix-accent{background:var(--accent)!important}
+#tickets .tix-price{color:var(--ink)!important}
+#dress .outfit-card{border-color:#A9B4C0!important;background:var(--frost-deep)!important}
+#highlights{background:#0B0B10!important}
+#final-cta .final-bg::after{background:rgba(11,11,16,.55)!important}
+#hero::after{pointer-events:none}
+@media(max-width:820px){#hero::after{background:linear-gradient(rgba(11,11,16,.3),rgba(11,11,16,.08) 30%,rgba(11,11,16,.92) 76%)!important}}
+/* Burgundy buttons, no outline */
+html body :is(.btn-gold,#hero .btn-gold,#tickets .btn-gold),html body #sticky#sticky .sticky-btn{background:var(--button)!important;border:0!important;box-shadow:none!important}
+html body :is(.btn-gold,#hero .btn-gold,#tickets .btn-gold):hover,html body #sticky#sticky .sticky-btn:hover{background:var(--accent-hi)!important}
+#rehearsals .stitle em{color:var(--accent)!important}
+html body #nav#nav.scrolled{background:rgba(11,11,16,.96)!important}
+@media(max-width:720px){#ticket-includes .inclusion-strip li:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Main">
+<a href="https://nocturne-gala.vercel.app/" class="nav-brand"><img class="nav-logo" src="./assets/logo.svg" alt="Nocturne Gala logo"/><span class="nav-brand-text">Nocturne Gala</span></a>
+<div class="nav-links"><a href="https://nocturne-gala.vercel.app/">Home</a><a href="https://nocturne-gala.vercel.app/events/" class="active" aria-current="page">Events</a><a href="https://nocturne-gala.vercel.app/blog/">Blog</a><a href="https://nocturne-gala.vercel.app/contact/">Contact</a></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-labelledby="event-title">
+<video id="heroVideo" src="./assets/hero.mp4" poster="./assets/hero.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+<div class="hero-content">
+<h1 class="hero-title" id="event-title">The Ghost Ball</h1>
+<div class="hero-details">
+<p class="hero-location">October 30th &middot; Vancouver</p>
+<p class="hero-bullets">A Halloween dance ball for elegant ghosts<br>Beginner-friendly, rehearsals included</p>
+</div>
+<div class="hero-ctas"><a href="#tickets" class="btn btn-gold">See tickets</a></div>
+<a href="#ticket-includes" class="hero-more">What&rsquo;s Included <span aria-hidden="true">&rarr;</span></a>
+</div>
+<button class="motion" id="motion" type="button" aria-label="Pause background video"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+</section>
+
+<!-- EXPERIENCE. To add a background image, set it on #experience. -->
+<section id="experience"><div class="wrap video-feature">
+<div class="section-text">
+<span class="eyebrow">The Experience</span>
+<h2 class="stitle">For one night the ghosts come back to dance</h2>
+<p>Picture a ballroom that never quite emptied: pale gowns, silver light, and couples still turning to the music. On Halloween weekend, you’re one of them.</p>
+<ul class="exp-bullets"><li>No dance experience needed</li><li>Learn historic dances before the ball</li><li>Come solo or with a partner</li><li>Ghostly costumes required</li></ul>
+</div>
+<figure class="video-feature__frame"><iframe src="https://www.youtube-nocookie.com/embed/TPL0PMsWqpA" title="Blood Moon Ball evening highlights" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
+</div></section>
+
+<!-- DATES -->
+<section id="rehearsals"><div class="wrap">
+<div class="journey-header"><span class="eyebrow">Dates &amp; Locations</span><h2 class="stitle">Four dance rehearsals<br><em>One haunted night</em></h2></div>
+<div class="id-cards journey-cards">
+<div class="id-card"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/rehearsal.webp" alt="Couples practising a dance at a rehearsal" width="1400" height="934" loading="lazy" decoding="async"></div>
+<div class="id-body"><h3 class="journey-card-title">Rehearsals</h3><div class="journey-when"><div class="journey-dates">October 5, 12, 19, 26</div><small>Tuesdays · 6:00–8:00 p.m.</small></div>
+<p class="journey-card-text">Learn the dances step by step and get to know other guests before the ball. Beginners and solo guests are welcome.</p>
+<p class="journey-card-text journey-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Location: to be announced.</strong></p></div></div>
+<div class="id-card flip"><div class="id-photo journey-photo"><img class="journey-image" src="./assets/ball.webp" alt="A white-haired couple in historical dress walking hand in hand into the ballroom" width="1600" height="1067" loading="lazy" decoding="async"></div>
+<div class="id-body"><h3 class="journey-card-title">The Ghost Ball</h3><div class="journey-when"><strong>October 30</strong><small>Saturday · 7:00–11:00 p.m.</small></div>
+<p class="journey-card-text">Dress as your most elegant ghost and step onto the floor. You’ll know the dances and some of the people beside you.</p>
+<p class="journey-card-text journey-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Location: Vancouver, venue to be announced.</strong></p></div></div>
+</div>
+<div class="pro-tip"><div class="pro-tip-label">Good to Know</div><p>Miss a rehearsal? No problem. We provide video tutorials for every dance so you can catch up at your own pace.</p></div>
+</div></section>
+
+<!-- GUEST TESTIMONIALS -->
+<section id="testimonials" class="review-carousel">
+  <!-- ASSET: /images/5. guests - Ballroom.webp, full-width -->
+  <img class="tm-bg" src="./assets/guests.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async"/>
+  <div class="wrap">
+    <div class="tm-head reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2 class="stitle" style="margin-bottom:0">What guests say</h2>
+      <p class="tm-context">From past Nocturne Gala events</p>
+    </div>
+    <p class="review-instructions" id="review-instructions">Focus the reviews to pause. Use the arrow keys to browse, or swipe on a touchscreen. Tap a card to toggle motion.</p>
+  </div>
+  <div class="tm-layout" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Guest reviews" aria-describedby="review-instructions">
+    <div class="tm-card tm-feature">
+      <span class="tm-mark" aria-hidden="true">&ldquo;</span>
+      <p class="tm-quote">I loved that everyone learned together before the ball. It made the event feel less intimidating and much easier to meet people naturally. I made new friends, and honestly, we learned so much during the rehearsals. It felt almost like a full semester of dance school, very impressive!</p>
+    </div>
+    <div class="tm-card">
+      <span class="tm-mark" aria-hidden="true">&ldquo;</span>
+      <p class="tm-quote">Everyone looked so pretty, and the whole thing just clicked, even the Spanish Waltz lol. The music, the dancing, the outfits, everyone smiling. Honestly, it was the best evening I had all year</p>
+    </div>
+    <div class="tm-card">
+      <span class="tm-mark" aria-hidden="true">&ldquo;</span>
+      <p class="tm-quote">My wife invited me and, honestly, I did not really want to come at first. But after the ball I get it now. It was actually very manly in the best way, and I had a great time dancing, meeting people, and being part of the whole evening. Highly recommend.</p>
+    </div>
+    <div class="tm-card">
+      <span class="tm-mark" aria-hidden="true">&ldquo;</span>
+      <p class="tm-quote">LOVED the music, the performers were great, the food amazing. Looking forward to the next event.</p>
+    </div>
+  <div class="tm-card"><span class="tm-mark" aria-hidden="true">&ldquo;</span><p class="tm-quote">I really enjoyed this event!! The dance lesson prior to the event was an amazing part that made the night even better.</p></div><div class="tm-card"><span class="tm-mark" aria-hidden="true">&ldquo;</span><p class="tm-quote">This is one of the most fun and unique events I have ever attended. I believe more people should attend events like this. You learn new dances and skills, and it’s a great place to meet new people!</p></div></div>
+
+</section>
+
+<!-- TICKET INCLUDES -->
+<section id="ticket-includes" aria-labelledby="inclusions-title"><div class="wrap">
+<h2 id="inclusions-title">Your ticket includes</h2>
+<ul class="inclusion-strip">
+<li><img class="inclusion-icon" src="./assets/icon-chandelier.svg" alt="" width="64" height="64"><div class="inclusion-text"><span>Exquisite location</span><small>Decorated for the event</small></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-watch.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>4&#8209;hour ball</span><small>Dancing, performances and ballroom games</small></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-dancers.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Four guided rehearsals</span><small>Before the ball, plus video tutorials</small></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-treats.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Light snacks &amp; soft drinks</span></div></li>
+<li><img class="inclusion-icon" src="./assets/icon-camera.webp" alt="" width="64" height="64"><div class="inclusion-text"><span>Photo &amp; video coverage</span></div></li>
+</ul></div></section>
+
+<!-- TICKETS -->
+<section id="tickets"><div class="wrap">
+<span class="eyebrow">Tickets</span><h2 class="stitle">One ball. Four rehearsals. One ticket.</h2>
+<div class="tix-layout"><div><div class="tix-rows">
+<article class="tix-row"><div class="tix-accent"></div><div class="tix-inner"><div class="tix-left"><div class="tix-role">Couples Ticket</div><div class="tix-desc">Access for two guests attending as a dance pair. Roles open to all genders.</div></div><div class="tix-right"><div class="tix-price">$240</div><div class="tix-note">for two guests<br>(save $20)</div></div></div></article>
+<article class="tix-row"><div class="tix-accent"></div><div class="tix-inner"><div class="tix-left"><div class="tix-role">Follower</div><div class="tix-desc">The dancer who responds to cues from the Leader. Open to all genders; no partner required.</div></div><div class="tix-right"><div class="tix-price">$130</div><div class="tix-note">per person</div></div></div></article>
+<article class="tix-row"><div class="tix-accent"></div><div class="tix-inner"><div class="tix-left"><div class="tix-role">Leader</div><div class="tix-desc">The dancer who guides the couple’s movement. Open to all genders; no partner required.</div></div><div class="tix-right"><div class="tix-price">$130</div><div class="tix-note">per person</div></div></div></article>
+</div>
+<div class="tix-soon"><a class="btn btn-gold" href="https://tally.so/r/44p0VO" target="_blank" rel="noopener">Join the waitlist</a><p>Registration opens June 1, 2027. Join the waitlist and we’ll let you know.</p></div>
+<p class="tix-footer">All sales final &middot; Transfers allowed before rehearsals begin</p>
+</div></div></div></section>
+
+<!-- WHAT TO WEAR -->
+<section id="dress" aria-labelledby="dress-title"><div class="wrap dress-grid">
+<div class="dress-copy"><span class="eyebrow">Dress Code</span><h2 class="stitle" id="dress-title">What to Wear</h2>
+<p>Come as an elegant ghost from any century, in white, silver, grey or black.</p>
+<ul class="dress-directions"><li>Pale gowns, veils, lace and long gloves</li><li>Tailcoats, frock coats, ruffles and cravats</li><li>Powdered hair, pearls and silver jewellery</li><li>Shoes you can comfortably dance in</li></ul>
+<a class="pinterest-link" href="https://ca.pinterest.com/afromnocturnegala/ghost-ball/" target="_blank" rel="noopener">Open Pinterest inspiration <span aria-hidden="true">&#8599;</span></a></div>
+<div class="outfit-grid" aria-label="Outfit inspiration"><div class="outfit-card"><img src="./assets/look-bride.webp" alt="A ghostly bride in a lace bodice, tulle skirt and long veil" loading="lazy" width="266" height="400" decoding="async"/></div><div class="outfit-card"><img src="./assets/look-gentleman.webp" alt="A gentleman in a dark waistcoat and full-sleeved white shirt, like an old portrait" loading="lazy" width="600" height="900" decoding="async"/></div><div class="outfit-card"><img src="./assets/look-skeleton.webp" alt="A crowned figure in a black tailcoat embroidered with silver ribs, with skull makeup and a lace fan" style="object-position:50% 25%" loading="lazy" width="600" height="1066" decoding="async"/></div><div class="outfit-card"><img src="./assets/look-candles.webp" alt="A woman in a tiered white gown holding a candelabra" style="object-position:70% 50%" loading="lazy" width="600" height="900" decoding="async"/></div></div>
+</div></section>
+
+<!-- DANCES -->
+<section id="music" aria-labelledby="music-title"><div class="wrap video-feature">
+<div class="music-copy"><span class="eyebrow">Dances</span><h2 class="stitle" id="music-title">Real historic dances</h2>
+<p>Waltzes, group dances and partner changes. You’ll learn them all at rehearsals before the ball.</p>
+<p><strong>Exact dances to be confirmed.</strong></p></div>
+<figure class="video-feature__frame"><iframe src="https://www.youtube-nocookie.com/embed/0TJy_tQ5Y18" title="Historic dance rehearsal" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>
+</div></section>
+
+<!-- PAST EVENTS: same code as the home page -->
+<section id="highlights">
+  <div class="wrap">
+    <div class="hl-head">
+      <div>
+        <h2 class="stitle" style="margin-bottom:0">From Past Balls</h2>
+      </div>
+      <div class="hl-arrows">
+        <button class="hl-arrow" id="hlPrev" aria-label="Previous highlights">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="hl-arrow" id="hlNext" aria-label="Next highlights">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Gallery: the highlights video and photos from past balls. -->
+    <div class="hl-track" id="hlTrack">
+      <div class="hl-tile video" data-note="">
+        <iframe src="https://www.youtube-nocookie.com/embed/6q_PYpDD_KI" title="Celestial Winter Masquerade evening highlights" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="hl-tile"><img src="./assets/past-32.webp" alt="A dance in blue satin at Celestial Winter Masquerade" loading="lazy" width="933" height="1400" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-33.webp" alt="Spring Ball highlight" loading="lazy" width="1080" height="1350" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-34.webp" alt="Spring Ball highlight" loading="lazy" width="1080" height="1350" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-35.webp" alt="A performer with illuminated wings at Celestial Winter Masquerade" loading="lazy" width="933" height="1400" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-36.webp" alt="A pair dancing under raised hands at Blood Moon Ball" loading="lazy" width="934" height="1400" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-37.webp" alt="A smiling dance pair at Blood Moon Ball" loading="lazy" width="1400" height="935" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-38.webp" alt="A couple waltzing at Celestial Winter Masquerade" loading="lazy" width="933" height="1400" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-39.webp" alt="Spring Ball highlight" loading="lazy" width="1080" height="1350" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-40.webp" alt="Guests in gothic evening wear at Blood Moon Ball" loading="lazy" width="934" height="1400" decoding="async"/></div>
+      <div class="hl-tile"><img src="./assets/past-41.webp" alt="Spring Ball highlight" loading="lazy" width="1080" height="1350" decoding="async"/></div>
+    </div>
+    <div class="hl-social">
+      <p>See more on our socials</p>
+      <div class="social-btns">
+        <a class="social-btn" href="https://www.instagram.com/nocturnegala/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a class="social-btn" href="https://www.facebook.com/nocturnegala" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Facebook
+        </a>
+        <a class="social-btn" href="https://www.tiktok.com/@nocturnegala" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2 1.6 3.7 3.5 4.1v2.6c-1.3 0-2.5-.4-3.5-1v6.1a5.6 5.6 0 11-5.6-5.6c.3 0 .6 0 .9.1v2.7a3 3 0 102.1 2.8V3h2.6z"/></svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap"><div class="faq-hdr"><span class="eyebrow">FAQ</span><h2 class="stitle" style="text-align:center">Frequently Asked Questions</h2></div><div class="faq-list">
+<details><summary>Do I need dance experience?</summary><div class="faq-ans">No. The rehearsals are beginner-friendly and teach every dance step by step.</div></details>
+<details><summary>Do I need to bring a partner?</summary><div class="faq-ans">No. Come alone with a Leader or Follower ticket, or together with a Couples ticket. Leader and Follower are dance roles, open to all genders. <a href="#tickets">See tickets</a></div></details>
+<details><summary>Is this a Halloween party?</summary><div class="faq-ans">It’s a Halloween event, but not a standard party. It’s a historic dance ball with guided rehearsals, a program of dances and a dress code.</div></details>
+<details><summary>Where and when are the rehearsals and the ball?</summary><div class="faq-ans"><strong>Rehearsals:</strong> Tuesdays, October 5, 12, 19 and 26, 6:00 to 8:00 PM.<br><strong>The ball:</strong> Saturday, October 30, 7:00 to 11:00 PM, in Vancouver.<br>Locations will be announced here.</div></details>
+<details><summary>What if I miss a rehearsal?</summary><div class="faq-ans">You’ll get a video tutorial for every dance, so you can catch up at home.</div></details>
+<details><summary>What should I wear?</summary><div class="faq-ans">A ghostly costume in white, silver or black. <a href="#dress">See the dress code</a></div></details>
+<details><summary>Is there an age restriction?</summary><div class="faq-ans">This event is for guests aged 14 and older. Guests under 18 must be accompanied by an adult.</div></details>
+<details><summary>What is the refund policy?</summary><div class="faq-ans">All sales are final, but ticket transfers are allowed before the start of rehearsals.</div></details>
+</div></div></section>
+
+<!-- FINAL CTA -->
+<section id="final-cta"><div class="final-bg"></div><div class="final-c">
+<h2 class="final-t">Will you haunt the dance floor?</h2>
+<p class="final-m">Vancouver &middot; October 30, 2027</p>
+<a href="#tickets" class="btn btn-gold">See tickets</a></div></section>
+<footer>
+<nav class="footer-nav" aria-label="Footer navigation"><a href="https://nocturne-gala.vercel.app/">Home</a><a href="https://nocturne-gala.vercel.app/events/">Events</a><a href="https://nocturne-gala.vercel.app/blog/">Blog</a><a href="https://nocturne-gala.vercel.app/contact/">Contact</a></nav>
+<div class="footer-divider"></div>
+<div class="footer-social"><a href="https://www.instagram.com/nocturnegala/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/nocturnegala" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@nocturnegala" target="_blank" rel="noopener">TikTok</a></div>
+<div class="footer-email"><a href="mailto:enchanted.gala.connect@gmail.com">enchanted.gala.connect@gmail.com</a></div>
+<p class="footer-copy">&copy; 2027 Nocturne Gala &middot; Historic Social Dancing &middot; British Columbia, Canada</p>
+</footer>
+<div id="sticky"><div class="sticky-info"><span class="sticky-name">October 30 &middot; Vancouver</span></div><a href="#tickets" class="sticky-btn">See tickets</a></div>
+<script src="./assets/review-carousel.js"></script>
+<script>{
+const nav=document.getElementById('nav'),sync=()=>nav.classList.toggle('scrolled',scrollY>0);
+addEventListener('scroll',sync,{passive:true});sync();
+const hero=document.getElementById('heroVideo'),btn=document.getElementById('motion');
+const icon=on=>{btn.querySelector('path').setAttribute('d',on?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z');btn.setAttribute('aria-label',on?'Pause background video':'Play background video')};
+hero.addEventListener('play',()=>icon(true));hero.addEventListener('pause',()=>icon(false));
+btn.addEventListener('click',()=>hero.paused?hero.play().catch(()=>{}):hero.pause());
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){hero.autoplay=false;hero.pause()}
+const track=document.getElementById('hlTrack'),prev=document.getElementById('hlPrev'),next=document.getElementById('hlNext');
+const upd=()=>{prev.disabled=track.scrollLeft<8;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-8};
+const step=()=>Math.max(track.clientWidth*.8,260);
+prev.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+next.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+track.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();
+
+}
+</script>
+</body></html>
