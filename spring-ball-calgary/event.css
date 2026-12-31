@@ -1,4 +1,4 @@
-/* Calgary Spring Ball. Same components as the Lost Heiress page, in spring pastels.
+/* Calgary Spring Ball. Spring pastels on the shared event-page components.
    Colours live here; change them once and the whole page follows. */
 @font-face {
   font-family: 'Victorian Parlor';
@@ -103,7 +103,7 @@ footer :is(.footer-nav, .footer-social, .footer-email) a, footer .footer-copy { 
   50% { transform: translate(var(--drift), 48vh) rotate(210deg) rotateY(160deg); }
   100% { opacity: 0; transform: translate(calc(var(--drift) * -.4), 100vh) rotate(430deg) rotateY(320deg); }
 }
-/* Same section entrance as the Lost Heiress page */
+/* Section entrance */
 @keyframes in-view { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .in-view-reveal { animation: in-view .62s cubic-bezier(.2, .65, .3, 1) var(--reveal-delay, 0ms) both; }

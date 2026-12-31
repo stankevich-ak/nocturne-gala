@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/lost-heiress-calgary/:path*", "destination": "/spring-ball-calgary/", "permanent": true },
     { "source": "/the-lost-heiress{/}?", "destination": "/lost-heiress-vancouver/", "permanent": true },
     { "source": "/the-lost-heiress/:path(.+)", "destination": "/lost-heiress-vancouver/:path", "permanent": true }
   ]

@@ -79,7 +79,7 @@
     }
   });
 
-  // Section entrances, same as the Lost Heiress page
+  // Section entrances
   const groups = [
     '#experience .section-text', '#rehearsals .journey-header', '#rehearsals .id-body',
     '#ticket-includes .inclusion-strip', '#tickets .tix-head', '#tickets .tix-rows', '#final-cta .final-c',

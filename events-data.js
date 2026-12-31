@@ -1,12 +1,12 @@
 // Shared event source for /events and past-event recommendations. Dates use British Columbia local calendar days.
 window.nocturneEvents = [
   {
-    "id": "lost-heiress-calgary",
+    "id": "spring-ball-calgary",
     "name": "Spring Ball",
     "date": "2027-03-20",
     "location": "Calgary, AB",
-    "image": "/lost-heiress-calgary/card.webp",
-    "imageSmall": "/lost-heiress-calgary/card-640.webp",
+    "image": "/spring-ball-calgary/card.webp",
+    "imageSmall": "/spring-ball-calgary/card-640.webp",
     "imageAlt": "A couple slow dancing, she in a yellow gown with flowers in her hair",
     "description": "A Bridgerton-inspired historic dance ball. Beginner-friendly, with a dance workshop on March 13. Registration opens February 1.",
     "status": "Registration opens February 1",
