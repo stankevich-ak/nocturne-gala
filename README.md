@@ -12,7 +12,7 @@ Dates are `YYYY-MM-DD` in America/Vancouver. Events remain upcoming through thei
 
 Copy the HTML section and change the content inside it. Keep its class names and link to `event-blocks.css` so formatting carries over to the next page.
 
-- **Text and vertical video.** Copy the Dances section from `the-lost-heiress/index.html` or the Rehearsals section from `celestial-winter-masquerade/index.html`. Keep `video-feature`, `video-feature__frame`, and the optional `video-feature__list`. Update the section ID, heading ID, video URL, and iframe title.
+- **Text and vertical video.** Copy the Dances section from `lost-heiress-vancouver/index.html` or the Rehearsals section from `celestial-winter-masquerade/index.html`. Keep `video-feature`, `video-feature__frame`, and the optional `video-feature__list`. Update the section ID, heading ID, video URL, and iframe title.
 - **Upcoming event card.** Add an entry in `events-data.js`. The homepage and Events page pick it up automatically.
 - **Guest testimonials.** Copy the testimonials section from `index.html` and include `review-carousel.css` and `review-carousel.js`.
 

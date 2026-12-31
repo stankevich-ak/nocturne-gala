@@ -1,14 +1,15 @@
 // Shared event source for /events and past-event recommendations. Dates use British Columbia local calendar days.
 window.nocturneEvents = [
   {
-    "id": "the-lost-heiress",
+    "id": "lost-heiress-vancouver",
     "name": "The Lost Heiress",
     "date": "2027-05-15",
     "location": "Vancouver, BC",
-    "image": "/the-lost-heiress/card.jpg",
-    "imageSmall": "/the-lost-heiress/card-640.jpg",
+    "image": "/lost-heiress-vancouver/card.webp",
+    "imageSmall": "/lost-heiress-vancouver/card-640.webp",
     "imageAlt": "A woman in a dark gown at a piano beside a girl in a white dress",
-    "description": "Solve a mystery at Aberthau Mansion, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start January 15.",
+    // VENUE HIDDEN: "description": "Solve a mystery at Aberthau Mansion, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start February 1.",
+    "description": "Solve a mystery, then stay for a historic dance ball. Three guided rehearsals are included. Ticket sales start February 1.",
     "status": "Tickets available",
     "cta": "Pre-register",
     "anchor": "tickets"
