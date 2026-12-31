@@ -14,7 +14,7 @@
 .ev-img{position:relative!important;aspect-ratio:16/9!important;display:flex!important;align-items:flex-end!important;padding:16px!important;overflow:hidden!important}
 .ev-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important;transform:none!important}
 .ev-card:hover .ev-photo{transform:none!important}
-.ev-img::after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(15,13,11,0) 45%,rgba(15,13,11,.78))!important;z-index:1!important}
+.ev-img::after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(15,13,11,0) 38%,rgba(15,13,11,.03) 48%,rgba(15,13,11,.11) 58%,rgba(15,13,11,.25) 69%,rgba(15,13,11,.43) 80%,rgba(15,13,11,.6) 91%,rgba(15,13,11,.7))!important;z-index:1!important}
 .ev-status{position:relative!important;z-index:2!important;font:600 9px/1 var(--font-sans,'Poppins',sans-serif)!important;letter-spacing:.2em!important;text-transform:uppercase!important;padding:6px 11px!important;border-radius:3px!important;background:rgba(15,13,11,.7)!important;color:var(--candlelight,#D4B86A)!important;border:1px solid var(--hair-hi,rgba(212,184,106,.4))!important}
 /* City and status tags share one line at the bottom of the image, and wrap only if they run out of room. */
 .ev-img{flex-wrap:wrap!important;align-content:flex-end!important;gap:8px!important}
