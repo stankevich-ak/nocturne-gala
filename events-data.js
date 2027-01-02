@@ -7,7 +7,7 @@ window.nocturneEvents = [
     "location": "Calgary, AB",
     "image": "/spring-ball-calgary/card.webp",
     "imageSmall": "/spring-ball-calgary/card-640.webp",
-    "imageAlt": "A couple slow dancing, she in a yellow gown with flowers in her hair",
+    "imageAlt": "A couple waltzing by candlelight, she with flowers and ribbons in her hair",
     "description": "A Bridgerton-inspired historic dance ball. Beginner-friendly, with a dance workshop on March 13. Registration opens February 1.",
     "status": "Registration opens February 1",
     "cta": "Pre-register",
